@@ -175,9 +175,9 @@ BODY = [
       "and cluster-disjoint splits ({{ba_LR-H_RAND}} versus {{ba_Proposed_RAND}} and {{ba_LR-H_GROUP}} versus {{ba_Proposed_GROUP}}). "
       "Removing the hierarchy level from the Proposed model reduced balanced accuracy most under unseen-allele hold-out (difference "
       "{{abl_NOVEL_Proposed-noH_hlci}}; Benjamini–Hochberg p = {{abl_NOVEL_Proposed-noH_pbh}}), more than removing the class level "
-      "({{abl_NOVEL_Proposed-noK_hlci}}; p = {{abl_NOVEL_Proposed-noK_pbh}}). Allele masking added a small, consistent gain over "
-      "the same features without masking (LR-MR; difference {{abl_NOVEL_LR-MR_hlci}} under unseen-allele hold-out, p = "
-      "{{abl_NOVEL_LR-MR_pbh}}; {{abl_TEMPORAL_LR-MR_hlci}} under temporal hold-out, p = {{abl_TEMPORAL_LR-MR_pbh}}). Masking probabilities between 0.1 and "
+      "({{abl_NOVEL_Proposed-noK_hlci}}; p = {{abl_NOVEL_Proposed-noK_pbh}}). Allele masking added a very small gain under unseen-allele "
+      "hold-out and no clear gain under temporal hold-out: the same features without masking scored lower than Proposed by {{abl_NOVEL_LR-MR_hlci}} (unseen alleles; p = "
+      "{{abl_NOVEL_LR-MR_pbh}}) and {{abl_TEMPORAL_LR-MR_hlci}} (temporal; p = {{abl_TEMPORAL_LR-MR_pbh}}). Masking probabilities between 0.1 and "
       "0.7 gave indistinguishable results (Table 5), and the same representation also improved gradient-boosted trees "
       "(GBT-MR; {{ba_GBT-MR_NOVEL}} versus {{ba_GBT-A_NOVEL}} for GBT-A under unseen-allele hold-out), so the effect is not specific to logistic regression."),
 ("table", "table5"),
@@ -297,8 +297,8 @@ BODY = [
       "(difference {{rob_loso_LOSO_all_diffLRA}}) but did not exceed R1 ({{rob_loso_LOSO_all_diffR1}}; adjusted p = {{rob_loso_LOSO_all_pbhR1}}), "
       "consistent with an earlier benchmark in which a rule-based tool handled divergent genomes better than machine-learning methods [[hu2024]]."),
 ("p", "Fitting Proposed ({{eff_Proposed_params}} parameters) took {{eff_Proposed_fit}} s on one CPU thread (median of three fits; single 80/20 split of the <i>E. coli</i>–ampicillin pair), against "
-      "{{eff_LR-A_fit}} s for LR-A, {{eff_GBT-A_fit}} s for GBT-A, {{eff_RF-A_fit}} s for RF-A and {{eff_MLP-A_fit}} s for MLP-A. Its peak resident memory exceeded that of a process that only "
-      "loaded the data by {{eff_Proposed_mem}} MB (MLP-A, {{eff_MLP-A_mem}} MB), a difference below the resolution of this measurement. Across training sets from {{scal_Proposed_n_lo}} to {{scal_Proposed_n_hi}} isolates, the fit time of Proposed rose from "
+      "{{eff_LR-A_fit}} s for LR-A, {{eff_GBT-A_fit}} s for GBT-A, {{eff_RF-A_fit}} s for RF-A and {{eff_MLP-A_fit}} s for MLP-A. Its peak resident memory above that of a process that only "
+      "loaded the data was {{eff_Proposed_mem}} MB (MLP-A, {{eff_MLP-A_mem}} MB), which is below the resolution of this measurement. Across training sets from {{scal_Proposed_n_lo}} to {{scal_Proposed_n_hi}} isolates, the fit time of Proposed rose from "
       "{{scal_Proposed_fit_lo}} s to {{scal_Proposed_fit_hi}} s, between {{scal_ratio_min}} and {{scal_ratio_max}} times that of LR-A at each size (Supplementary Tables S6A, S6B). Energy use was not measured."),
 
 ("h1", "DISCUSSION"),
@@ -308,7 +308,7 @@ BODY = [
       "AMRFinderPlus hierarchy and its drug class let a linear model use what it had learned about the gene family and class, and reduced the loss, "
       "most clearly under unseen-allele hold-out. Because the ablation shows that a model with no allele-level features performs as well under "
       "shift, we conclude that the information in the hierarchy and class annotations, not the allele masking designed to promote its use, "
-      "is the main source of benefit. Masking contributed a small and consistent increment and is cheap, but it is not essential."),
+      "is the main source of benefit. Masking contributed at most a very small increment, seen under unseen-allele hold-out and not clearly under temporal hold-out; it is cheap, but it is not essential."),
 ("p", "This is the mechanism one would expect. A new variant inherits the family-level and class-level evidence that the training data hold for its relatives, "
       "whereas an allele-level indicator for it has no training signal. Three observations support this explanation. Shuffling the annotations removed the gain, so it "
       "is not a feature-count or regularisation effect; more than half of the unseen elements belonged to a family or site already present in training ({{cov_NOVEL_fam}}% under unseen-allele and {{cov_TEMPORAL_fam}}% under temporal hold-out); and the gain was "
@@ -321,7 +321,7 @@ BODY = [
       "by construction) at a major error rate ({{me_Proposed_NOVEL}}) close to that of LR-A. We caution that this recall was measured for "
       "alleles that match the drug's a-priori mechanism, by design the hardest case for an allele-level model and the one in which hierarchy "
       "features should help most. The unseen-allele gain should therefore be read as an upper-range estimate for catalogue-matched alleles, and the "
-      "temporal gain over a tuned allele-level model, about one percentage point, as the more typical effect in routine surveillance."),
+      "temporal gain over a tuned allele-level model, about one percentage point, as a more cautious estimate of what might be expected in routine surveillance."),
 ("p", "The unseen-element flag is a practical by-product. It needs no extra model, and error rates were several-fold higher in "
       "flagged isolates, which could direct confirmatory phenotypic testing. It is not a calibrated uncertainty estimate, and we did not compare it with "
       "conformal or other confidence-based approaches [[indadiaz2026]]. The flagged subset is large under temporal shift ({{triage_TEMPORAL_Proposed_workload}}% of calls), and "
@@ -348,7 +348,7 @@ BODY = [
 ("h2", "Conclusion"),
 ("p", "Genome-based resistance predictors should be evaluated under the shifts they will meet, namely time, lineage and new alleles, and not only under random "
       "splits. A hierarchy-aware encoding of resistance elements is a simple, cheap and interpretable way to reduce the loss under these shifts, with no cost on familiar "
-      "data, and the isolates at greatest risk of misclassification can be identified from the genotype alone. Catalogue rules remain a "
+      "data, and a subset of isolates with several-fold higher error rates can be flagged from the genotype alone, although the flag captures only a minority of errors under temporal shift. Catalogue rules remain a "
       "useful complement when sensitivity to new alleles or transfer to a new species is the priority."),
 
 ("h1", "MATERIALS AND METHODS"),
@@ -456,13 +456,13 @@ BODY = [
       "An earlier complete run, in which the column order of the feature matrix (and therefore which alleles were withheld in the unseen-allele draws) depended on the hash seed, was replaced by the deterministic run reported here, "
       "a decision recorded before the new results were inspected (experiments/DEVIATIONS.md, D4). The two runs agreed closely: the largest difference in mean balanced accuracy was {{rr_max_abs_mean_ba_change_nonnovel}} in the regimes without withheld alleles and {{rr_max_abs_mean_ba_change_novel}} under unseen-allele hold-out, "
       "the largest change in a confirmatory Hodges–Lehmann difference was {{rr_max_hl_change}}, and the per-pair differences between Proposed and LR-A were correlated at r = {{rr_NOVEL_corr}} (unseen alleles) and {{rr_TEMPORAL_corr}} (temporal) between runs (Supplementary Table S16). Every number reported in this paper is read from a machine-generated result file, "
-      "and a claim-to-source map is part of the supplement."),
+      "and a claim-to-source map is provided with the submission package."),
 ("h1", "DATA AND CODE AVAILABILITY"),
 ("p", "The input data are public NCBI Pathogen Detection and AMRFinderPlus files; the compressed snapshot used here, all source code, configuration, protocol and "
       "deviations log, unit tests, raw per-split results, statistics and figures are provided in the submission package. A public repository with a persistent identifier "
       "will be created before publication [authors to complete]."),
 ("h1", "ETHICS, FUNDING AND COMPETING INTERESTS"),
-("p", "This study used only publicly available, de-identified surveillance metadata. [Funding, competing-interest and author-contribution statements to be completed by the authors.]"),
+("p", "This study used only publicly available, de-identified surveillance metadata. [Funding, competing-interest and author-contribution statements to be completed by the authors.] [AI-assistance disclosure to be completed by the authors: the experiments, code and first draft of this manuscript were produced with an AI coding agent; the authors must verify the work, take responsibility for it and describe the assistance as the journal's policy requires.]"),
 ]
 
 # ---------------------------------------------------------------------------------------------------------------
