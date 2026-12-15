@@ -1,0 +1,314 @@
+[
+ {
+  "journal": "mBio",
+  "matches": 7,
+  "total_articles": 2989,
+  "share_per_1000": 2.34,
+  "titles": [
+   [
+    "42623063",
+    "Novelty, diversity, and genetic dark matter in enterococci of invertebrates."
+   ],
+   [
+    "42545010",
+    "Nonantibiotic-driven evolution reveals rare but predictable routes to broad antibiotic resistance."
+   ],
+   [
+    "41972764",
+    "When culture-based whole-genome sequencing can change management in severe ocular bacterial infections."
+   ],
+   [
+    "40853111",
+    "Investigating genetic, antigenic, and structural diversity in the Neisseria gonorrhoeae outer membrane protein, PorB: implications for vaccine design."
+   ],
+   [
+    "40464559",
+    "Multi-omics profiling of cross-resistance between ceftazidime-avibactam and meropenem identifies common and strain-specific mechanisms in Pseudomonas aeruginosa clinical isolates."
+   ],
+   [
+    "38742889",
+    "WGS of intrauterine E. coli from cows with early postpartum uterine infection reveals a non-uterine specific genotype and virulence factors."
+   ],
+   [
+    "37931127",
+    "Genomic diversity of Vibrio spp. and metagenomic analysis of pathogens in Florida Gulf coastal waters following Hurricane Ian."
+   ]
+  ]
+ },
+ {
+  "journal": "Int J Infect Dis",
+  "matches": 4,
+  "total_articles": 2086,
+  "share_per_1000": 1.92,
+  "titles": [
+   [
+    "42918323",
+    "Clinical characteristics, 90-day functional outcomes, antimicrobial susceptibility, and exploratory genomic analysis of invasive human Streptococcus suis infection: a multicenter retrospective study in China."
+   ],
+   [
+    "42767553",
+    "Epidemiology and antimicrobial resistance trends of invasive bacterial pathogens in the Gambia: a retrospective analysis, 2019-2024."
+   ],
+   [
+    "42498139",
+    "Genomic epidemiology and clinical characteristics of linezolid-resistant Enterococcus faecalis in Taiwan, 2014-2020."
+   ],
+   [
+    "41850628",
+    "Patient colonization with Phytobacter spp. co-harboring blaIMP-4, blaSHV-12, and mcr-9.1 highlights its role as an under-recognized reservoir of antimicrobial resistance."
+   ]
+  ]
+ },
+ {
+  "journal": "J Antimicrob Chemother",
+  "matches": 5,
+  "total_articles": 1696,
+  "share_per_1000": 2.95,
+  "titles": []
+ },
+ {
+  "journal": "Clin Microbiol Infect",
+  "matches": 9,
+  "total_articles": 1213,
+  "share_per_1000": 7.42,
+  "titles": []
+ },
+ {
+  "journal": "Int J Antimicrob Agents",
+  "matches": 10,
+  "total_articles": 973,
+  "share_per_1000": 10.28,
+  "titles": []
+ },
+ {
+  "journal": "J Glob Antimicrob Resist",
+  "matches": 22,
+  "total_articles": 844,
+  "share_per_1000": 26.07,
+  "titles": []
+ },
+ {
+  "journal": "Bioinformatics",
+  "matches": 1,
+  "total_articles": 3181,
+  "share_per_1000": 0.31,
+  "titles": []
+ },
+ {
+  "journal": "Brief Bioinform",
+  "matches": 4,
+  "total_articles": 2752,
+  "share_per_1000": 1.45,
+  "titles": []
+ },
+ {
+  "journal": "NAR Genom Bioinform",
+  "matches": 0,
+  "total_articles": 658,
+  "share_per_1000": 0.0,
+  "titles": []
+ },
+ {
+  "journal": "Microbiol Spectr",
+  "matches": 43,
+  "total_articles": 6798,
+  "share_per_1000": 6.33,
+  "titles": []
+ },
+ {
+  "journal": "mSystems",
+  "matches": 8,
+  "total_articles": 1438,
+  "share_per_1000": 5.56,
+  "titles": [
+   [
+    "42496111",
+    "Experimental evolution reveals genetic and transcriptomic mechanisms underlying benzalkonium chloride tolerance and fluoroquinolone cross-resistance in Listeria monocytogenes."
+   ],
+   [
+    "41641989",
+    "Genomic comparison and phenotypic characterization of Pseudomonas aeruginosa isolates across environmental and diverse clinical isolation sites."
+   ],
+   [
+    "41586524",
+    "Recovery and microbial host assignment of mobile genetic elements in complex microbiomes: insights from a spiked gut sample."
+   ],
+   [
+    "40503893",
+    "Rapid prediction of antibiotic resistance in Enterobacter cloacae complex using whole-genome and metagenomic sequencing."
+   ],
+   [
+    "40391897",
+    "Genomic description of Microbacterium mcarthurae sp. nov., a bacterium collected from the International Space Station that exhibits unique antimicrobial-resistant and virulent phenotype."
+   ],
+   [
+    "39158311",
+    "Genomic analysis of antibiotic resistance genes and mobile genetic elements in eight strains of nontyphoid Salmonella."
+   ],
+   [
+    "38747582",
+    "Antimicrobial resistance and population genomics of emerging multidrug-resistant Salmonella 4,[5],12:i:- in Guangdong, China."
+   ],
+   [
+    "38085058",
+    "Blanket antimicrobial resistance gene database with structural information, BOARDS, provides insights on historical landscape of resistance prevalence and effects of mutations in enzyme structure."
+   ]
+  ]
+ },
+ {
+  "journal": "J Clin Microbiol",
+  "matches": 12,
+  "total_articles": 948,
+  "share_per_1000": 12.66,
+  "titles": []
+ },
+ {
+  "journal": "Antimicrob Agents Chemother",
+  "matches": 11,
+  "total_articles": 1676,
+  "share_per_1000": 6.56,
+  "titles": []
+ },
+ {
+  "journal": "Microb Genom",
+  "matches": 30,
+  "total_articles": 986,
+  "share_per_1000": 30.43,
+  "titles": [
+   [
+    "43076898",
+    "Functional genomics of Nile tilapia pond sediment isolates reveals two putative novel species with biosafety, probiotic-associated genomic profiles."
+   ],
+   [
+    "42975948",
+    "Benchmarking nanopore-based strategies for antimicrobial resistance prediction."
+   ],
+   [
+    "42932221",
+    "ACCIO: an assembly-based tool enabling plasmid detection."
+   ],
+   [
+    "42507597",
+    "Performance of mechanically sheared DNA in multiplexed Oxford Nanopore sequencing for Salmonella Typhi genomic surveillance."
+   ],
+   [
+    "42172060",
+    "Direct nanopore sequencing of Mycobacterium tuberculosis on sputa and rescue of suboptimal results to enhance transmission surveillance."
+   ],
+   [
+    "42171620",
+    "Genomic characterization of invasive Streptococcus pneumoniae isolates from a southern Taiwan medical centre, 2015-2023."
+   ],
+   [
+    "42159584",
+    "Towards accurate genomic detection of fungal antimicrobial resistance: progress in fungal resistance databases and bioinformatic tools."
+   ],
+   [
+    "41665488",
+    "Evaluation of Oxford Nanopore Technologies workflows for genomic epidemiology of outbreak-associated bacterial isolates in the clinical setting."
+   ],
+   [
+    "41632608",
+    "Genomic features of pneumococcal strains isolated from paediatric patients with invasive disease during pneumococcal conjugate vaccine introduction in Lima, Peru."
+   ],
+   [
+    "41396803",
+    "Characterizing the performance of an antibiotic resistance prediction tool, gnomonicus, using a diverse test set of 2,663 Mycobacterium tuberculosis samples."
+   ],
+   [
+    "41329510",
+    "Genomic analysis and antimicrobial resistance of Vibrio cholerae isolated during Zambia's 2023 cholera epidemic."
+   ],
+   [
+    "41223112",
+    "Genomic diversity and antimicrobial resistance of Staphylococcus aureus in Saudi Arabia: a nationwide study using whole-genome sequencing."
+   ]
+  ]
+ },
+ {
+  "journal": "Comput Struct Biotechnol J",
+  "matches": 2,
+  "total_articles": 1888,
+  "share_per_1000": 1.06,
+  "titles": []
+ },
+ {
+  "journal": "Infect Dis Ther",
+  "matches": 0,
+  "total_articles": 713,
+  "share_per_1000": 0.0,
+  "titles": []
+ },
+ {
+  "journal": "Infection",
+  "matches": 2,
+  "total_articles": 1048,
+  "share_per_1000": 1.91,
+  "titles": [
+   [
+    "39821740",
+    "Targeted sputum sequencing for rapid and broad drug resistance of Mycobacterium tuberculosis."
+   ],
+   [
+    "37919621",
+    "Limited protection of pneumococcal vaccines against emergent Streptococcus pneumoniae serotype 14/ST876 strains."
+   ]
+  ]
+ },
+ {
+  "journal": "Front Microbiol",
+  "matches": 56,
+  "total_articles": 13410,
+  "share_per_1000": 4.18,
+  "titles": []
+ },
+ {
+  "journal": "Eur J Clin Microbiol Infect Dis",
+  "matches": 5,
+  "total_articles": 1152,
+  "share_per_1000": 4.34,
+  "titles": []
+ },
+ {
+  "journal": "J Hosp Infect",
+  "matches": 1,
+  "total_articles": 1099,
+  "share_per_1000": 0.91,
+  "titles": []
+ },
+ {
+  "journal": "Commun Med",
+  "matches": 0,
+  "total_articles": 67,
+  "share_per_1000": 0.0,
+  "titles": []
+ },
+ {
+  "journal": "Genome Med",
+  "matches": 6,
+  "total_articles": 617,
+  "share_per_1000": 9.72,
+  "titles": []
+ },
+ {
+  "journal": "EBioMedicine",
+  "matches": 3,
+  "total_articles": 2008,
+  "share_per_1000": 1.49,
+  "titles": []
+ },
+ {
+  "journal": "Emerg Microbes Infect",
+  "matches": 2,
+  "total_articles": 1073,
+  "share_per_1000": 1.86,
+  "titles": []
+ },
+ {
+  "journal": "Sci Rep",
+  "matches": 24,
+  "total_articles": 129746,
+  "share_per_1000": 0.18,
+  "titles": []
+ }
+]

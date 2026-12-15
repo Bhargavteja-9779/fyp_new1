@@ -6,3 +6,11 @@
 {"journal": "Microbiology Spectrum", "issn": "2165-0497", "sampled": 400, "with_both_dates": 382, "median": 128.0, "q1": 83.75, "q3": 172.0, "pct_le_72": 20.2}
 {"journal": "Microbial Genomics", "issn": "2057-5858", "sampled": 320, "with_both_dates": 0}
 {"journal": "Antimicrob Agents Chemother", "issn": "0066-4804", "sampled": 400, "with_both_dates": 356, "median": 96.5, "q1": 69.25, "q3": 124.75, "pct_le_72": 27.2}
+{"journal": "mBio", "issn": "2150-7511", "sampled": 400, "with_both_dates": 354, "median": 45.0, "q1": 25.0, "q3": 82.0, "pct_le_72": 71.2}
+{"journal": "Epidemiology & Infection", "issn": "0950-2688", "sampled": 143, "with_both_dates": 0}
+{"journal": "Eurosurveillance", "issn": "1560-7917", "sampled": 375, "with_both_dates": 0}
+{"journal": "Emerging Infectious Diseases", "issn": "1080-6040", "sampled": 400, "with_both_dates": 0}
+{"journal": "Annals of Medicine", "issn": "0785-3890", "sampled": 400, "with_both_dates": 398, "median": 134.5, "q1": 78.0, "q3": 256.0, "pct_le_72": 22.4}
+{"journal": "Frontiers in Microbiology", "issn": "1664-302X", "sampled": 400, "with_both_dates": 0}
+{"journal": "Int J Infect Dis (control)", "issn": "1201-9712", "sampled": 400, "with_both_dates": 0}
+{"journal": "J Antimicrob Chemother (control)", "issn": "0305-7453", "sampled": 400, "with_both_dates": 0}

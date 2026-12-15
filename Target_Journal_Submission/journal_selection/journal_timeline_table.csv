@@ -1,0 +1,83 @@
+journal,source,n,median,q1,q3,pct72
+mBio,Crossref,354,45.0,25.0,82.0,71.2
+Infect Dis Ther,PubMed,224,57.0,41.0,84.0,64.3
+Front Microbiol,PubMed,400,63.0,44.0,89.0,57.8
+Int J Infect Dis,PubMed,399,66,46.0,90.0,58.4
+Lancet Reg Health Eur,PubMed,395,73,9.0,109.0,49.9
+Infection,PubMed,330,75.0,50.75,111.5,48.2
+Eur J Clin Microbiol Infect Dis,PubMed,395,79,50.0,124.0,44.1
+mSystems,Crossref,359,79,42.0,119.0,44.8
+Microbiol Res,PubMed,375,83,59.0,120.0,40.5
+Front Cell Infect Microbiol,PubMed,400,84.0,54.0,123.75,41.0
+J Hosp Infect,PubMed,364,88.0,66.0,117.0,33.0
+Water Res,PubMed,400,88.0,69.0,116.75,29.2
+J Infect Chemother,PubMed,348,90.0,66.0,121.0,33.0
+Vet Microbiol,PubMed,400,90.5,62.0,131.5,35.0
+Comput Struct Biotechnol J,PubMed,395,92,67.0,118.0,30.4
+Environ Pollut,PubMed,399,94,69.0,128.0,28.3
+J Clin Microbiol,Crossref,242,96.0,70.75,122.75,27.3
+Antimicrob Agents Chemother,Crossref,356,96.5,69.25,124.75,27.2
+JAC Antimicrob Resist,PubMed,265,97,70.0,136.5,27.5
+Clin Microbiol Infect,PubMed,338,98.5,60.75,142.25,35.5
+J Hazard Mater,PubMed,400,99.0,76.25,128.0,19.2
+J Infect,PubMed,285,100,67.0,141.0,29.5
+Drug Resist Updat,PubMed,108,104.0,67.0,136.0,28.7
+Open Forum Infect Dis,PubMed,355,106,68.0,149.0,28.2
+Int J Food Microbiol,PubMed,399,106,83.0,138.0,15.5
+Clin Transl Med,PubMed,391,106,74.0,146.0,23.3
+Infect Dis Poverty,PubMed,136,107.5,85.25,134.0,15.4
+Microb Biotechnol,PubMed,222,109.5,73.0,158.25,24.3
+J Infect Dis,PubMed,319,110,84.0,145.0,17.2
+Sci Total Environ,PubMed,400,112.0,88.0,140.0,10.0
+eClinicalMedicine,PubMed,397,113,86.5,142.0,16.4
+Emerging Microbes & Infections,Crossref,373,113,84.0,146.0,18.5
+J Am Med Inform Assoc,PubMed,330,116.0,90.0,152.0,13.9
+Ann Clin Microbiol Antimicrob,PubMed,97,116,78.5,183.5,18.6
+NPJ Antimicrob Resist,PubMed,65,118,91.0,157.0,7.7
+Brief Bioinform,PubMed,399,119,89.0,159.0,12.8
+J Antimicrob Chemother,PubMed,324,119.0,87.0,161.25,13.9
+J Glob Antimicrob Resist,PubMed,322,121.0,75.75,172.25,22.7
+Environ Int,PubMed,400,121.0,94.25,159.0,6.8
+Bioinform Adv,PubMed,386,122.0,91.75,160.0,16.1
+Sci Rep,PubMed,397,125,84.5,186.5,17.1
+J Infect Public Health,PubMed,376,126.5,86.0,179.0,16.2
+Int J Med Inform,PubMed,399,127,70.0,189.0,25.8
+Microbiology Spectrum,Crossref,382,128.0,83.75,172.0,20.2
+Transbound Emerg Dis,PubMed,288,129.5,80.0,195.75,20.8
+Gut Microbes,Crossref,391,133,96.0,199.0,5.9
+Annals of Medicine,Crossref,398,134.5,78.0,256.0,22.4
+BMC Genomics,PubMed,400,136.0,96.25,190.75,11.5
+J Cheminform,PubMed,235,138,103.0,176.0,4.3
+J Biomed Inform,PubMed,270,139.0,109.0,177.0,4.1
+Environ Microbiol,PubMed,231,139,98.0,173.0,9.1
+J Biomed Sci,PubMed,86,139.0,100.0,189.5,7.0
+NPJ Digit Med,PubMed,400,139.5,101.25,204.0,11.5
+BMC Bioinformatics,PubMed,400,141.0,94.0,216.0,11.8
+Antimicrob Resist Infect Control,PubMed,206,141.5,94.5,204.5,11.2
+J Med Internet Res,PubMed,400,141.5,95.0,206.0,14.2
+Brief Funct Genomics,PubMed,49,142,99.5,202.5,4.1
+PLoS Pathog,PubMed,364,144.5,110.25,206.75,7.4
+Int J Antimicrob Agents,PubMed,282,150.0,110.0,205.0,5.3
+Comput Methods Programs Biomed,PubMed,400,150.0,111.0,212.0,4.2
+NAR Genom Bioinform,PubMed,300,152.0,120.0,198.75,5.0
+Patterns (N Y),PubMed,106,154.5,121.75,192.75,1.9
+Bioinformatics,PubMed,328,158.5,115.25,220.0,6.1
+Database (Oxford),PubMed,149,160,123.0,208.5,3.4
+iScience,PubMed,400,163.0,120.25,230.75,5.0
+PLoS Negl Trop Dis,PubMed,386,165.0,116.75,243.0,8.8
+EBioMedicine,PubMed,397,167,123.5,220.5,7.6
+BMC Infect Dis,PubMed,399,170,97.0,308.0,12.8
+Heliyon,PubMed,28,173.5,133.5,252.0,3.6
+Nucleic Acids Res,PubMed,396,174.0,116.0,250.0,9.3
+BMC Med,PubMed,399,176,133.0,234.0,1.5
+Gigascience,PubMed,161,177,131.0,221.5,5.0
+Virulence,Crossref,392,180.0,133.0,243.75,1.5
+Comput Biol Med,PubMed,400,181.5,114.25,257.5,8.0
+Microbiome,PubMed,400,186.0,127.0,255.0,4.8
+PLoS Comput Biol,PubMed,381,190,146.5,266.5,2.9
+Epidemics,PubMed,88,190.0,131.5,241.0,3.4
+Genome Med,PubMed,205,213,161.0,290.5,4.4
+Commun Biol,PubMed,400,225.0,167.25,300.75,0.5
+Nat Commun,PubMed,400,236.0,171.5,309.75,3.0
+Genome Biol,PubMed,400,282.5,211.0,380.0,0.2
+Artif Intell Med,PubMed,232,284.0,204.75,366.5,0.4

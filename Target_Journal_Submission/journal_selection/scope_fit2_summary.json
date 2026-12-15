@@ -1,0 +1,325 @@
+[
+ {
+  "journal": "mBio",
+  "matches": 12,
+  "total": 4614,
+  "per1000": 2.6,
+  "titles": [
+   [
+    "40853111",
+    "2025",
+    "Investigating genetic, antigenic, and structural diversity in the Neisseria gonorrhoeae outer membrane protein, PorB: implications for vaccine design."
+   ],
+   [
+    "40464559",
+    "2025",
+    "Multi-omics profiling of cross-resistance between ceftazidime-avibactam and meropenem identifies common and strain-specific mechanisms in Pseudomonas aeruginosa clinical isolates."
+   ],
+   [
+    "39976435",
+    "2025",
+    "Large-scale genomic analysis reveals significant role of insertion sequences in antimicrobial resistance of Acinetobacter baumannii."
+   ],
+   [
+    "39475240",
+    "2024",
+    "High-throughput phenotype-to-genotype testing of meningococcal carriage and disease isolates detects genetic determinants of disease-relevant phenotypic traits."
+   ],
+   [
+    "39120145",
+    "2024",
+    "Holistic understanding of trimethoprim resistance in Streptococcus pneumoniae using an integrative approach of genome-wide association study, resistance reconstruction, and machine learning."
+   ],
+   [
+    "38819146",
+    "2024",
+    "Guild-level signature of gut microbiome for diabetic kidney disease."
+   ],
+   [
+    "38231533",
+    "2024",
+    "Differentiation of hypervirulent and classical Klebsiella pneumoniae with acquired drug resistance."
+   ],
+   [
+    "38117088",
+    "2024",
+    "Unraveling the evolutionary dynamics of toxin-antitoxin systems in diverse genetic lineages of Escherichia coli including the high-risk clonal complexes."
+   ],
+   [
+    "36651735",
+    "2023",
+    "Microbiome Features Differentiating Unsupervised-Stratification-Based Clusters of Patients with Abnormal Glycometabolism."
+   ],
+   [
+    "35536006",
+    "2022",
+    "Association of Diet and Antimicrobial Resistance in Healthy U.S. Adults."
+   ],
+   [
+    "35038924",
+    "2022",
+    "Comparative Genomics of Borderline Oxacillin-Resistant Staphylococcus aureus Detected during a Pseudo-outbreak of Methicillin-Resistant S. aureus in a Neonatal Intensive Care Unit."
+   ],
+   [
+    "35164570",
+    "2021",
+    "Genome Informatics and Machine Learning-Based Identification of Antimicrobial Resistance-Encoding Features and Virulence Attributes in Escherichia coli Genomes Representing Globally Prevalent Lineages, Including High-Risk Clonal Complexes."
+   ]
+  ]
+ },
+ {
+  "journal": "Int J Infect Dis",
+  "matches": 9,
+  "total": 3725,
+  "per1000": 2.42,
+  "titles": [
+   [
+    "43119148",
+    "2026",
+    "High pre-treatment drug resistance and a Novel K103N transmission cluster in the emerging HIV-1 CRF55_01B epidemic in South China."
+   ],
+   [
+    "43034014",
+    "2026",
+    "Natural History and Clinical Outcomes of New Delhi metallo-\u03b2-lactamase-Producing Carbapenem-Resistant Pseudomonas aeruginosa Bacteriuria."
+   ],
+   [
+    "42767553",
+    "2026",
+    "Epidemiology and antimicrobial resistance trends of invasive bacterial pathogens in the Gambia: a retrospective analysis, 2019-2024."
+   ],
+   [
+    "42364761",
+    "2026",
+    "Characteristics, clinical manifestations, and severe disease risk of Bordetella pertussis infection in children: a tNGS-based retrospective study."
+   ],
+   [
+    "42349779",
+    "2026",
+    "Mechanisms of and risk factors for in vivo evolution of carbapenem resistance in Pseudomonas aeruginosa causing lower respiratory tract infections."
+   ],
+   [
+    "41224109",
+    "2026",
+    "Clinical risk factors, antimicrobial therapy, and virulence-associated mortality in patients with extensively drug-resistant or pan-drug-resistant (XDR/PDR) Pseudomonas aeruginosa pulmonary infections."
+   ],
+   [
+    "40107342",
+    "2025",
+    "Determinants of HIV-1 transmission clusters and transmitted drug resistance in men who have sex with men: A multicenter study in Portugal (2014-2019)."
+   ],
+   [
+    "39151786",
+    "2024",
+    "Transmission dynamics of tuberculosis in a high-burden area of China: An 8-year population-based study using whole genome sequencing."
+   ],
+   [
+    "36529370",
+    "2023",
+    "Extended-spectrum \u03b2-lactamase- and AmpC \u03b2-lactamase-producing Enterobacterales associated with urinary tract infections in the New Zealand community: a case-control study."
+   ]
+  ]
+ },
+ {
+  "journal": "mSystems",
+  "matches": 27,
+  "total": 2242,
+  "per1000": 12.04,
+  "titles": [
+   [
+    "42813801",
+    "2026",
+    "Comparative gut microbiome in diarrheal and non-diarrheal children: an individually matched case-control study."
+   ],
+   [
+    "41800893",
+    "2026",
+    "Dysbiosis of fecal virome in pediatric Crohn's disease and its dynamic changes during infliximab therapy."
+   ],
+   [
+    "41410441",
+    "2026",
+    "The tomato seed microbiome is mainly shaped by host genotype and production site."
+   ],
+   [
+    "41283681",
+    "2025",
+    "Unveiling the landscape of prokaryotic global regulators through deep protein language models."
+   ],
+   [
+    "40960301",
+    "2025",
+    "Global wastewater microbiome reveals core bacterial community and viral diversity with regional antibiotic resistance patterns."
+   ],
+   [
+    "40952160",
+    "2025",
+    "Functional dynamics reveal the response of the crabapple (Malus sp.) phyllosphere microbiome to Gymnosporangium yamadae infection."
+   ],
+   [
+    "40952128",
+    "2025",
+    "Machine learning-based evaluation of risk factors for carbapenem-resistant Klebsiella pneumoniae dissemination in neonatal units."
+   ],
+   [
+    "40511936",
+    "2025",
+    "Trade-off between resistance and persistence in high cell density cultures."
+   ],
+   [
+    "40503893",
+    "2025",
+    "Rapid prediction of antibiotic resistance in Enterobacter cloacae complex using whole-genome and metagenomic sequencing."
+   ],
+   [
+    "38975759",
+    "2024",
+    "Gut community structure as a risk factor for infection in Klebsiella pneumoniae-colonized patients."
+   ],
+   [
+    "38953319",
+    "2024",
+    "Machine learning-based classification reveals distinct clusters of non-coding genomic allelic variations associated with Erm-mediated antibiotic resistance."
+   ],
+   [
+    "38323821",
+    "2024",
+    "Machine learning analysis of RB-TnSeq fitness data predicts functional gene modules in Pseudomonas putida KT2440."
+   ],
+   [
+    "37909716",
+    "2023",
+    "Ribosome profiling reveals the fine-tuned response of Escherichia coli to mild and severe acid stress."
+   ],
+   [
+    "37431995",
+    "2023",
+    "A deep learning method for predicting the minimum inhibitory concentration of antimicrobial peptides against Escherichia coli using Multi-Branch-CNN and Attention."
+   ],
+   [
+    "37314210",
+    "2023",
+    "Predicting variable gene content in Escherichia coli using conserved genes."
+   ]
+  ]
+ },
+ {
+  "journal": "Clin Microbiol Infect",
+  "matches": 3,
+  "total": 1877,
+  "per1000": 1.6,
+  "titles": []
+ },
+ {
+  "journal": "J Antimicrob Chemother",
+  "matches": 13,
+  "total": 2663,
+  "per1000": 4.88,
+  "titles": []
+ },
+ {
+  "journal": "Int J Antimicrob Agents",
+  "matches": 16,
+  "total": 1272,
+  "per1000": 12.58,
+  "titles": []
+ },
+ {
+  "journal": "J Glob Antimicrob Resist",
+  "matches": 11,
+  "total": 1317,
+  "per1000": 8.35,
+  "titles": []
+ },
+ {
+  "journal": "J Clin Microbiol",
+  "matches": 9,
+  "total": 1517,
+  "per1000": 5.93,
+  "titles": []
+ },
+ {
+  "journal": "Microb Genom",
+  "matches": 20,
+  "total": 1400,
+  "per1000": 14.29,
+  "titles": []
+ },
+ {
+  "journal": "Microbiol Spectr",
+  "matches": 38,
+  "total": 9238,
+  "per1000": 4.11,
+  "titles": []
+ },
+ {
+  "journal": "Antimicrob Agents Chemother",
+  "matches": 8,
+  "total": 2757,
+  "per1000": 2.9,
+  "titles": []
+ },
+ {
+  "journal": "Infect Dis Ther",
+  "matches": 1,
+  "total": 1037,
+  "per1000": 0.96,
+  "titles": []
+ },
+ {
+  "journal": "Infection",
+  "matches": 3,
+  "total": 1354,
+  "per1000": 2.22,
+  "titles": []
+ },
+ {
+  "journal": "Front Microbiol",
+  "matches": 55,
+  "total": 22792,
+  "per1000": 2.41,
+  "titles": []
+ },
+ {
+  "journal": "Brief Bioinform",
+  "matches": 47,
+  "total": 4288,
+  "per1000": 10.96,
+  "titles": []
+ },
+ {
+  "journal": "Bioinformatics",
+  "matches": 13,
+  "total": 5180,
+  "per1000": 2.51,
+  "titles": []
+ },
+ {
+  "journal": "Comput Struct Biotechnol J",
+  "matches": 17,
+  "total": 3003,
+  "per1000": 5.66,
+  "titles": []
+ },
+ {
+  "journal": "Eur J Clin Microbiol Infect Dis",
+  "matches": 3,
+  "total": 1648,
+  "per1000": 1.82,
+  "titles": []
+ },
+ {
+  "journal": "J Infect",
+  "matches": 7,
+  "total": 913,
+  "per1000": 7.67,
+  "titles": []
+ },
+ {
+  "journal": "Emerg Microbes Infect",
+  "matches": 8,
+  "total": 1512,
+  "per1000": 5.29,
+  "titles": []
+ }
+]
