@@ -82,7 +82,7 @@ Wall-clock times of the reported run (4-core CPU, no GPU, Python 3.13; stage tim
 | `robust` | 367-402 s (about 6-7 min) |
 | `stats` | about 6 min |
 | `error`, `figures`, `tables` | under 1 min together |
-| **All stages** | **about 66 min** |
+| **All stages** | **about 63–67 min** (3,804 s and 4,006 s in two fresh-clone re-runs) |
 
 `python run_all.py --mode quick` (two species, reduced replication, no `extra`/`sens`/review stages) finishes in about two minutes (137 s measured in a fresh clone). It is a smoke test and is never used for reported numbers.
 
@@ -99,7 +99,7 @@ To compare every result file (CSV and JSON, timing columns skipped) rather than 
 `python ../REVIEW/evidence/compare_run_dirs.py ../results ../results_rerun` after a complete re-run (`python run_all.py --mode full --out ../results_rerun`, about 67 min); `--only NAME ...` restricts it to named files.
 
 `compare_results.py` matches rows on organism, drug, split, split id, model and seed, ignores the timing columns and prints `REPRODUCED` when every other value agrees to 1e-9. For a quicker check of three species–drug pairs
-(about 2 min) use `python ../REVIEW/evidence/reproduce_pair.py .` after the `data` stage. Both checks were run in a fresh clone under a different `PYTHONHASHSEED` (see `../REVIEW/final_audit.md`).
+(about 2 min) use `python ../REVIEW/evidence/reproduce_pair.py .` after the `data` stage. Both checks, and a complete re-run of all stages compared with `compare_run_dirs.py` (26 of 26 files identical), were run in fresh clones under different `PYTHONHASHSEED` values (see `../REVIEW/final_audit.md`).
 
 ## Citation and licence
 

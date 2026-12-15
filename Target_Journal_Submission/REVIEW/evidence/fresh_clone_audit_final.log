@@ -1,0 +1,45 @@
+=== clone (16:23:42)
+clone rc=0
+cfdcfce Phase 35 reproducibility audit written up (five fresh-clone rounds), D6 verification evidence, README and risk-report updates, manifest, manuscript/supplement/cover letter rebuilt
+=== data (16:23:47)
+finished full
+=== pytest (16:24:00)
+29 passed, 1 warning in 10.70s
+=== full re-run, all stages (16:24:12)
+full rc=0 secs=3804
+=== compare_results (17:27:36)
+models compared: 32 | rows compared: 76,478 | only in reference: 0 | only in re-run: 0 | columns: 34 | max abs difference: 0.000e+00 (-)
+REPRODUCED
+=== compare_run_dirs (17:27:38)
+coverage_unseen.json                                    identical (within tol)
+coverage_unseen_by_split.csv                            identical (within tol)
+efficiency.csv                                          skipped (timing)
+efficiency_benchmark.json                               skipped (timing)
+error_analysis.json                                     identical (within tol)
+error_taxonomy.csv                                      identical (within tol)
+family_recall.csv                                       identical (within tol)
+family_recall_carriers.csv                              identical (within tol)
+flag_triage.csv                                         identical (within tol)
+gain_by_pair.csv                                        identical (within tol)
+leakage_audit.json                                      identical (within tol)
+leakage_audit_by_split.csv                              identical (within tol)
+mcnemar_pairs.csv                                       identical (within tol)
+metrics.json                                            identical (within tol)
+novel_carrier_subset.csv                                identical (within tol)
+r1_rule_elements_by_allele.csv                          identical (within tol)
+r1_rule_elements_by_family.csv                          identical (within tol)
+raw_negctl.csv                                          identical (within tol)
+raw_novelfam.csv                                        identical (within tol)
+raw_results.csv                                         identical (within tol)
+raw_robustness.csv                                      identical (within tol)
+raw_tuned.csv                                           identical (within tol)
+review2_stats.json                                      identical (within tol)
+review_checks.json                                      identical (within tol)
+robustness_summary.csv                                  identical (within tol)
+robustness_summary.json                                 identical (within tol)
+statistics.json                                         identical (within tol)
+summary_by_split_model.csv                              identical (within tol)
+
+files identical within 1e-09: 26 | files that differ or are missing: 0
+compare rc=0
+EXIT
