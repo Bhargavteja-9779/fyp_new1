@@ -59,7 +59,7 @@ def novel_allele_splits(y, XA, a_meta, drug_tokens, seeds=range(8), frac=0.30, c
         if min(np.bincount(y[te], minlength=2)) < min_minor or min(np.bincount(y[tr], minlength=2)) < 10: continue
         assert np.asarray(XA[tr][:, held].sum()).item() == 0, "held-out allele present in train"
         out.append(dict(split="NOVEL", split_id=f"d{s}", train=tr, test=te,
-                        extra={"carrier_mask": np.isin(te, carriers), "n_heldout": len(held), "n_cand": len(cand)}))
+                        extra={"carrier_mask": np.isin(te, carriers), "n_heldout": len(held), "n_cand": len(cand), "held": [int(h) for h in held]}))
     return out
 
 def bioproject_splits(y, proj, min_share=0.10, min_minor=10):

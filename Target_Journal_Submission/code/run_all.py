@@ -50,6 +50,13 @@ def main():
     if "eff" in stages:
         from src.evaluation.efficiency import run as run_eff
         run_eff(out_path=out / "efficiency_benchmark.json", log=log)
+    if "review" in stages:
+        from src.evaluation.review_checks import run_negative_control, run_coverage, run_family_recall
+        if a.force or not (out / "raw_negctl.csv").exists(): run_negative_control(cfg, out, log=log)
+        run_coverage(cfg, out, log=log); run_family_recall(cfg, out, log=log)
+    if "review_stats" in stages:
+        from src.statistics.review_stats import run_review_stats
+        run_review_stats(out, log=log)
     if "robust" in stages:
         from src.evaluation.robustness import run_robustness
         run_robustness(cfg, out, force=a.force, log=log)

@@ -59,3 +59,15 @@ configuration, hyper-parameter or model definition was changed as a result.
 `results/predictions.parquet` was reduced to the five models whose per-isolate predictions are used in the analyses (R1, R1b, LR-A, GBT-A, Proposed);
 per-isolate predictions of the C-sensitivity models were not stored (their pair-level metrics are in `raw_results.csv`). The stored 56 MB version
 remains in the git history of an earlier commit.
+
+### D3.7 (post-hoc, exploratory) - review-driven checks (negative control, coverage, family recall, isolate-weighted sensitivity)
+Added after the main results, the ablation and the first manuscript draft had been inspected, in response to internal adversarial review rounds
+(REVIEW/review_02, _03, _04 and _05). None of them changes the headline model, the splits or the confirmatory family.
+* **Negative control** (`src/evaluation/review_checks.py`, `run_all.py --stages review`): H and K annotations are randomly permuted among elements (seed 12345);
+  LR-H and Proposed are re-run on the identical splits (GROUP, TEMPORAL, NOVEL; no RAND). Output `results/raw_negctl.csv`. Prediction: if the benefit comes from the
+  biological content of the hierarchy, shuffled models should lose it. The prediction was stated in the review before the run; the result is reported whichever way it came out.
+* **Coverage of unseen elements** (`coverage_unseen*.{csv,json}`) and **family-level recall of withheld alleles** (`family_recall*.csv`): descriptive, no model refit.
+* **Isolate-weighted sensitivity** of the Proposed-minus-LR-A difference (`review_checks.json`), added because pair-level averages weight a 400-isolate pair like a 9,000-isolate pair.
+* `FeatureStore.build(shuffle_hk_seed=...)` and `splits.novel_allele_splits(...)['extra']['held']` were added for these checks; default behaviour is unchanged (tests in `tests/test_review_checks.py`).
+* Leakage-audit interpretation corrected before submission: the "twin label agreement" is the accuracy of a majority-phenotype lookup for isolates with an identical genotype in training;
+  its complement is an *upper bound* on the unavoidable error for those isolates, not a floor (REVIEW/review_02).

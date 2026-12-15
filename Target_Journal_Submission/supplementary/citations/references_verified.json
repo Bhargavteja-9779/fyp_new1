@@ -34,7 +34,10 @@
   "brodersen2010": "10.1109/icpr.2010.764",
   "chicco2020": "10.1186/s12864-019-6413-7",
   "bush2010": "10.1128/aac.01009-09",
-  "hooper2015": "10.1111/nyas.12830"
+  "hooper2015": "10.1111/nyas.12830",
+  "ghosh2025": "10.1101/2025.07.03.663053",
+  "zheng2026": "10.1128/spectrum.02592-25",
+  "sardar2026": "10.1093/bib/bbag269"
  },
  "no_doi_openalex_confirmed": {
   "holm1979": "Holm S. A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics 6:65-70 (1979)",

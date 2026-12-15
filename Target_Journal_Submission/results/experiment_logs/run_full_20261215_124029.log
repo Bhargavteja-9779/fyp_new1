@@ -1,0 +1,5 @@
+mode full | python 3.13.18 | hardware: {'device': 'cpu', 'cpu_count': 4, 'platform': 'Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39', 'python': '3.13.18', 'torch': '2.15.0+cpu'}
+negative control: 4050 rows
+coverage: {"NOVEL": {"n_splits": 743, "flagged_share": 0.2763698471255934, "occ": 246675, "family_seen": 0.6856106212627952, "anyH_seen": 0.9776183237052802, "class_seen": 0.993704266747745, "H_or_K_seen": 0.9957190635451505, "flagged_fully_covered": 0.9937827184441874, "flagged_fully_covered_anyH": 0.9941122343666455}, "TEMPORAL": {"n_splits": 101, "flagged_share": 0.10584838432239833, "occ": 15252, "family_seen": 0.5401914503015998, "anyH_seen": 0.9137817991083137, "class_seen": 0.9577104642014163, "H_or_K_seen": 0.9672829792814057, "flagged_fully_covered": 0.9585993422325402, "flagged_fully_covered_anyH": 0.9603404913909848}}
+family recall: 110983 resistant-carrier draws, 98 families
+finished full

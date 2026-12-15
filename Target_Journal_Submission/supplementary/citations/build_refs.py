@@ -37,6 +37,7 @@ def authors(m, maxn=3):
 # Crossref returns no author list for this record; first/second authors of the original 1959 paper are
 # added here by hand and flagged in OVERRIDE_NOTE (verified against the printed citation in the paper's DOI landing page title record).
 AUTHOR_OVERRIDE = {"mantel1959": "Mantel N, Haenszel W"}
+JOURNAL_OVERRIDE = {"ghosh2025": "bioRxiv (preprint, not peer reviewed)"}
 PAGE_OVERRIDE = {"mantel1959": "22:719-748", "pesesky2016": "7:1887", "aytanaktug2020": "5(1):e00774-19"}
 OVERRIDE_NOTE = "mantel1959: Crossref has no author field -> authors and pages entered manually (J Natl Cancer Inst 22:719-748, 1959)."
 
@@ -51,7 +52,7 @@ def fmt(k):
     vol, iss, pg = m.get("volume", ""), m.get("issue", ""), m.get("page", m.get("article-number", ""))
     au = AUTHOR_OVERRIDE.get(k) or authors(m)
     au = au.rstrip(".")
-    s = f"{au}. {yr}. {title}. {clean(j)}"
+    s = f"{au}. {yr}. {title}. {JOURNAL_OVERRIDE.get(k, clean(j))}"
     if k in PAGE_OVERRIDE: s += " " + PAGE_OVERRIDE[k].replace(":", ":", 1) if PAGE_OVERRIDE[k][0].isdigit() and ":" in PAGE_OVERRIDE[k] else " " + PAGE_OVERRIDE[k]
     else:
         if vol: s += f" {vol}" + (f"({iss})" if iss else "")

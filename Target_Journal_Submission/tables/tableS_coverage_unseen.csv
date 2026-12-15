@@ -1,0 +1,3 @@
+split,n_test,n_flagged,n_occ,occ_family_seen,occ_anyH_seen,occ_class_seen,flagged_fully_covered_anyH_or_class
+NOVEL,581981,160842,246675,169123,241154,245122,159895
+TEMPORAL,97668,10338,15252,8239,13937,14607,9928

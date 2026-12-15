@@ -21,7 +21,9 @@ class FeatureStore:
         self.acc_index = {a: i for i, a in enumerate(iso.target_acc)}
 
     @staticmethod
-    def build(org, proc_dir, ref_dir):
+    def build(org, proc_dir, ref_dir, shuffle_hk_seed=None):
+        """shuffle_hk_seed: negative control. When set, the hierarchy (H) and attribute (K) feature sets are randomly permuted among the
+        elements that carry any, so H and K keep their sparsity but no longer encode which mechanism an element belongs to."""
         cat = Catalog(ref_dir)
         tg = TAXGROUP[org]
         iso = pd.read_pickle(f"{proc_dir}/{org}.isolates.pkl.gz").reset_index(drop=True)
@@ -31,6 +33,14 @@ class FeatureStore:
         cols = {"A": [], "H": [], "K": [], "S": []}
         a_info = {}
         cache = {}
+        if shuffle_hk_seed is not None:
+            uniq = sorted({t for toks in iso.tokens for t in set(toks)})
+            for t in uniq: cache[t] = element_features(t, tg, cat)
+            rng = np.random.RandomState(shuffle_hk_seed)
+            with_hk = [t for t in uniq if cache[t][1] or cache[t][2]]
+            perm = rng.permutation(len(with_hk))
+            swapped = {t: (cache[t][0], cache[with_hk[j]][1], cache[with_hk[j]][2], cache[t][3]) for t, j in zip(with_hk, perm)}
+            cache.update(swapped)
         for i, toks in enumerate(iso.tokens):
             for t in set(toks):
                 if t not in cache:

@@ -123,6 +123,30 @@ def build():
         for _, r in g.iterrows(): put(f"spgain_{s_}_{r.org}", r.mean_gain, "statistics.json:per_species_gain_vs_LR-A", "{:+.3f}")
     for s_, lst in E["gain_by_class"].items():
         for r in lst: put(f"gainclass_{s_}_{r['drug_class']}", r["mean"], "error_analysis.json:gain_by_class", "{:+.3f}"); put(f"gainclass_n_{s_}_{r['drug_class']}", r["count"], "error_analysis.json:gain_by_class", "{}")
+    # ---- review-driven checks (review_checks.json, family_recall.csv)
+    RC = json.load(open(RES / "review_checks.json")); src = "review_checks.json"
+    for m in RC["negative_control_means"]:
+        k = f"neg_mean_{m['model']}_{m['split']}"
+        put(k, m["mean"], src); V[k + "_ci"] = f"{m['mean']:.3f} ({m['lo']:.3f}–{m['hi']:.3f})"; SRC[k + "_ci"] = src
+    for r in RC["negative_control"]:
+        k = f"neg_{r['split']}_{r['a']}_vs_{r['b']}"
+        V[k + "_hlci"] = f"{s3(r['hl'])} (95% CI {s3(r['hl_lo'])} to {s3(r['hl_hi'])})"; V[k + "_wtl"] = f"{r['wins']}/{r['ties']}/{r['losses']}"
+        V[k + "_pbh"] = p_fmt(r["wilcoxon_p_bh"]); V[k + "_hl"] = s3(r["hl"]); V[k + "_diff"] = s3(r["mean_diff"])
+        for suf in ("_hlci", "_wtl", "_pbh", "_hl", "_diff"): SRC[k + suf] = src + ":negative_control"
+    for w in RC["isolate_weighted"]:
+        k = f"wt_{w['split']}"
+        V[k + "_ci"] = f"{s3(w['weighted_mean_diff'])} (95% CI {s3(w['lo'])} to {s3(w['hi'])})"; SRC[k + "_ci"] = src + ":isolate_weighted"
+        put(k + "_unw", w["unweighted_mean_diff"], src + ":isolate_weighted", "{:+.3f}")
+    for sp_, c in RC["coverage_unseen"].items():
+        for f_, nm in [("family_seen", "fam"), ("anyH_seen", "anyh"), ("class_seen", "cls"), ("flagged_fully_covered", "full"), ("flagged_share", "flagshare")]:
+            put(f"cov_{sp_}_{nm}", 100 * c[f_], src + ":coverage_unseen", "{:.0f}")
+        put(f"cov_{sp_}_occ", c["occ"], src + ":coverage_unseen", "{:,}")
+    fam = pd.read_csv(RES / "family_recall.csv")
+    for _, r in fam.iterrows():
+        k = f"fam_{r.family}"
+        put(k + "_n", int(r.n_resistant_carrier_draws), "family_recall.csv", "{:,}"); put(k + "_pairs", int(r.n_pairs), "family_recall.csv", "{}")
+        for m in ("Proposed", "LR-A", "GBT-A", "R1"): put(f"{k}_{m}", 100 * r[f"recall_{m}"], "family_recall.csv", "{:.0f}")
+    put("fam_n_families", len(fam), "family_recall.csv", "{}"); put("fam_total_draws", int(fam.n_resistant_carrier_draws.sum()), "family_recall.csv", "{:,}")
     # ---- H5, McNemar
     for sp_, v in S["H5_descriptive"].items():
         put(f"h5_{sp_}_best", v["best_allele_learner"], "statistics.json:H5_descriptive", "{}")
@@ -148,6 +172,7 @@ def build():
     for s_, v in LA["residual_dependence"].items():
         put(f"leak_{s_}_cluster", 100 * v["cluster_mate_share_mean"], "results/leakage_audit.json", "{:.0f}"); put(f"leak_{s_}_twin", 100 * v["identical_genotype_share_mean"], "leakage_audit.json", "{:.0f}")
         put(f"leak_{s_}_agree", 100 * v["twin_label_agreement_mean"], "leakage_audit.json", "{:.1f}")
+        put(f"leak_{s_}_err", 100 - 100 * v["twin_label_agreement_mean"], "leakage_audit.json", "{:.1f}")
     put("leak_nsplits", LA["n_splits_checked"], "leakage_audit.json", "{:,}")
     # ---- efficiency
     for m, v in EB.items():

@@ -1,0 +1,40 @@
+{
+ "mean_ba_Proposed_RAND": 0.939,
+ "mean_ba_LR-A_RAND": 0.931,
+ "mean_ba_R1_RAND": 0.838,
+ "mean_ba_Proposed_GROUP": 0.924,
+ "mean_ba_LR-A_GROUP": 0.911,
+ "mean_ba_R1_GROUP": 0.837,
+ "mean_ba_Proposed_TEMPORAL": 0.899,
+ "mean_ba_LR-A_TEMPORAL": 0.879,
+ "mean_ba_R1_TEMPORAL": 0.813,
+ "mean_ba_Proposed_NOVEL": 0.91,
+ "mean_ba_LR-A_NOVEL": 0.849,
+ "mean_ba_R1_NOVEL": 0.834,
+ "H_NOVEL": {
+  "n": 93,
+  "hl": 0.0519,
+  "ci": [
+   0.0187,
+   0.09
+  ],
+  "wilcoxon_p": 4.621210600099466e-16,
+  "wins": 88,
+  "losses": 5
+ },
+ "H_TEMPORAL": {
+  "n": 101,
+  "hl": 0.0123,
+  "ci": [
+   0.0026,
+   0.0214
+  ],
+  "wilcoxon_p": 3.225269326061934e-07,
+  "wins": 72,
+  "losses": 27
+ },
+ "ba_from_predictions_vs_raw": {
+  "n_compared": 1688,
+  "max_abs_diff": 1.1102230246251565e-16
+ }
+}

@@ -1,7 +1,7 @@
 {
- "abstract_words": 236,
+ "abstract_words": 242,
  "importance_words": 141,
- "n_citations": 40,
+ "n_citations": 43,
  "cite_order": [
   "feldgarden2019",
   "feldgarden2021",
@@ -22,6 +22,9 @@
   "roberts2017",
   "hu2024",
   "pesesky2016",
+  "zheng2026",
+  "ghosh2025",
+  "sardar2026",
   "bush2010",
   "hooper2015",
   "kim2020vampr",
@@ -44,7 +47,7 @@
   "mantel1959",
   "mcnemar1947"
  ],
- "n_numeric_claims": 199,
+ "n_numeric_claims": 231,
  "unused_verified_refs": [
   "koh2021"
  ]

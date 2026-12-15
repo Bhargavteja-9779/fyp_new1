@@ -1,0 +1,379 @@
+[
+ {
+  "query": "(\"antimicrobial resistance\"[tiab] OR \"antibiotic resistance\"[tiab]) AND \"machine learning\"[tiab] AND (temporal[tiab] OR \"time-based\"[tiab] OR \"later isolates\"[tiab] OR prospective[tiab]) AND (genom*[tiab] OR \"whole-genome\"[tiab])",
+  "count": "31",
+  "hits": [
+   {
+    "pmid": "33472015",
+    "year": "2021",
+    "journal": "Annu Rev Food Sci Technol",
+    "title": "Emerging Applications of Machine Learning in Food Safety."
+   },
+   {
+    "pmid": "32747578",
+    "year": "2020",
+    "journal": "Proc Natl Acad Sci U S A",
+    "title": "Temporal encoding of bacterial identity and traits in growth dynamics."
+   },
+   {
+    "pmid": "40384974",
+    "year": "2025",
+    "journal": "Front Cell Infect Microbiol",
+    "title": "Advancements in AI-driven drug sensitivity testing research."
+   },
+   {
+    "pmid": "40853111",
+    "year": "2025",
+    "journal": "mBio",
+    "title": "Investigating genetic, antigenic, and structural diversity in the Neisseria gonorrhoeae outer membrane protein, PorB: implications for vaccine design."
+   },
+   {
+    "pmid": "41386627",
+    "year": "2026",
+    "journal": "Int J Antimicrob Agents",
+    "title": "Machine-learning and gene-synergy networks reveal interpretable drivers of antibiotic resistance in Staphylococcus aureus."
+   },
+   {
+    "pmid": "37022167",
+    "year": "2023",
+    "journal": "J Clin Microbiol",
+    "title": "Novel Clinical mNGS-Based Machine Learning Model for Rapid Antimicrobial Susceptibility Testing of Acinetobacter baumannii."
+   },
+   {
+    "pmid": "41183222",
+    "year": "2025",
+    "journal": "Emerg Microbes Infect",
+    "title": "Global genomic survey of Salmonella Kentucky: discovery of a chromosomeborne bla(NDM-5) and the emergence of ST314, an MDR clone mediated by the IncR plasmid."
+   },
+   {
+    "pmid": "41553751",
+    "year": "2026",
+    "journal": "Microb Genom",
+    "title": "Machine learning-based lineage prediction from antimicrobial susceptibility testing phenotypes for Escherichia coli sequence type 131 clade C surveillance across infection types."
+   },
+   {
+    "pmid": "37042517",
+    "year": "2023",
+    "journal": "Elife",
+    "title": "Rapid geographical source attribution of Salmonella enterica serovar Enteritidis genomes using hierarchical machine learning."
+   },
+   {
+    "pmid": "42731626",
+    "year": "2026",
+    "journal": "Clin Microbiol Infect",
+    "title": "Detection of antibiotic heteroresistance in clinical microbiology: current and emerging methodologies."
+   },
+   {
+    "pmid": "42796258",
+    "year": "2026",
+    "journal": "Medicina (Kaunas)",
+    "title": "Artificial Intelligence and Bioengineering Approaches for Antimicrobial Resistance Prediction."
+   },
+   {
+    "pmid": "42261281",
+    "year": "2026",
+    "journal": "Infect Drug Resist",
+    "title": "Artificial Intelligence for Antimicrobial Resistance Detection and Prediction in Klebsiella pneumoniae: A Systematic Review of Clinical Microbiology Applications."
+   },
+   {
+    "pmid": "41279520",
+    "year": "2025",
+    "journal": "bioRxiv",
+    "title": "From sequence to signature: Machine learning uncovers multiscale feature landscapes that predict AMR across ESKAPE pathogens."
+   },
+   {
+    "pmid": "42095666",
+    "year": "2026",
+    "journal": "Microbiol Spectr",
+    "title": "KEGG orthology-based machine learning reveals functional determinants of antimicrobial resistance in Acinetobacter baumannii."
+   },
+   {
+    "pmid": "42523430",
+    "year": "2026",
+    "journal": "bioRxiv",
+    "title": "amR: an R package suite to predict antimicrobial resistance in bacterial pathogens."
+   },
+   {
+    "pmid": "43054425",
+    "year": "2026",
+    "journal": "Front Microbiol",
+    "title": "Machine learning-driven prediction of antimicrobial resistance in Staphylococcus aureus using genomic and allelic signatures."
+   },
+   {
+    "pmid": "42981844",
+    "year": "2027",
+    "journal": "Water Res",
+    "title": "Antibiotic resistance gene classes show no detectable shift despite extensive microcystin-associated river microbiome reorganization."
+   },
+   {
+    "pmid": "43090123",
+    "year": "2026",
+    "journal": "Antibiotics (Basel)",
+    "title": "Phenotypic Antimicrobial Susceptibility Testing and Genotypic Resistance Detection in Gram-Negative Bacteria: A Proposed Round-Trip Framework."
+   },
+   {
+    "pmid": "42108632",
+    "year": "2026",
+    "journal": "Brief Bioinform",
+    "title": "Computational paradigms for antimicrobial resistance prediction: integrating multi-omics, structural modeling, and foundation artificial intelligence systems."
+   },
+   {
+    "pmid": "42823942",
+    "year": "2026",
+    "journal": "Wellcome Open Res",
+    "title": "Surveillance-Driven Machine Learning for Prediction of Antimicrobial Susceptibility: An Explainable Modeling Framework using the Pfizer ATLAS Dataset (2004 - 2023)."
+   },
+   {
+    "pmid": "42289215",
+    "year": "2026",
+    "journal": "J Microbiol Methods",
+    "title": "Artificial intelligence in clinical metagenomic pathogen detection: A critical review of pipeline integrations, challenges, and future directions."
+   },
+   {
+    "pmid": "42487707",
+    "year": "2026",
+    "journal": "Front Microbiol",
+    "title": "Genomic-island cassette architecture provides interpretable signal for exploratory classification of poultry-associated Enterococcus cecorum lineages."
+   },
+   {
+    "pmid": "42498094",
+    "year": "2026",
+    "journal": "Infect Genet Evol",
+    "title": "Global genomic surveillance of \u03b2-lactam resistance in Escherichia coli across human, animal, and environmental reservoirs."
+   },
+   {
+    "pmid": "42939184",
+    "year": "2026",
+    "journal": "Animals (Basel)",
+    "title": "From Microbiome Associations to Deployable Precision Probiotics in Animals: A Critical Narrative Review and Proposed Causal Evidence Framework for Next-Generation Probiotic Development."
+   },
+   {
+    "pmid": "42928177",
+    "year": "2026",
+    "journal": "BMC Med Inform Decis Mak",
+    "title": "Data heterogeneity and algorithmic bias in AI-based antimicrobial resistance prediction: a systematic review and mitigation framework."
+   }
+  ]
+ },
+ {
+  "query": "(\"antimicrobial resistance\"[tiab] OR \"antibiotic resistance\"[tiab]) AND (\"novel alleles\"[tiab] OR \"unseen alleles\"[tiab] OR \"new alleles\"[tiab] OR \"novel variants\"[tiab] OR \"unseen variants\"[tiab]) AND (\"machine learning\"[tiab] OR prediction[tiab])",
+  "count": "5",
+  "hits": [
+   {
+    "pmid": "27708258",
+    "year": "2016",
+    "journal": "Nat Commun",
+    "title": "Modelling proteins' hidden conformations to predict antibiotic resistance."
+   },
+   {
+    "pmid": "40214252",
+    "year": "2025",
+    "journal": "J Clin Microbiol",
+    "title": "Population structure of Helicobacter pylori and antibiotic resistance-associated variants in a high-risk area of gastric cancer."
+   },
+   {
+    "pmid": "27965630",
+    "year": "2016",
+    "journal": "Front Microbiol",
+    "title": "Evaluation of Machine Learning and Rules-Based Approaches for Predicting Antimicrobial Resistance Profiles in Gram-negative Bacilli from Whole Genome Sequence Data."
+   },
+   {
+    "pmid": "34100643",
+    "year": "2021",
+    "journal": "mSystems",
+    "title": "Whole-Genome Sequencing and Machine Learning Analysis of Staphylococcus aureus from Multiple Heterogeneous Sources in China Reveals Common Genetic Traits of Antimicrobial Resistance."
+   },
+   {
+    "pmid": "41688635",
+    "year": "2026",
+    "journal": "Sci Rep",
+    "title": "Structural modeling and docking analysis of canonical and novel resistance-associated missense mutations in Sudanese Escherichia coli."
+   }
+  ]
+ },
+ {
+  "query": "(\"antimicrobial resistance\"[tiab] OR \"antibiotic resistance\"[tiab]) AND (\"gene family\"[tiab] OR hierarch*[tiab] OR ontology[tiab]) AND \"machine learning\"[tiab] AND (phenotype[tiab] AND predict*[tiab])",
+  "count": "3",
+  "hits": [
+   {
+    "pmid": "35325021",
+    "year": "2022",
+    "journal": "Brief Bioinform",
+    "title": "Drug resistance prediction and resistance genes identification in Mycobacterium tuberculosis based on a hierarchical attentive neural network utilizing genome-wide variants."
+   },
+   {
+    "pmid": "27965630",
+    "year": "2016",
+    "journal": "Front Microbiol",
+    "title": "Evaluation of Machine Learning and Rules-Based Approaches for Predicting Antimicrobial Resistance Profiles in Gram-negative Bacilli from Whole Genome Sequence Data."
+   },
+   {
+    "pmid": "42192663",
+    "year": "2026",
+    "journal": "Antibiotics (Basel)",
+    "title": "Co-Resistance Structure and Multidrug Resistance-Associated Antimicrobials in Escherichia coli from Healthy Pigs in Japan: A Computational Analysis of JVARM Data, 2012-2023."
+   }
+  ]
+ },
+ {
+  "query": "(\"antimicrobial resistance\"[tiab] OR \"antibiotic resistance\"[tiab]) AND (\"out-of-distribution\"[tiab] OR \"distribution shift\"[tiab] OR \"dataset shift\"[tiab] OR \"covariate shift\"[tiab]) AND (genom*[tiab])",
+  "count": "2",
+  "hits": [
+   {
+    "pmid": "42108632",
+    "year": "2026",
+    "journal": "Brief Bioinform",
+    "title": "Computational paradigms for antimicrobial resistance prediction: integrating multi-omics, structural modeling, and foundation artificial intelligence systems."
+   },
+   {
+    "pmid": "42292667",
+    "year": "2026",
+    "journal": "Front Bioinform",
+    "title": "BIOGEN: evidence-grounded multi-agent reasoning framework for transcriptomic interpretation in antimicrobial resistance."
+   }
+  ]
+ },
+ {
+  "query": "(\"antimicrobial resistance\"[tiab] OR \"antibiotic resistance\"[tiab]) AND (\"data leakage\"[tiab] OR \"population structure\"[tiab] OR \"phylogenetic\"[tiab]) AND \"machine learning\"[tiab] AND (cross-validation[tiab] OR validation[tiab])",
+  "count": "17",
+  "hits": [
+   {
+    "pmid": "41072458",
+    "year": "2025",
+    "journal": "Lancet Microbe",
+    "title": "Estimating the association of antimicrobial resistance genes with minimum inhibitory concentration in Escherichia coli: an observational study."
+   },
+   {
+    "pmid": "31592520",
+    "year": "2019",
+    "journal": "ACM BCB",
+    "title": "Unexpected Predictors of Antibiotic Resistance in Housekeeping Genes of Staphylococcus Aureus."
+   },
+   {
+    "pmid": "42731626",
+    "year": "2026",
+    "journal": "Clin Microbiol Infect",
+    "title": "Detection of antibiotic heteroresistance in clinical microbiology: current and emerging methodologies."
+   },
+   {
+    "pmid": "38001096",
+    "year": "2023",
+    "journal": "Nat Commun",
+    "title": "Global pathogenomic analysis identifies known and candidate genetic antimicrobial resistance determinants in twelve species."
+   },
+   {
+    "pmid": "40210591",
+    "year": "2025",
+    "journal": "FEMS Microbiol Lett",
+    "title": "Using core genome and machine learning for serovar prediction in Salmonella enterica subspecies I strains."
+   },
+   {
+    "pmid": "42679575",
+    "year": "2026",
+    "journal": "J Hazard Mater",
+    "title": "Rapid SERS-machine learning-enabled virulence profiling of Acinetobacter baumannii for environmental surveillance."
+   },
+   {
+    "pmid": "42521015",
+    "year": "2026",
+    "journal": "Clin Microbiol Infect",
+    "title": "Artificial intelligence in antimicrobial stewardship: prediction, clinical applications, and implementation challenges."
+   },
+   {
+    "pmid": "42218717",
+    "year": "2026",
+    "journal": "Brief Bioinform",
+    "title": "Artificial intelligence for antimicrobial resistance: advancing reproducibility, interpretability, and clinical deployment."
+   },
+   {
+    "pmid": "41724709",
+    "year": "2026",
+    "journal": "Microbiologyopen",
+    "title": "Genomic Epidemiology and Machine Learning-Based Drug Discovery for Antimicrobial Resistant Diarrheagenic Escherichia coli."
+   },
+   {
+    "pmid": "37843883",
+    "year": "2023",
+    "journal": "Microb Genom",
+    "title": "The advantage of intergenic regions as genomic features for machine-learning-based host attribution of Salmonella Typhimurium from the USA."
+   },
+   {
+    "pmid": "42196654",
+    "year": "2026",
+    "journal": "Int J Environ Res Public Health",
+    "title": "Integrating Phenotypic and Genomic Data with Machine Learning to Predict Antimicrobial Resistance and Identify Genetic Biomarkers in E. coli."
+   },
+   {
+    "pmid": "41423186",
+    "year": "2026",
+    "journal": "Infect Genet Evol",
+    "title": "Comprehensive in silico genomic surveillance of \u03b2-lactam and methicillin resistance in Staphylococcus aureus: Machine learning-based analysis of lineage dynamics and global evolution."
+   },
+   {
+    "pmid": "41753579",
+    "year": "2026",
+    "journal": "Microorganisms",
+    "title": "GWAS and Machine Learning Screening of Genomic Determinants Underlying Host Adaptation in Swine and Chicken Salmonella Typhimurium Isolates."
+   },
+   {
+    "pmid": "42289215",
+    "year": "2026",
+    "journal": "J Microbiol Methods",
+    "title": "Artificial intelligence in clinical metagenomic pathogen detection: A critical review of pipeline integrations, challenges, and future directions."
+   },
+   {
+    "pmid": "42683100",
+    "year": "2026",
+    "journal": "Bioinform Adv",
+    "title": "A leakage-aware genomic prediction pipeline for meropenem resistance in Klebsiella pneumoniae using transformer-based resistome representation learning."
+   },
+   {
+    "pmid": "43160386",
+    "year": "2026",
+    "journal": "J Microbiol Methods",
+    "title": "Beyond the black box: A calibrated, gene-centric pipeline for high-precision ciprofloxacin resistance prediction in Salmonella enterica."
+   },
+   {
+    "pmid": "43057581",
+    "year": "2026",
+    "journal": "J Food Prot",
+    "title": "Integrating Pan-Genomics and Machine Learning into Foodborne Pathogen Traceability."
+   }
+  ]
+ },
+ {
+  "query": "\"AMRFinderPlus\"[tiab] AND \"machine learning\"[tiab] AND (phenotype[tiab] OR susceptibility[tiab])",
+  "count": "4",
+  "hits": [
+   {
+    "pmid": "39320197",
+    "year": "2024",
+    "journal": "Stud Health Technol Inform",
+    "title": "Prediction of Antibiotic Susceptibility in E. coli Isolates Using Machine Learning."
+   },
+   {
+    "pmid": "41806067",
+    "year": "2026",
+    "journal": "Mol Genet Genomics",
+    "title": "Staphylococcus aureus resistance to non-\u03b2-lactam antibiotics: global genomic epidemiology and machine learning feasibility assessment."
+   },
+   {
+    "pmid": "41423186",
+    "year": "2026",
+    "journal": "Infect Genet Evol",
+    "title": "Comprehensive in silico genomic surveillance of \u03b2-lactam and methicillin resistance in Staphylococcus aureus: Machine learning-based analysis of lineage dynamics and global evolution."
+   },
+   {
+    "pmid": "42661162",
+    "year": "2026",
+    "journal": "BMC Microbiol",
+    "title": "Comprehensive in silico genomics analysis of global trends and host-specific emergence of aminoglycoside resistance in Staphylococcus aureus: a One-Health perspective."
+   }
+  ]
+ },
+ {
+  "query": "(\"antimicrobial resistance\"[tiab]) AND (\"leave-one-species-out\"[tiab] OR \"cross-species\"[tiab] OR \"transfer\"[tiab]) AND \"machine learning\"[tiab] AND genotype[tiab]",
+  "count": "0",
+  "hits": []
+ }
+]

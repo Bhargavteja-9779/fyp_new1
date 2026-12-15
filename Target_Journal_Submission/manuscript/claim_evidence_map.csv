@@ -35,8 +35,8 @@ RESULTS / A leakage-audited benchmark of {{n_pairs}} species–drug pairs,We com
 RESULTS / A leakage-audited benchmark of {{n_pairs}} species–drug pairs,We compared four evaluation regimes (Methods). RAND is five-fold strat,leak_NOVEL_cluster,48,results/leakage_audit.json
 RESULTS / A leakage-audited benchmark of {{n_pairs}} species–drug pairs,We compared four evaluation regimes (Methods). RAND is five-fold strat,leak_NOVEL_twin,55,leakage_audit.json
 RESULTS / A leakage-audited benchmark of {{n_pairs}} species–drug pairs,We compared four evaluation regimes (Methods). RAND is five-fold strat,leak_RAND_twin,72,leakage_audit.json
-RESULTS / A leakage-audited benchmark of {{n_pairs}} species–drug pairs,We compared four evaluation regimes (Methods). RAND is five-fold strat,leak_TEMPORAL_agree,94.6,leakage_audit.json
-RESULTS / A leakage-audited benchmark of {{n_pairs}} species–drug pairs,We compared four evaluation regimes (Methods). RAND is five-fold strat,leak_RAND_agree,97.3,leakage_audit.json
+RESULTS / A leakage-audited benchmark of {{n_pairs}} species–drug pairs,We compared four evaluation regimes (Methods). RAND is five-fold strat,leak_RAND_err,2.7,leakage_audit.json
+RESULTS / A leakage-audited benchmark of {{n_pairs}} species–drug pairs,We compared four evaluation regimes (Methods). RAND is five-fold strat,leak_TEMPORAL_err,5.4,leakage_audit.json
 RESULTS / Allele-level models lose accuracy under temporal and unseen-allele shift,Logistic regression on allele-level features (LR-A) reached a mean bal,ba_LR-A_RAND_ci,0.931 (95% CI 0.905–0.957),results/summary_by_split_model.csv
 RESULTS / Allele-level models lose accuracy under temporal and unseen-allele shift,Logistic regression on allele-level features (LR-A) reached a mean bal,ba_LR-A_GROUP_ci,0.911 (95% CI 0.872–0.942),results/summary_by_split_model.csv
 RESULTS / Allele-level models lose accuracy under temporal and unseen-allele shift,Logistic regression on allele-level features (LR-A) reached a mean bal,ba_LR-A_TEMPORAL_ci,0.879 (95% CI 0.839–0.934),results/summary_by_split_model.csv
@@ -75,6 +75,8 @@ RESULTS / Hierarchy and class features improve accuracy under shift (pre-specifi
 RESULTS / Hierarchy and class features improve accuracy under shift (pre-specified tests),"Species–drug pairs within a species share isolates, so pair-level Wilc",sens_TEMPORAL_LR-A_holm,0.020,statistics.json:confirmatory_one_pair_per_class
 RESULTS / Hierarchy and class features improve accuracy under shift (pre-specified tests),"Species–drug pairs within a species share isolates, so pair-level Wilc",sens_NOVEL_R1_hl_lo,-0.004,statistics.json:confirmatory_one_pair_per_class
 RESULTS / Hierarchy and class features improve accuracy under shift (pre-specified tests),"Species–drug pairs within a species share isolates, so pair-level Wilc",sens_NOVEL_R1_hl_hi,+0.165,statistics.json:confirmatory_one_pair_per_class
+RESULTS / Hierarchy and class features improve accuracy under shift (pre-specified tests),"Species–drug pairs within a species share isolates, so pair-level Wilc",wt_NOVEL_ci,+0.094 (95% CI +0.024 to +0.131),review_checks.json:isolate_weighted
+RESULTS / Hierarchy and class features improve accuracy under shift (pre-specified tests),"Species–drug pairs within a species share isolates, so pair-level Wilc",wt_TEMPORAL_ci,+0.009 (95% CI +0.002 to +0.021),review_checks.json:isolate_weighted
 RESULTS / Hierarchy and class features improve accuracy under shift (pre-specified tests),Per-pair McNemar tests on the pooled predictions agreed in direction. ,mcn_NOVEL_LR-A_better,77,statistics.json:mcnemar_summary
 RESULTS / Hierarchy and class features improve accuracy under shift (pre-specified tests),Per-pair McNemar tests on the pooled predictions agreed in direction. ,mcn_NOVEL_LR-A_n,93,statistics.json:mcnemar_summary
 RESULTS / Hierarchy and class features improve accuracy under shift (pre-specified tests),Per-pair McNemar tests on the pooled predictions agreed in direction. ,mcn_NOVEL_LR-A_worse,1,statistics.json:mcnemar_summary
@@ -115,6 +117,34 @@ RESULTS / No cost on familiar data,Under random and cluster-disjoint splits the 
 "RESULTS / The gain comes from the mechanism hierarchy, not from masking",Because the headline model used a fixed regularisation strength (C = 1,csens_TEMPORAL_Proposed_vs_LR-A_10_diff,+0.014,statistics.json:C_sensitivity
 "RESULTS / The gain comes from the mechanism hierarchy, not from masking",Because the headline model used a fixed regularisation strength (C = 1,csens_TEMPORAL_Proposed_C1_vs_bestC_LR-A_3_hlci,+0.012 (95% CI +0.003 to +0.020),statistics.json:C_sensitivity
 "RESULTS / The gain comes from the mechanism hierarchy, not from masking",Because the headline model used a fixed regularisation strength (C = 1,csens_NOVEL_Proposed_C1_vs_bestC_LR-A_0.3_hlci,+0.051 (95% CI +0.018 to +0.088),statistics.json:C_sensitivity
+RESULTS / The gain depends on the content of the hierarchy annotations,The improvement could in principle reflect the extra features or the r,neg_mean_Proposed-shuf_NOVEL_ci,0.848 (0.821–0.875),review_checks.json
+RESULTS / The gain depends on the content of the hierarchy annotations,The improvement could in principle reflect the extra features or the r,neg_NOVEL_Proposed-shuf_vs_LR-A_hlci,-0.001 (95% CI -0.007 to +0.004),review_checks.json:negative_control
+RESULTS / The gain depends on the content of the hierarchy annotations,The improvement could in principle reflect the extra features or the r,neg_NOVEL_Proposed_vs_Proposed-shuf_hlci,+0.053 (95% CI +0.025 to +0.088),review_checks.json:negative_control
+RESULTS / The gain depends on the content of the hierarchy annotations,The improvement could in principle reflect the extra features or the r,neg_NOVEL_Proposed_vs_Proposed-shuf_wtl,88/0/5,review_checks.json:negative_control
+RESULTS / The gain depends on the content of the hierarchy annotations,The improvement could in principle reflect the extra features or the r,neg_mean_Proposed-shuf_TEMPORAL_ci,0.876 (0.832–0.933),review_checks.json
+RESULTS / The gain depends on the content of the hierarchy annotations,The improvement could in principle reflect the extra features or the r,neg_TEMPORAL_Proposed_vs_Proposed-shuf_hlci,+0.016 (95% CI +0.003 to +0.031),review_checks.json:negative_control
+RESULTS / The gain depends on the content of the hierarchy annotations,The improvement could in principle reflect the extra features or the r,neg_TEMPORAL_Proposed-shuf_vs_LR-A_hlci,-0.002 (95% CI -0.008 to +0.002),review_checks.json:negative_control
+RESULTS / The gain depends on the content of the hierarchy annotations,The improvement could in principle reflect the extra features or the r,neg_GROUP_Proposed-shuf_vs_LR-A_hlci,-0.003 (95% CI -0.008 to -0.0005),review_checks.json:negative_control
+RESULTS / The gain depends on the content of the hierarchy annotations,The improvement could in principle reflect the extra features or the r,neg_mean_LR-H_NOVEL,0.912,review_checks.json
+RESULTS / The gain depends on the content of the hierarchy annotations,The improvement could in principle reflect the extra features or the r,neg_mean_LR-H-shuf_NOVEL,0.838,review_checks.json
+RESULTS / The gain depends on the content of the hierarchy annotations,The hierarchy can only help if an unseen element is related to element,cov_NOVEL_occ,"246,675",review_checks.json:coverage_unseen
+RESULTS / The gain depends on the content of the hierarchy annotations,The hierarchy can only help if an unseen element is related to element,cov_NOVEL_fam,69,review_checks.json:coverage_unseen
+RESULTS / The gain depends on the content of the hierarchy annotations,The hierarchy can only help if an unseen element is related to element,cov_NOVEL_anyh,98,review_checks.json:coverage_unseen
+RESULTS / The gain depends on the content of the hierarchy annotations,The hierarchy can only help if an unseen element is related to element,cov_TEMPORAL_occ,"15,252",review_checks.json:coverage_unseen
+RESULTS / The gain depends on the content of the hierarchy annotations,The hierarchy can only help if an unseen element is related to element,cov_TEMPORAL_fam,54,review_checks.json:coverage_unseen
+RESULTS / The gain depends on the content of the hierarchy annotations,The hierarchy can only help if an unseen element is related to element,cov_TEMPORAL_anyh,91,review_checks.json:coverage_unseen
+RESULTS / The gain depends on the content of the hierarchy annotations,The hierarchy can only help if an unseen element is related to element,cov_TEMPORAL_cls,96,review_checks.json:coverage_unseen
+RESULTS / The gain depends on the content of the hierarchy annotations,The hierarchy can only help if an unseen element is related to element,cov_NOVEL_cls,99,review_checks.json:coverage_unseen
+RESULTS / The gain depends on the content of the hierarchy annotations,The hierarchy can only help if an unseen element is related to element,cov_TEMPORAL_fam,54,review_checks.json:coverage_unseen
+RESULTS / The gain depends on the content of the hierarchy annotations,The recovery of withheld alleles was concrete at the level of gene fam,fam_n_families,98,family_recall.csv
+RESULTS / The gain depends on the content of the hierarchy annotations,The recovery of withheld alleles was concrete at the level of gene fam,fam_blaCMY_Proposed,97,family_recall.csv
+RESULTS / The gain depends on the content of the hierarchy annotations,The recovery of withheld alleles was concrete at the level of gene fam,fam_blaCMY_LR-A,25,family_recall.csv
+RESULTS / The gain depends on the content of the hierarchy annotations,The recovery of withheld alleles was concrete at the level of gene fam,fam_blaCTX-M_Proposed,95,family_recall.csv
+RESULTS / The gain depends on the content of the hierarchy annotations,The recovery of withheld alleles was concrete at the level of gene fam,fam_blaCTX-M_LR-A,48,family_recall.csv
+RESULTS / The gain depends on the content of the hierarchy annotations,The recovery of withheld alleles was concrete at the level of gene fam,fam_gyrA_Proposed,93,family_recall.csv
+RESULTS / The gain depends on the content of the hierarchy annotations,The recovery of withheld alleles was concrete at the level of gene fam,fam_gyrA_LR-A,47,family_recall.csv
+RESULTS / The gain depends on the content of the hierarchy annotations,The recovery of withheld alleles was concrete at the level of gene fam,fam_dfrA_Proposed,96,family_recall.csv
+RESULTS / The gain depends on the content of the hierarchy annotations,The recovery of withheld alleles was concrete at the level of gene fam,fam_dfrA_LR-A,35,family_recall.csv
 RESULTS / Isolates that carry unseen elements are less reliably classified and can be flagged,Any test isolate carrying an allele-level element absent from the trai,triage_TEMPORAL_Proposed_workload,10.6,error_analysis.json
 RESULTS / Isolates that carry unseen elements are less reliably classified and can be flagged,Any test isolate carrying an allele-level element absent from the trai,h4_Proposed_nflag,"10,338",statistics.json:H4
 RESULTS / Isolates that carry unseen elements are less reliably classified and can be flagged,Any test isolate carrying an allele-level element absent from the trai,h4_Proposed_nunfl,"87,330",H4
@@ -197,4 +227,6 @@ DISCUSSION,"Our results complement, and do not replace, catalogue-based and rule
 DISCUSSION,"Our results complement, and do not replace, catalogue-based and rule-b",me_Proposed_NOVEL,0.087,results/summary_by_split_model.csv
 DISCUSSION,The unseen-element flag is a practical by-product. It needs no extra m,triage_TEMPORAL_Proposed_workload,10.6,error_analysis.json
 DISCUSSION,The unseen-element flag is a practical by-product. It needs no extra m,triage_TEMPORAL_Proposed_capture,29.4,error_analysis.json
+DISCUSSION / Limitations,(i) Collection year is confounded with surveillance programme and sequ,leak_RAND_err,2.7,leakage_audit.json
+DISCUSSION / Limitations,(i) Collection year is confounded with surveillance programme and sequ,leak_TEMPORAL_err,5.4,leakage_audit.json
 MATERIALS AND METHODS / Data,We downloaded the NCBI Pathogen Detection AMR metadata files (latest_s,n_pairs,108,tables/table1_dataset.csv
