@@ -13,6 +13,7 @@ from collect_numbers import build
 from docx_render import Doc, add_runs
 import manuscript_text as MT
 import build_refs
+EQUATIONS = json.load(open(pathlib.Path(__file__).resolve().parent / "equations.json"))     # Office Math for the display equations (make_equations.py)
 
 FIG, TAB, RES = TJS / "figures", TJS / "tables", TJS / "results"
 V, SRC = build()
@@ -164,7 +165,7 @@ def build_main(out):
         elif kind == "p":
             d.para(prep(blk[1], sec), align="justify")
         elif kind == "eq":
-            d.equation(blk[1], blk[2])
+            d.equation(blk[1], blk[2], omml=EQUATIONS.get(str(blk[2]), {}).get("omml"))
         elif kind == "fig":
             _, fn, label, cap = blk
             d.figure(FIG / fn, prep(cap, sec), label=label); fig_seen.append(label)
@@ -343,6 +344,9 @@ def build_supp(out):
     d.save(out)
 
 def main():
+    if "--pdf-variant" in sys.argv:       # same manuscript with text-typeset equations, for PDF conversion where LibreOffice Math is not installed
+        dest = pathlib.Path(sys.argv[sys.argv.index("--pdf-variant") + 1]); dest.mkdir(parents=True, exist_ok=True); EQUATIONS.clear()
+        build_main(dest / "Final_Manuscript.docx"); print("wrote PDF-variant DOCX (text equations) to", dest); return
     out = TJS / "manuscript"; out.mkdir(exist_ok=True)
     wc_ab, wc_im = build_main(out / "Final_Manuscript.docx")
     build_supp(TJS / "supplementary" / "Supplementary_Material.docx")

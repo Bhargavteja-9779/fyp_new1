@@ -35,6 +35,9 @@ python run_all.py --mode full --out ../results_rerun   # same, in a new folder, 
 | `figures`, `tables` | figures and tables | `../figures/`, `../tables/` |
 
 To rebuild the manuscript and supplement after a run: `python ../manuscript/build/build_manuscript.py` (needs `python-docx`; PDF conversion uses LibreOffice).
+The three display equations are native Word equations (Office Math) stored in `manuscript/build/equations.json` (regenerate with `make_equations.py`, which needs `pandoc`). A LibreOffice installation
+without its Math module does not draw them, so the PDF is converted from a variant of the same DOCX whose equations are typeset as text: `python ../manuscript/build/build_manuscript.py --pdf-variant DIR`, then
+`soffice --headless --convert-to pdf DIR/Final_Manuscript.docx`. Word shows the native equations.
 
 ## Layout
 
@@ -81,7 +84,7 @@ Wall-clock times of the reported run (4-core CPU, no GPU, Python 3.13; stage tim
 | `error`, `figures`, `tables` | under 1 min together |
 | **All stages** | **about 66 min** |
 
-`python run_all.py --mode quick` (two species, reduced replication, no `extra`/`sens`/review stages) finishes in about one minute. It is a smoke test and is never used for reported numbers.
+`python run_all.py --mode quick` (two species, reduced replication, no `extra`/`sens`/review stages) finishes in about two minutes (137 s measured in a fresh clone). It is a smoke test and is never used for reported numbers.
 
 ## Verify a re-run
 

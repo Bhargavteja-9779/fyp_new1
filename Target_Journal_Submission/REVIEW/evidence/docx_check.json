@@ -1,0 +1,47 @@
+{
+ "checks": {
+  "manuscript reopens": true,
+  "3 native equations": true,
+  "equations survive a pandoc round trip to LaTeX (3 display equations, argmin present)": true,
+  "6 tables, 6 figures in manuscript": true,
+  "continuous line numbers": true,
+  "page-number footer": true,
+  "no unresolved braces or TODO anywhere": true
+ },
+ "files": {
+  "manuscript": {
+   "paragraphs": 159,
+   "tables": 9,
+   "drawings": 6,
+   "native_equations": 3,
+   "line_numbers": true,
+   "unresolved_braces": 0,
+   "todo": 0,
+   "placeholders": 3,
+   "footer_part": true,
+   "equations_roundtrip_display_math": 3
+  },
+  "supplement": {
+   "paragraphs": 89,
+   "tables": 33,
+   "drawings": 2,
+   "native_equations": 0,
+   "line_numbers": false,
+   "unresolved_braces": 0,
+   "todo": 0,
+   "placeholders": 0,
+   "footer_part": true
+  },
+  "cover_letter": {
+   "paragraphs": 12,
+   "tables": 0,
+   "drawings": 0,
+   "native_equations": 0,
+   "line_numbers": false,
+   "unresolved_braces": 0,
+   "todo": 0,
+   "placeholders": 9,
+   "footer_part": false
+  }
+ }
+}

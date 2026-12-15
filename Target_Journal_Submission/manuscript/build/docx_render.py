@@ -14,6 +14,30 @@ HEAD_FONT = "Arial"
 TAG_RE = re.compile(r"(</?(?:i|b|sup|sub)>)")
 
 
+# Child order required by the WordprocessingML schema (ECMA-376); Word can reject or repair files that violate it.
+_ORDER = {
+    "tblPr": ["tblStyle", "tblpPr", "tblOverlap", "bidiVisual", "tblStyleRowBandSize", "tblStyleColBandSize", "tblW", "jc", "tblCellSpacing", "tblInd", "tblBorders", "shd",
+              "tblLayout", "tblCellMar", "tblLook", "tblCaption", "tblDescription"],
+    "tcPr": ["cnfStyle", "tcW", "gridSpan", "hMerge", "vMerge", "tcBorders", "shd", "noWrap", "tcMar", "textDirection", "tcFitText", "vAlign", "hideMark"],
+    "sectPr": ["headerReference", "footerReference", "footnotePr", "endnotePr", "type", "pgSz", "pgMar", "paperSrc", "pgBorders", "lnNumType", "pgNumType", "cols", "formProt",
+               "vAlign", "noEndnote", "titlePg", "textDirection", "bidi", "rtlGutter", "docGrid", "printerSettings"],
+}
+
+def finalize(document):
+    """Put the children of tblPr, tcPr and sectPr into schema order and give <w:zoom> its required percent attribute."""
+    W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    body = document.element
+    for tag, order in _ORDER.items():
+        rank = {W + n: i for i, n in enumerate(order)}
+        for el in body.iter(W + tag):
+            kids = list(el)
+            srt = sorted(kids, key=lambda k: rank.get(k.tag, len(order)))      # stable: unknown tags keep their relative order at the end
+            if srt != kids:
+                for k in kids: el.remove(k)
+                for k in srt: el.append(k)
+    for z in document.settings.element.iter(W + "zoom"):
+        if z.get(W + "percent") is None: z.set(W + "percent", "100")
+
 def _set_font(run, name=None, size=None, bold=None, italic=None, color=None):
     if name:
         run.font.name = name
@@ -122,8 +146,28 @@ class Doc:
         if indent: p.paragraph_format.left_indent = Inches(indent)
         return p
 
-    def equation(self, text, number):
-        """Display equation: centred expression, right-aligned number (tab stops), inline tags allowed."""
+    def equation(self, text, number, omml=None):
+        """Display equation.  With `omml` (Office Math XML, see make_equations.py) the equation is a native, editable Word equation, centred in a borderless
+        one-row table whose right cell holds the number; without it, a centred text expression with a right-aligned number (tab stops), inline tags allowed."""
+        if omml:
+            from lxml import etree
+            M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
+            math = etree.fromstring(f'<root xmlns:m="{M}">{omml}</root>')[0]
+            dpr_order = [f"{{{M}}}{n}" for n in ("begChr", "sepChr", "endChr", "grow", "shp", "ctrlPr")]     # pandoc writes endChr before sepChr; the schema wants begChr, sepChr, endChr
+            for dpr in math.iter(f"{{{M}}}dPr"):
+                kids = sorted(list(dpr), key=lambda k: dpr_order.index(k.tag) if k.tag in dpr_order else len(dpr_order))
+                for k in list(dpr): dpr.remove(k)
+                for k in kids: dpr.append(k)
+            tbl = self.d.add_table(rows=1, cols=3); tbl.autofit = False; tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+            for c, w in zip(tbl.rows[0].cells, (0.5, 5.5, 0.5)): c.width = Inches(w)
+            mp = etree.SubElement(tbl.rows[0].cells[1].paragraphs[0]._p, f"{{{M}}}oMathPara")
+            jc = etree.SubElement(etree.SubElement(mp, f"{{{M}}}oMathParaPr"), f"{{{M}}}jc"); jc.set(f"{{{M}}}val", "center"); mp.append(math)
+            for c in (tbl.rows[0].cells[0], tbl.rows[0].cells[1]): c.paragraphs[0].paragraph_format.space_after = Pt(0)
+            q = tbl.rows[0].cells[2].paragraphs[0]; q.alignment = WD_ALIGN_PARAGRAPH.RIGHT; q.paragraph_format.space_after = Pt(0)
+            add_runs(q, "(" + str(number) + ")", size=self.body_size)
+            tbl.rows[0].cells[2].vertical_alignment = 1; tbl.rows[0].cells[1].vertical_alignment = 1
+            sp = self.d.add_paragraph(); sp.paragraph_format.space_after = Pt(2); sp.paragraph_format.space_before = Pt(0)
+            return tbl
         from docx.enum.text import WD_TAB_ALIGNMENT
         p = self.d.add_paragraph(); pf = p.paragraph_format
         pf.tab_stops.add_tab_stop(Inches(3.25), WD_TAB_ALIGNMENT.CENTER); pf.tab_stops.add_tab_stop(Inches(6.5), WD_TAB_ALIGNMENT.RIGHT)
@@ -161,7 +205,7 @@ class Doc:
         t.alignment = WD_TABLE_ALIGNMENT.CENTER
         t.autofit = False
         tblPr = t._tbl.tblPr
-        lay = OxmlElement("w:tblLayout"); lay.set(qn("w:type"), "fixed"); tblPr.append(lay)
+        # (python-docx has already written <w:tblLayout w:type="fixed"/> for autofit = False; a second one would break the schema)
         tw = tblPr.find(qn("w:tblW"))
         if tw is None:
             tw = OxmlElement("w:tblW"); tblPr.append(tw)
@@ -171,10 +215,8 @@ class Doc:
             gc.set(qn("w:w"), str(int(w * 1440)))
         # cell margins
         mar = OxmlElement("w:tblCellMar")
-        for side in ("top", "bottom"):
-            e = OxmlElement(f"w:{side}"); e.set(qn("w:w"), "30"); e.set(qn("w:type"), "dxa"); mar.append(e)
-        for side in ("left", "right"):
-            e = OxmlElement(f"w:{side}"); e.set(qn("w:w"), "60"); e.set(qn("w:type"), "dxa"); mar.append(e)
+        for side, w in (("top", "30"), ("left", "60"), ("bottom", "30"), ("right", "60")):          # schema order: top, left, bottom, right
+            e = OxmlElement(f"w:{side}"); e.set(qn("w:w"), w); e.set(qn("w:type"), "dxa"); mar.append(e)
         tblPr.append(mar)
         align = align or (["l"] + ["c"] * (n - 1))
         for ri, row in enumerate([header] + rows):
@@ -229,4 +271,5 @@ class Doc:
     def save(self, path):
         self.d.core_properties.author = ""
         self.d.core_properties.title = ""
+        finalize(self.d)
         self.d.save(str(path))
