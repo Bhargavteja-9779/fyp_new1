@@ -1,4 +1,4 @@
-# Final audit (phases 22, 23, 34 and 35)
+# Final audit (phases 22, 23, 34, 35, 37 and 42)
 
 > Written by the author-agent. These are *self-conducted* audits; every check names the script or file that can be re-run (`REVIEW/evidence/`, `code/tests/`, `code/scripts/`). Numbers are filled from the machine-generated result files of the deterministic run 2 (`REVIEW/build_reviews.py`).
 
@@ -43,7 +43,7 @@
 
 | Check (all run on the final build) | Result |
 |---|---|
-| No unresolved placeholders, NaN or TODO in the manuscript (three author-completion placeholders remain by design) | pass |
+| No unresolved placeholders, NaN or TODO in the manuscript (four author-completion placeholders remain by design; the cover letter has eleven bracketed fields) | pass |
 | Abstract 248 words (assumed limit 250); Importance statement 141 words (assumed limit 150) | pass |
 | Every table and figure cited has a caption and vice versa; first citation in numerical order | pass |
 | Every supplementary item cited in the main text exists in the supplement | pass |
@@ -82,3 +82,20 @@ The test of reproducibility was done as a stranger would do it: a **fresh `git c
 **What this does and does not show.** After the D6 fix, every result file produced by the pipeline has now been reproduced in a fresh clone under a hash seed different from the one used for the committed run: round 4 covers all files except the three robustness files, and round 5 covers those three after the fix. Round 4 was made before the fix and round 5 after it, so no single end-to-end re-run of the *final* code exists; the fix touches only `perturb_rows` and all other stages are byte-for-byte unchanged since round 4 (`git diff 6e66615..bd9e9c9 -- code/src code/run_all.py code/config code/scripts` is the single changed line in `robustness.py`; the other changes between the two commits are tests, DEVIATIONS, README, the three robustness result files, the tables and figure 5 derived from them, the manuscript, supplement and cover letter, and audit files). A single complete re-run of the final commit (about 67 minutes) was not repeated. Not compared file by file: `predictions.parquet`, the efficiency/timing files, `run1_hash_order_comparison/`, and the figures and tables, which are derived from compared files (`compare_run_dirs.py` reads only CSV and JSON).
 
 **Limits that remain (not verified):** other CPU architectures (LightGBM and PyTorch can differ in the last digits; every comparison here used the same machine type), Windows and macOS, other Python or package versions, and a re-download of the Pathogen Detection data (which would give a different, larger snapshot; the committed snapshot is the pinned input). Timing columns are measurements and are expected to differ. Wall-clock times: `data` 14–15 s, 29 unit tests 7–13 s, quick mode 137 s, the three-pair check 121 s, all stages about 67 minutes on a 4-core CPU without a GPU.
+
+## Phase 42 — final self-decision
+
+**Decision: READY FOR SUBMISSION — conditional on the items below, which only the authors can complete or verify. This is a statement about the state of the package, not a prediction that the paper will be accepted or sent for review; the rejection-risk report (`rejection_risk_report.md`) lists thirteen categories of remaining risk, several of them High and some of them not fixable by computation.**
+
+*Why this is not "NOT READY — additional experiments required".* Every contribution has an experiment and every proposed component has an ablation (Phase 22 table above); the confirmatory family was pre-specified and corrected for multiplicity; the main limitation that further computation could address (baselines that might be under-tuned, and a gain that might depend on unseen elements having seen relatives) was addressed by the exploratory experiments E1 and E2 and their results are reported even where they weaken the claim (the temporal gain is small, its lower confidence limit reaches zero in the one-pair-per-class analysis, and the whole-family gain over the catalogue rule R1 is not distinguishable from zero). The limitations that remain cannot be removed inside this project: there is no independent external cohort, the eight species groups are few clusters for the species-level inference, and the temporal gain has no demonstrated mechanism. They are disclosed in the Limitations section and the cover letter (the Abstract states that the temporal gain was small and that its one-pair-per-class interval reached zero), and the claims were narrowed to match them.
+
+**Not done by the agent and required before submission (human):**
+1. Author names, affiliations, corresponding-author details, author contributions, funding and competing-interest statements (manuscript: four bracketed fields; cover letter: eleven).
+2. The AI-assistance disclosure. The experiments, code and first draft were produced by an AI coding agent; the authors must verify the work, accept responsibility for it and describe the assistance as the journal's policy requires.
+3. The originality, not-under-consideration and ethics confirmations, which can only be given by the authors, and suggested and excluded reviewers.
+4. A public repository with a persistent identifier and a licence for code and data.
+5. **Verification against the live journal pages, which returned HTTP 403 to automated access here:** mBio's current instructions to authors (scope, article types, word and figure limits, reference style, file formats), its current impact factor and quartile, its article-processing charge and its first-decision time. All of these are marked *unverified* in `journal_selection/journal_verification.md`; the 45-day median from receipt to acceptance was computed independently from Crossref records (n = 354) and is a distribution, not a promise (71.2% of those articles were accepted within 72 days, so 28.8% took longer, and the figure says nothing about what happens to a paper that is declined or sent back for revision).
+
+**What would change the decision to NOT READY:** the live mBio guidelines (item 5) excluding methods or benchmarking papers or requiring a structure that cannot be met without new work; a failure of the final end-to-end re-run described under Phase 35; or an error found in a claim–evidence line by the authors' own check. The fallback journal from the same publisher (mSystems) has a measured median of 79 days, which is above the 72-day limit and would need the author's agreement.
+
+**What this package does not claim:** that the method solves resistance prediction under shift, that results will hold in another surveillance programme or in clinical practice, that the 72-day limit will be met, that any review round was independent peer review, or that the risk of rejection is low.
