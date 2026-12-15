@@ -1,0 +1,154 @@
+"""Collect every number used in the manuscript from machine-generated result files.  V[key] is the formatted string, SRC[key] the file/field it came from.
+The manuscript text only references keys, so a number cannot be typed by hand; build_manuscript.py also writes claim_evidence_map.csv from this table."""
+import json, pathlib, sys
+import numpy as np, pandas as pd
+CODE = pathlib.Path(__file__).resolve().parents[2] / "code"; RES = CODE.parent / "results"; TAB = CODE.parent / "tables"
+sys.path.insert(0, str(CODE))
+V, SRC = {}, {}
+
+def put(k, val, src, fmt="{:.3f}"):
+    V[k] = fmt.format(val) if isinstance(val, (float, np.floating, int, np.integer)) and fmt else str(val); SRC[k] = src
+
+def ci(lo, hi, nd=3): return f"{lo:.{nd}f} to {hi:.{nd}f}"
+
+def p_fmt(p):
+    if p is None or (isinstance(p, float) and np.isnan(p)): return "NA"
+    if p < 1e-4: return "<0.0001"
+    return f"{p:.4f}" if p < 0.001 else f"{p:.3f}"
+
+def build():
+    S = json.load(open(RES / "statistics.json")); M = json.load(open(RES / "metrics.json")); E = json.load(open(RES / "error_analysis.json"))
+    LA = json.load(open(RES / "leakage_audit.json")); EB = json.load(open(RES / "efficiency_benchmark.json"))["models"]
+    summ = pd.read_csv(RES / "summary_by_split_model.csv"); df = pd.read_csv(RES / "raw_results.csv")
+    rob = pd.read_csv(RES / "robustness_summary.csv"); tax = pd.read_csv(RES / "error_taxonomy.csv"); tri = pd.read_csv(RES / "flag_triage.csv")
+    t1 = pd.read_csv(TAB / "table1_dataset.csv")
+    # ---- dataset
+    tot = t1[t1.Species == "Total"].iloc[0]
+    put("n_isolates", int(tot.Isolates), "tables/table1_dataset.csv", "{:,}"); put("n_pairs", int(tot.Pairs), "tables/table1_dataset.csv", "{}")
+    put("n_calls", int(tot.Labelled_calls), "tables/table1_dataset.csv", "{:,}")
+    sp = t1[t1.Species != "Total"]
+    put("n_species", len(sp), "tables/table1_dataset.csv", "{}")
+    put("n_rows_main", M["n_rows"], "results/metrics.json", "{:,}")
+    for _, r in sp.iterrows():
+        k = r.Species.replace(" ", "_").replace("/", "_").replace(".", "")
+        put(f"pairs_{k}", int(r.Pairs), "tables/table1_dataset.csv", "{}"); put(f"iso_{k}", int(r.Isolates), "tables/table1_dataset.csv", "{:,}")
+    from src.preprocessing.features import get_store
+    known = tot_occ = 0; na = nh = nk = 0; res_frac = []
+    for org in sorted(df.org.unique()):
+        st = get_store(org, str(CODE / "data/processed"), str(CODE / "data/reference"))
+        occ = np.asarray(st.blocks["A"].sum(0)).ravel(); kn = st.a_meta["known"].values.astype(bool)
+        known += occ[kn].sum(); tot_occ += occ.sum(); na += st.blocks["A"].shape[1]; nh += st.blocks["H"].shape[1]; nk += st.blocks["K"].shape[1]
+    put("pct_tokens_resolved", 100 * known / tot_occ, "recomputed from feature stores (a_meta.known)", "{:.1f}")
+    put("n_allele_features", na, "feature stores (sum over species)", "{:,}"); put("n_hier_features", nh, "feature stores", "{:,}"); put("n_class_features", nk, "feature stores", "{:,}")
+    put("year_min", int(sp.Year_min.min()), "table1"); put("year_max", int(sp.Year_max.max()), "table1")
+    V["year_min"] = str(int(sp.Year_min.min())); V["year_max"] = str(int(sp.Year_max.max()))
+    put("res_frac_overall", float(np.average(sp.Resistant_fraction, weights=sp.Labelled_calls)), "tables/table1_dataset.csv (call-weighted)", "{:.3f}")
+    # ---- splits counts
+    cnt = df[df.model == "Proposed"].groupby("split").agg(n_pairs=("drug", lambda s: s.groupby(df.loc[s.index, "org"]).nunique().sum()), n=("split_id", "nunique"))
+    for s in ["RAND", "GROUP", "TEMPORAL", "NOVEL"]:
+        sub = df[(df.model == "Proposed") & (df.split == s)]
+        put(f"npairs_{s}", sub[["org", "drug"]].drop_duplicates().shape[0], "raw_results.csv", "{}")
+        put(f"nsplits_{s}", sub[["org", "drug", "split_id"]].drop_duplicates().shape[0], "raw_results.csv", "{}")
+    put("nfits_main", len(df), "raw_results.csv", "{:,}")
+    # ---- headline metrics
+    for _, r in summ.iterrows():
+        k = f"{r.metric}_{r.model}_{r.split}"
+        put(k, r["mean"], "results/summary_by_split_model.csv"); put(k + "_lo", r.lo, "summary_by_split_model.csv"); put(k + "_hi", r.hi, "summary_by_split_model.csv")
+        V[k + "_ci"] = f"{r['mean']:.3f} (95% CI {r.lo:.3f}–{r.hi:.3f})"; SRC[k + "_ci"] = "results/summary_by_split_model.csv"
+    # ---- confirmatory
+    for r in S["confirmatory"]:
+        k = f"conf_{r['split']}_{r['comparator']}"
+        for f_, fm in [("n", "{}"), ("mean_a", "{:.3f}"), ("mean_b", "{:.3f}"), ("mean_diff", "{:+.3f}"), ("hl", "{:+.3f}"), ("hl_lo", "{:+.3f}"), ("hl_hi", "{:+.3f}"),
+                       ("wins", "{}"), ("ties", "{}"), ("losses", "{}"), ("rank_biserial", "{:.2f}")]:
+            put(f"{k}_{f_}", r[f_], "results/statistics.json:confirmatory", fm)
+        V[f"{k}_p"] = p_fmt(r["wilcoxon_p"]); V[f"{k}_holm"] = p_fmt(r["wilcoxon_p_holm"]); SRC[f"{k}_p"] = SRC[f"{k}_holm"] = "results/statistics.json:confirmatory"
+        V[f"{k}_hlci"] = f"{r['hl']:+.3f}, 95% CI {r['hl_lo']:+.3f} to {r['hl_hi']:+.3f}"; SRC[f"{k}_hlci"] = "statistics.json:confirmatory"
+    for r in S["confirmatory_one_pair_per_class"]:
+        k = f"sens_{r['split']}_{r['comparator']}"
+        for f_, fm in [("n", "{}"), ("mean_diff", "{:+.3f}"), ("hl", "{:+.3f}"), ("hl_lo", "{:+.3f}"), ("hl_hi", "{:+.3f}")]:
+            put(f"{k}_{f_}", r[f_], "statistics.json:confirmatory_one_pair_per_class", fm)
+        V[f"{k}_holm"] = p_fmt(r["wilcoxon_p_holm"]); SRC[f"{k}_holm"] = "statistics.json:confirmatory_one_pair_per_class"
+    for r in S["mixed_effects_sensitivity"]:
+        k = f"mixed_{r['split']}_{r['comparator']}"
+        V[k] = f"{r['estimate']:+.3f} (95% CI {r['lo']:+.3f} to {r['hi']:+.3f})"; SRC[k] = "statistics.json:mixed_effects_sensitivity"
+    for r in S["H3_equivalence"]:
+        k = f"h3_{r['split']}"
+        put(k + "_diff", r["mean_diff"], "statistics.json:H3_equivalence", "{:+.4f}"); V[k + "_hlci"] = f"{r['hl']:+.4f}, 95% CI {r['hl_lo']:+.4f} to {r['hl_hi']:+.4f}"; SRC[k + "_hlci"] = "statistics.json:H3_equivalence"
+        V[k + "_p"] = p_fmt(r["tost_p"]); SRC[k + "_p"] = "statistics.json:H3_equivalence"
+        V[k + "_lo"] = f"{r['hl_lo']:+.4f}"; V[k + "_hi"] = f"{r['hl_hi']:+.4f}"
+        V[k + "_hl"] = f"{r['hl']:+.4f}"
+    # ---- H4 / flag
+    for m, r in S["H4_novelty_flag_temporal"].items():
+        k = f"h4_{m}"
+        put(k + "_errflag", 100 * r["err_rate_flagged"], "statistics.json:H4", "{:.1f}"); put(k + "_errunfl", 100 * r["err_rate_unflagged"], "statistics.json:H4", "{:.1f}")
+        V[k + "_or"] = f"{r['pooled_or']:.2f} (95% CI {r['or_lo']:.2f}–{r['or_hi']:.2f})"; SRC[k + "_or"] = "statistics.json:H4"
+        V[k + "_p"] = "<0.0001" if r["cmh_p"] < 1e-4 else f"{r['cmh_p']:.4f}"; SRC[k + "_p"] = "statistics.json:H4"
+        put(k + "_strata", r["n_strata"], "statistics.json:H4", "{}"); put(k + "_nflag", r["flagged"], "statistics.json:H4", "{:,}"); put(k + "_nunfl", r["unflagged"], "H4", "{:,}")
+    for r in E["error_rate_by_flag"]:
+        k = f"flagerr_{r['split']}_{r['model']}"
+        put(k + "_fl", 100 * r["flagged_error"], "error_analysis.json", "{:.1f}"); put(k + "_un", 100 * r["unflagged_error"], "error_analysis.json", "{:.1f}")
+    for r in E["triage_pooled"]:
+        k = f"triage_{r['split']}_{r['model']}"
+        put(k + "_workload", 100 * r["workload"], "error_analysis.json", "{:.1f}"); put(k + "_capture", 100 * r["capture"], "error_analysis.json", "{:.1f}"); put(k + "_lift", r["lift"], "error_analysis.json", "{:.1f}")
+        put(k + "_precision", 100 * r["precision"], "error_analysis.json", "{:.1f}")
+    for s_, r in E["triage_pair_summary"].items():
+        put(f"triagepair_{s_}_lift", r["median_lift"], "error_analysis.json", "{:.2f}"); put(f"triagepair_{s_}_fracgt1", 100 * r["frac_pairs_lift_gt1"], "error_analysis.json", "{:.0f}")
+    for _, r in tax[tax.model == "Proposed"].iterrows():
+        put(f"tax_{r.split}_{r.error_class.split(':')[0]}_{r.error_class.split(': ')[1].split(' ')[0]}", 100 * r.share_of_errors, "error_taxonomy.csv", "{:.0f}")
+    for _, r in tax[tax.model == "Proposed"].iterrows():
+        put("taxfull_" + r.split + "_" + r.error_class.replace(": ", "_").replace(" ", "_"), 100 * r.share_of_errors, "error_taxonomy.csv", "{:.0f}")
+    # ---- ablation
+    ab = pd.DataFrame(S["ablation"]); abp = ab[ab.ref == "Proposed"]
+    for _, r in abp.iterrows():
+        k = f"abl_{r.split}_{r.model}"
+        put(k + "_diff", r.mean_diff, "statistics.json:ablation", "{:+.4f}"); put(k + "_hl", r.hl, "statistics.json:ablation", "{:+.4f}")
+        V[k + "_hlci"] = f"{r.hl:+.4f} (95% CI {r.hl_lo:+.4f} to {r.hl_hi:+.4f})"; SRC[k + "_hlci"] = "statistics.json:ablation"
+        V[k + "_pbh"] = p_fmt(r.wilcoxon_p_bh); SRC[k + "_pbh"] = "statistics.json:ablation"
+        V[k + "_wtl"] = f"{int(r.wins)}/{int(r.ties)}/{int(r.losses)}"; SRC[k + "_wtl"] = "statistics.json:ablation"
+    # ---- C sensitivity
+    for r in S["C_sensitivity"]:
+        k = f"csens_{r['split']}_{r['kind']}_{r['C']:g}"
+        put(k + "_diff", r["mean_diff"], "statistics.json:C_sensitivity", "{:+.3f}"); V[k + "_hlci"] = f"{r['hl']:+.3f} (95% CI {r['hl_lo']:+.3f} to {r['hl_hi']:+.3f})"; SRC[k + "_hlci"] = "statistics.json:C_sensitivity"
+    # ---- per species
+    ps = pd.DataFrame(S["per_species_gain_vs_LR-A"])
+    for s_ in ["NOVEL", "TEMPORAL"]:
+        g = ps[ps.split == s_]
+        put(f"nspecies_pos_{s_}", int((g.mean_gain > 0).sum()), "statistics.json:per_species_gain_vs_LR-A", "{}"); put(f"nspecies_{s_}", len(g), "statistics.json:per_species_gain_vs_LR-A", "{}")
+        for _, r in g.iterrows(): put(f"spgain_{s_}_{r.org}", r.mean_gain, "statistics.json:per_species_gain_vs_LR-A", "{:+.3f}")
+    for s_, lst in E["gain_by_class"].items():
+        for r in lst: put(f"gainclass_{s_}_{r['drug_class']}", r["mean"], "error_analysis.json:gain_by_class", "{:+.3f}"); put(f"gainclass_n_{s_}_{r['drug_class']}", r["count"], "error_analysis.json:gain_by_class", "{}")
+    # ---- H5, McNemar
+    for sp_, v in S["H5_descriptive"].items():
+        put(f"h5_{sp_}_best", v["best_allele_learner"], "statistics.json:H5_descriptive", "{}")
+        for kk in ["vs_R1", "vs_R1b", "vs_R2", "vs_best"]:
+            r = v.get(kk)
+            if r:
+                V[f"h5_{sp_}_{kk}"] = f"{r['mean_diff']:+.3f}"; V[f"h5_{sp_}_{kk}_hlci"] = f"{r['hl']:+.3f} (95% CI {r['hl_lo']:+.3f} to {r['hl_hi']:+.3f})"; V[f"h5_{sp_}_{kk}_wtl"] = f"{r['wins']}/{r['ties']}/{r['losses']}"
+                SRC[f"h5_{sp_}_{kk}"] = SRC[f"h5_{sp_}_{kk}_hlci"] = SRC[f"h5_{sp_}_{kk}_wtl"] = "statistics.json:H5_descriptive"
+    for r in S["mcnemar_summary"]:
+        k = f"mcn_{r['split']}_{r['comparator']}"
+        put(k + "_better", r["proposed_sig_better"], "statistics.json:mcnemar_summary", "{}"); put(k + "_worse", r["comparator_sig_better"], "statistics.json:mcnemar_summary", "{}"); put(k + "_n", r["n_pairs"], "statistics.json:mcnemar_summary", "{}")
+    for m, v in M["novel_carrier_recall_mean"].items(): put(f"carrier_recall_{m}", v, "metrics.json:novel_carrier_recall_mean", "{:.2f}")
+    # ---- robustness
+    for _, r in rob.iterrows():
+        k = f"rob_{r.experiment}_{r.split}_{r.level}"
+        for m in ["R1", "LR-A", "GBT-A", "Proposed"]:
+            if not pd.isna(r.get(f"ba_{m}")): put(f"{k}_{m}", r[f"ba_{m}"], "results/robustness_summary.csv", "{:.3f}")
+            if not pd.isna(r.get(f"delta_vs_unperturbed_{m}", np.nan)): put(f"{k}_d_{m}", r[f"delta_vs_unperturbed_{m}"], "robustness_summary.csv", "{:+.3f}")
+        put(f"{k}_diffLRA", r["diff_vs_LR-A"], "robustness_summary.csv", "{:+.3f}"); V[f"{k}_pbhLRA"] = p_fmt(r["p_bh_vs_LR-A"]); V[f"{k}_wtlLRA"] = r["wtl_vs_LR-A"]
+        put(f"{k}_n", int(r.n_pairs), "robustness_summary.csv", "{}")
+        if not pd.isna(r.get("diff_vs_R1", np.nan)): put(f"{k}_diffR1", r["diff_vs_R1"], "robustness_summary.csv", "{:+.3f}"); V[f"{k}_pbhR1"] = p_fmt(r["p_bh_vs_R1"]); V[f"{k}_wtlR1"] = r["wtl_vs_R1"]
+    # ---- leakage
+    for s_, v in LA["residual_dependence"].items():
+        put(f"leak_{s_}_cluster", 100 * v["cluster_mate_share_mean"], "results/leakage_audit.json", "{:.0f}"); put(f"leak_{s_}_twin", 100 * v["identical_genotype_share_mean"], "leakage_audit.json", "{:.0f}")
+        put(f"leak_{s_}_agree", 100 * v["twin_label_agreement_mean"], "leakage_audit.json", "{:.1f}")
+    put("leak_nsplits", LA["n_splits_checked"], "leakage_audit.json", "{:,}")
+    # ---- efficiency
+    for m, v in EB.items():
+        if m == "LOAD": continue
+        put(f"eff_{m}_fit", v["fit_s"], "results/efficiency_benchmark.json", "{:.2f}"); put(f"eff_{m}_mem", v["extra_peak_mb"], "efficiency_benchmark.json", "{:.0f}"); put(f"eff_{m}_params", v["n_params"], "efficiency_benchmark.json", "{:,}")
+    return V, SRC
+
+if __name__ == "__main__":
+    v, s = build(); print(len(v), "keys")
+    for k in list(v)[:15]: print(k, v[k])

@@ -134,7 +134,7 @@ def rerun_pairs(cfg, out_dir, pairs, proc_dir="data/processed", ref_dir="data/re
 def run_extra(cfg, out_dir, models, proc_dir="data/processed", ref_dir="data/reference", rules_path="config/drug_rules.yaml", tag="extra", log=print):
     """Run additional (post-hoc, disclosed) models on exactly the same splits and append them to raw_results.csv / predictions.parquet."""
     out = pathlib.Path(out_dir); rules = yaml.safe_load(open(rules_path))
-    c2 = dict(cfg); c2["models_main"] = list(models); c2["models_ablation"] = []; c2["save_predictions_models"] = list(models)
+    c2 = dict(cfg); c2["models_main"] = list(models); c2["models_ablation"] = []; c2["save_predictions_models"] = [m for m in models if m == "R1b"]  # only the rule baseline needs stored predictions
     df = pd.read_csv(out / "raw_results.csv")
     if set(models) & set(df.model.unique()):
         log("extra models already present; skipping"); return df

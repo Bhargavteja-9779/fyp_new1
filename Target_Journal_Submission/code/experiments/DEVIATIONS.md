@@ -38,3 +38,24 @@ defined after seeing R1's results. R1 results are reported exactly as pre-regist
 Because the protocol fixed C = 1 for all logistic models without tuning, a reviewer could argue the allele-only baseline is disadvantaged.
 We therefore re-ran LR-A, LR-H (H+K) and Proposed with C in {0.1, 0.3, 3, 10} on the same splits (`run_all.py --stages sens`).
 These runs are exploratory and are not used to change the headline configuration (C = 1 stays the pre-registered default).
+
+### D3.4 (post-hoc, exploratory) - additional analyses added after inspecting the main results
+The following analyses were added after the main and robustness results had been inspected. None of them changes the headline model,
+the splits, or the confirmatory family; all are labelled exploratory in the manuscript:
+* **Species random-intercept mixed model** on pair-level BA differences (sensitivity to the non-independence of pairs that share a species).
+* **One-pair-per-(species, drug class)** sensitivity of the six confirmatory tests (53 pairs; drug classes fixed a priori in `config/drug_classes.yaml`).
+* **Leakage audit** (`src/evaluation/leakage_audit.py`): measures how many test isolates have a same-cluster or identical-genotype isolate in
+  the training set, for each regime. It only reports; no split was altered.
+* **Error taxonomy, novelty-flag triage and per-pair/per-class gain** (`src/statistics/error_analysis.py`).
+* **Efficiency benchmark** (`src/evaluation/efficiency.py`, single thread, E. coli - ampicillin).
+* **Robustness summary** (`src/statistics/robust_stats.py`, BH-adjusted paired tests of Proposed vs LR-A under each perturbation).
+
+### D3.5 (disclosure) - smoke tests seen while debugging the downstream stages
+While developing the robustness, LOSO and statistics code, quick-mode outputs (a small subset of pairs, reduced seeds/splits) were printed to
+the console, including ciprofloxacin LOSO numbers. These were used only to check that the code ran and the columns were correct. No
+configuration, hyper-parameter or model definition was changed as a result.
+
+### D3.6 (housekeeping) - predictions file pruned
+`results/predictions.parquet` was reduced to the five models whose per-isolate predictions are used in the analyses (R1, R1b, LR-A, GBT-A, Proposed);
+per-isolate predictions of the C-sensitivity models were not stored (their pair-level metrics are in `raw_results.csv`). The stored 56 MB version
+remains in the git history of an earlier commit.
