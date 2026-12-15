@@ -119,6 +119,22 @@ nv = S["H3_equivalence"]
 claim("Q29", "equivalence (+-0.02) established for RAND and GROUP with CI inside the margin", all(r["equivalent"] and r["ci_within_margin"] for r in nv if r["split"] in ("RAND", "GROUP")), "; ".join(f"{r['split']} HL {r['hl']:+.4f} [{r['hl_lo']:+.4f},{r['hl_hi']:+.4f}]" for r in nv))
 claim("Q30", "Proposed nominally slightly better than LR-A under RAND/GROUP (HL > 0)", all(r["hl"] > 0 for r in nv if r["split"] in ("RAND", "GROUP")), "same rows as Q29")
 
+# ---- exploratory experiments E1 (tuned baselines), E2 (whole-family hold-out), E3 (dose-response); results/review2_stats.json
+R2 = json.load(open(R / "review2_stats.json")); c2 = {(r["split"], r["a"], r["b"]): r for r in R2["comparisons"]}
+tun = [r for r in R2["comparisons"] if r["experiment"] == "E1" and r["a"].endswith("-cv") and r["b"] == r["a"][:-3]]
+claim("Q31", "tuning by inner cross-validation changed mean balanced accuracy by <= 0.007 for every model and regime", len(tun) == 6 and max(abs(r["mean_diff"]) for r in tun) <= 0.007, f"max |diff| = {max(abs(r['mean_diff']) for r in tun):.4f} over {len(tun)} comparisons")
+ok32 = all(c2[(s, "Proposed-cv", b)]["hl_lo"] > 0 for s in ("NOVEL", "TEMPORAL") for b in ("LR-A-cv", "GBT-A-cv"))
+claim("Q32", "tuned Proposed exceeds tuned LR-A and tuned GBT-A in both regimes (HL interval excludes zero)", ok32, "; ".join(f"{s}/{b}: {c2[(s,'Proposed-cv',b)]['hl']:+.4f} [{c2[(s,'Proposed-cv',b)]['hl_lo']:+.4f},{c2[(s,'Proposed-cv',b)]['hl_hi']:+.4f}]" for s in ("NOVEL", "TEMPORAL") for b in ("LR-A-cv", "GBT-A-cv")))
+ok33 = all(c2[(s, "Proposed", b)]["hl_lo"] > 0 for s in ("NOVEL", "TEMPORAL") for b in ("LR-A-cv", "GBT-A-cv"))
+claim("Q33", "untuned Proposed also exceeds both tuned baselines in both regimes", ok33, "; ".join(f"{s}/{b}: lo {c2[(s,'Proposed',b)]['hl_lo']:+.4f}" for s in ("NOVEL", "TEMPORAL") for b in ("LR-A-cv", "GBT-A-cv")))
+e2a = c2[("NOVELFAM", "Proposed", "LR-A")]; e2g = c2[("NOVELFAM", "Proposed", "GBT-A")]; e2r = c2[("NOVELFAM", "Proposed", "R1")]; e2s = c2[("NOVELFAM-vs-NOVEL", "gain_NOVELFAM", "gain_NOVEL")]
+claim("Q34", "whole-family hold-out: Proposed exceeds LR-A and GBT-A (CI excludes zero) but not R1 (CI includes zero)", e2a["hl_lo"] > 0 and e2g["hl_lo"] > 0 and e2r["hl_lo"] < 0 < e2r["hl_hi"], f"LR-A {e2a['hl']:+.4f} [{e2a['hl_lo']:+.4f},{e2a['hl_hi']:+.4f}]; GBT-A lo {e2g['hl_lo']:+.4f}; R1 [{e2r['hl_lo']:+.4f},{e2r['hl_hi']:+.4f}]")
+claim("Q35", "the gain over LR-A is smaller with whole families withheld than with alleles withheld on the same pairs (HL of difference < 0, CI excludes zero) but remains positive", e2s["hl_hi"] < 0 and R2["E2_same_pairs"]["mean_gain_novelfam"] > 0, f"HL {e2s['hl']:+.4f} [{e2s['hl_lo']:+.4f},{e2s['hl_hi']:+.4f}]; mean gains {R2['E2_same_pairs']['mean_gain_novelfam']:+.4f} vs {R2['E2_same_pairs']['mean_gain_novel']:+.4f}")
+sg = {r["org"]: r["mean_gain"] for r in R2["E2_species_gain"]}
+claim("Q36", "whole-family gain largest in Salmonella and < 0.05 in E. coli, Klebsiella, P. aeruginosa", max(sg, key=sg.get) == "Salmonella" and all(sg[o] < 0.05 for o in ("Escherichia_coli_Shigella", "Klebsiella", "Pseudomonas_aeruginosa")), str({k: round(v, 3) for k, v in sg.items()}))
+d3 = {(r["split"], r["coverage"]): r for r in R2["E3_dose_response"]}
+claim("Q37", "dose-response: NOVEL gain rises with family coverage (rho>0, p<0.05), unrelated to class coverage (|rho|<0.1); TEMPORAL: no relation with family coverage (p>0.05)", d3[("NOVEL", "family")]["spearman_rho"] > 0 and d3[("NOVEL", "family")]["p_unadjusted"] < 0.05 and abs(d3[("NOVEL", "class")]["spearman_rho"]) < 0.1 and d3[("TEMPORAL", "family")]["p_unadjusted"] > 0.05, "; ".join(f"{k[0]}/{k[1]}: rho {v['spearman_rho']:+.3f} p {v['p_unadjusted']:.3f}" for k, v in d3.items()))
+
 bad = [o for o in out if not o[2]]
 json.dump([dict(id=o[0], claim=o[1], passed=o[2], evidence=o[3]) for o in out], open(pathlib.Path(__file__).with_name("qualitative_claims_check.json"), "w"), indent=1)
 print(f"\n{len(out) - len(bad)}/{len(out)} qualitative claims pass")

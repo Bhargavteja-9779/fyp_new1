@@ -67,6 +67,13 @@ def main():
     if "review_stats" in stages:
         from src.statistics.review_stats import run_review_stats
         run_review_stats(out, log=log)
+    if "review2" in stages:
+        from src.evaluation.review2 import run_tuned, run_novelfam
+        if a.force or not (out / "raw_tuned.csv").exists(): run_tuned(cfg, out, log=log)
+        if a.force or not (out / "raw_novelfam.csv").exists(): run_novelfam(cfg, out, log=log)
+    if "review2_stats" in stages:
+        from src.statistics.review2_stats import run_review2_stats
+        run_review2_stats(out, log=log)
     if "robust" in stages:
         from src.evaluation.robustness import run_robustness
         run_robustness(cfg, out, force=a.force, log=log)

@@ -78,8 +78,8 @@ def make_tables(out_dir, tdir, proc_dir="data/processed", log=print):
     # ---- Table 4: ablation
     abl = pd.DataFrame(S["ablation"]); abl = abl[abl.ref == "Proposed"] if len(abl) else abl
     rows = []
-    names = {"LR-A": "Alleles only (LR-A)", "LR-H": "Hierarchy+attributes only (LR-H)", "LR-Honly": "Hierarchy only", "LR-AH": "Alleles+hierarchy",
-             "LR-AK": "Alleles+attributes", "LR-MR": "All levels, no masking", "Proposed-noH": "Proposed without hierarchy", "Proposed-noK": "Proposed without attributes",
+    names = {"LR-A": "Alleles only (LR-A)", "LR-H": "Hierarchy+class only (LR-H)", "LR-Honly": "Hierarchy only", "LR-AH": "Alleles+hierarchy",
+             "LR-AK": "Alleles+class", "LR-MR": "All levels, no masking", "Proposed-noH": "Proposed without hierarchy", "Proposed-noK": "Proposed without class",
              "Proposed-K1": "Proposed, K=1 (no replication)", "Proposed-p0.1": "Proposed, p=0.1", "Proposed-p0.5": "Proposed, p=0.5", "Proposed-p0.7": "Proposed, p=0.7",
              "GBT-MR": "GBT on all levels"}
     d_all = df.copy()

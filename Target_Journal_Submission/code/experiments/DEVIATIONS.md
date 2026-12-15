@@ -103,3 +103,24 @@ Added after the main results, the ablation and the first manuscript draft had be
 * The first manuscript draft also said that the BIOPROJECT threshold (10%) was relative to the *species'* isolates (it is relative to the pair's labelled isolates), that LOSO "removed species indicators" (there are none in the
   feature space), that H3 used Schuirmann's t-based TOST (it uses two one-sided Wilcoxon signed-rank tests on the paired differences), and it omitted the NOVEL skip rules, LightGBM sub-sampling parameters and MLP optimiser settings.
   All corrected in the manuscript; no code or result changed.
+
+## D5. Two further exploratory experiments prompted by internal review rounds 3 and 5 (2026-12-15; written BEFORE either was run)
+Both are post hoc, outside the pre-registered confirmatory family (H1-H5), and are labelled exploratory in the manuscript. Neither changes any earlier result. Code: `src/evaluation/review2.py`,
+`src/statistics/review2_stats.py`, stage `review2` of `run_all.py`; outputs `results/raw_tuned.csv`, `results/raw_novelfam.csv`, `results/review2_stats.json`.
+
+* **E1. Tuned baselines (review 3: "baselines were fixed, not tuned").** `LR-A-cv`, `GBT-A-cv` and `Proposed-cv` on the TEMPORAL and NOVEL splits of run 2. Hyper-parameters are chosen inside the *training set only* by
+  3-fold stratified cross-validation on balanced accuracy (first maximum in grid order; seed 0): logistic regression and Proposed over C in {0.1, 0.3, 1, 3, 10}; LightGBM over four configurations
+  (leaves/trees/learning-rate/min-leaf = 7/100/0.1/5, 15/200/0.05/5, 31/200/0.05/5, 15/400/0.03/10). Masking probability and replication of Proposed stay fixed (p = 0.3, K = 5). One model seed (0), also for TEMPORAL.
+  Pre-stated expectation: tuning will raise the allele-level baselines a little and narrow, but not remove, the unseen-allele gap, because a tuned model still has no weight for an allele absent from training;
+  if the gap closes, this will be reported.
+* **E2. Whole-family hold-out `NOVELFAM` (review 5: "your unseen alleles always have seen relatives").** For each pair, candidate *families* are the most specific hierarchy node (gene family, or residue site for point
+  mutations; the `first` node of `_token_map`) of core elements whose subclass matches the a-priori drug-mechanism table, carried by at least 5 and at most 25% of the pair's isolates (the 10% allele-level bound is
+  relaxed because a family is carried by more isolates than one allele); at least 3 candidate families are required so that other drug-relevant families remain in training. 30% of candidate families (at least one) are
+  withheld; **every** allele of a withheld family (any status) is withheld, all carriers go to the test set with 20% of the remaining isolates as controls, and the family node therefore has no training occurrence. Eight
+  seeds per pair, same skip rules as NOVEL (>= 10 carriers, >= 50 remaining, >= 10 minority isolates in train and test). Models (untuned, as in the main analysis): R1, LR-A, GBT-A, LR-H, GBT-MR, Proposed.
+  Pre-stated expectation: the gain of Proposed over LR-A will be smaller than in NOVEL because the family-level feature is no longer available (only broader ancestors and class remain); I do not know whether it will
+  vanish. Whatever the outcome is will be reported, together with the number of pairs that qualify.
+* **Not done.** No hyper-parameter search was run for R2, RF-A or MLP-A (they are not the confirmatory comparators); energy was not measured.
+* **E3. Dose-response of the gain on coverage (added during review 8; disclosed ordering).** A quick ad hoc look at the pair-level Spearman correlation between the gain of Proposed over LR-A and the share of unseen
+  elements whose family or site had been seen in training was made *before* it was written into the code; it was then added to `review2_stats.py` (`E3_dose_response`) so that the number is reproducible. It is
+  descriptive (pairs of a species share isolates, so the p-value is anti-conservative) and no hypothesis was fixed in advance. It can contradict the mechanistic explanation for the temporal gain and is reported either way.

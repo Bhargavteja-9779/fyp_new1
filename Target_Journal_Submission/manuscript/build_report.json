@@ -1,5 +1,5 @@
 {
- "abstract_words": 245,
+ "abstract_words": 248,
  "importance_words": 141,
  "n_citations": 43,
  "cite_order": [
@@ -47,7 +47,7 @@
   "mantel1959",
   "mcnemar1947"
  ],
- "n_numeric_claims": 276,
+ "n_numeric_claims": 313,
  "unused_verified_refs": [
   "koh2021"
  ]

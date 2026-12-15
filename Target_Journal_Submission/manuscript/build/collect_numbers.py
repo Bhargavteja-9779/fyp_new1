@@ -218,7 +218,36 @@ def build():
     # ---- efficiency
     for m, v in EB.items():
         if m == "LOAD": continue
-        put(f"eff_{m}_fit", v["fit_s"], "results/efficiency_benchmark.json", "{:.2f}"); put(f"eff_{m}_mem", v["extra_peak_mb"], "efficiency_benchmark.json", "{:.0f}"); put(f"eff_{m}_params", v["n_params"], "efficiency_benchmark.json", "{:,}")
+        put(f"eff_{m}_fit", v["fit_s"], "results/efficiency_benchmark.json", "{:.2f}"); put(f"eff_{m}_mem", v["extra_peak_mb"], "efficiency_benchmark.json", "{:.0f}"); put(f"eff_{m}_params", v["n_params"], "efficiency_benchmark.json", "{:,}"); put(f"eff_{m}_pred", v["predict_ms_per_isolate"], "efficiency_benchmark.json", "{:.4f}"); put(f"eff_{m}_nfeat", v["n_features"], "efficiency_benchmark.json", "{:,}")
+    # ---- exploratory experiments E1 (tuned baselines) and E2 (whole-family hold-out); DEVIATIONS.md D5
+    if (RES / "review2_stats.json").exists():
+        R2 = json.load(open(RES / "review2_stats.json")); sr = "results/review2_stats.json"
+        for r in R2.get("E1_means", []):
+            k = f"e1_{r['split']}_{r['model']}_{r['metric']}"; put(k, r["mean"], sr); V[k + "_ci"] = f"{r['mean']:.3f} (95% CI {r['lo']:.3f}–{r['hi']:.3f})"; SRC[k + "_ci"] = sr
+        for r in R2["comparisons"]:
+            k = f"{'e1c' if r['experiment'] == 'E1' else 'e2c'}_{r['split']}_{r['a']}_vs_{r['b']}"
+            V[k + "_hlci"] = f"{s3(r['hl'])} (95% CI {s3(r['hl_lo'])} to {s3(r['hl_hi'])})"; V[k + "_hl"] = s3(r["hl"]); V[k + "_diff"] = s3(r["mean_diff"])
+            V[k + "_wtl"] = f"{r['wins']}/{r['ties']}/{r['losses']}"; V[k + "_pbh"] = p_fmt(r["wilcoxon_p_bh"]); V[k + "_n"] = str(r["n"])
+            for suf in ("_hlci", "_hl", "_diff", "_wtl", "_pbh", "_n"): SRC[k + suf] = sr
+        tun = [abs(r["mean_diff"]) for r in R2["comparisons"] if r["experiment"] == "E1" and r["a"].endswith("-cv") and r["b"] == r["a"][:-3]]
+        put("e1_maxabs_tuning_effect", max(tun), sr, "{:.3f}")
+        for h in R2.get("E1_hyperparameters", []):
+            for hp_, v in h["shares"].items():
+                kk = f"e1hp_{h['split']}_{h['model']}_{hp_}"; V[kk] = f"{100 * v:.0f}"; SRC[kk] = sr
+        if "E2_design" in R2:
+            d = R2["E2_design"]
+            for k_, f_ in [("e2_n_pairs", "{}"), ("e2_n_draws", "{:,}"), ("e2_mean_cand", "{:.1f}"), ("e2_mean_held", "{:.1f}")]:
+                put(k_, {"e2_n_pairs": d["n_pairs"], "e2_n_draws": d["n_draws"], "e2_mean_cand": d["mean_cand_families"], "e2_mean_held": d["mean_withheld_families"]}[k_], sr, f_)
+            for o, n_ in d["pairs_per_species"].items(): put(f"e2_pairs_{o}", n_, sr, "{}")
+        for r in R2.get("E2_means", []):
+            k = f"e2_{r['model']}_{r['metric']}"; put(k, r["mean"], sr); V[k + "_ci"] = f"{r['mean']:.3f} (95% CI {r['lo']:.3f}–{r['hi']:.3f})"; SRC[k + "_ci"] = sr
+        for r in R2.get("E2_carrier_recall", []): put(f"e2_recall_{r['model']}", 100 * r["carrier_recall"], sr, "{:.0f}")
+        if "E2_same_pairs" in R2:
+            for k_, v_ in R2["E2_same_pairs"].items(): put(f"e2same_{k_}", v_, sr, "{:+.3f}" if "gain" in k_ else ("{}" if k_ == "n" else "{:.3f}"))
+        for r in R2.get("E3_dose_response", []):
+            k = f"e3_{r['split']}_{r['coverage']}"
+            put(k + "_rho", r["spearman_rho"], sr, "{:+.2f}"); put(k + "_p", r["p_unadjusted"], sr, "{:.3f}"); put(k + "_n", r["n_pairs"], sr, "{}"); put(k + "_share", 100 * r["mean_share"], sr, "{:.0f}")
+        for r in R2.get("E2_species_gain", []): put(f"e2sp_{r['org']}", r["mean_gain"], sr, "{:+.3f}"); put(f"e2sp_n_{r['org']}", r["n_pairs"], sr, "{}")
     SC = pd.DataFrame(json.load(open(RES / "efficiency_benchmark.json"))["scaling"])
     for m in ["LR-A", "Proposed", "GBT-A"]:
         g = SC[SC.model == m].sort_values("n_train")

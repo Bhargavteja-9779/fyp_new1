@@ -185,13 +185,16 @@ def fmt_cell(col, v):
     if isinstance(v, (int,)) or (isinstance(v, float) and float(v).is_integer() and abs(v) > 20): return f"{int(v):,}"
     if isinstance(v, float):
         if math.isnan(v): return "n/a"
-        if col.lower().startswith(("p ", "p_", "wilcoxon_p", "cmh_p", "breslow", "tost")) or col in ("p", "p_lower", "p_upper"): return pnum(v)
+        if col.lower().startswith(("p ", "p_", "wilcoxon_p", "cmh_p", "breslow", "tost", "holm")) or col in ("p", "p_lower", "p_upper"): return pnum(v)
         return f"{v:.3f}" if abs(v) >= 0.01 or v == 0 else f"{v:.4f}"
     return str(v).replace("-", "–") if re.match(r"^[-\d. ()]+$", str(v)) else str(v).replace("_", " ")
 
 SHORT = {"wilcoxon_p": "p", "wilcoxon_p_bh": "p (BH)", "losses": "L", "wins": "W", "ties": "T", "mean_diff": "mean diff", "hl_lo": "HL lo", "hl_hi": "HL hi",
          "mean BA (Proposed)": "BA Prop.", "mean BA (LR-A)": "BA LR-A", "Hypothesis": "Hyp.", "equivalent": "equiv.", "ci_within_margin": "CI in margin",
          "cluster_mate_share_mean": "same-cluster share", "identical_genotype_share_mean": "identical-genotype share", "twin_label_agreement_mean": "twin phenotype agreement"}
+
+def e1x(R2, split, model, metric):
+    return next(r["mean"] for r in R2["E1_means"] if r["split"] == split and r["model"] == model and r["metric"] == metric)
 
 def csv_table(doc, path, caption, label, widths=None, size=7.5, cols=None, rename=None, drop_rows=None, landscape=False):
     d = pd.read_csv(path)
@@ -246,6 +249,17 @@ def build_supp(out):
               [0.7, 1.05, 0.35, 0.55, 0.55, 0.55, 0.55, 0.4, 0.4, 0.45, 0.6, 0.6][:12], size=7, landscape=True)
     csv_table(d, TAB / "tableS_C_sensitivity.csv", "Regularisation-strength sensitivity (exploratory).", "Table S4B",
               [0.55, 1.0, 0.35, 0.35, 0.5, 0.5, 0.5, 0.45, 0.45, 0.45, 0.35, 0.35, 0.35, 0.55][:14], size=6.5, landscape=True)
+    R2 = json.load(open(RES / "review2_stats.json"))
+    e1 = pd.DataFrame(R2["E1_means"]); e1 = e1[e1.metric == "ba"].copy()
+    cmp1 = pd.DataFrame([r for r in R2["comparisons"] if r["experiment"] == "E1"])
+    rows = [[r.split, r.model, f"{r.mean:.3f} ({r.lo:.3f}–{r.hi:.3f})", f"{e1x(R2, r.split, r.model, 'vme'):.3f}", f"{e1x(R2, r.split, r.model, 'me'):.3f}"] for r in e1.itertuples()]
+    d.table(["Regime", "Model", "Balanced accuracy (95% CI)", "Very major error rate", "Major error rate"], rows,
+            caption="Baselines tuned inside the training set (exploratory). Models with suffix -cv choose C (logistic regression, Proposed) or one of four LightGBM configurations by three-fold cross-validation on the training set only; other rows are the untuned models of the main analysis.",
+            label="Table S4C", col_widths=[0.9, 1.1, 1.7, 1.2, 1.1], font_size=8)
+    rows = [[r.split, f"{r.a} − {r.b}", str(r.n), f"{r.mean_diff:+.4f}", f"{r.hl:+.4f} ({r.hl_lo:+.4f} to {r.hl_hi:+.4f})", f"{r.wins}/{r.ties}/{r.losses}", f"{r.wilcoxon_p_bh:.2g}"] for r in cmp1.itertuples()]
+    d.table(["Regime", "Comparison", "Pairs", "Mean diff.", "HL difference (95% CI)", "W/T/L", "p (BH)"], rows,
+            caption="Paired comparisons for the tuned-baseline experiment (balanced accuracy; Hodges–Lehmann difference with species-clustered 95% bootstrap interval, 2,000 resamples; Benjamini–Hochberg adjustment over all exploratory comparisons of this experiment family).",
+            label="Table S4D", col_widths=[0.8, 1.9, 0.5, 0.8, 1.7, 0.8, 0.6], font_size=7.5)
     csv_table(d, TAB / "table5_robustness.csv", "Robustness: mean balanced accuracy under perturbation (last column: unperturbed reference over the same pairs).", "Table S5",
               [1.1, 0.5, 0.9, 0.8, 0.5, 0.7, 0.7, 0.9], size=7.5, landscape=True,
               rename={"ba_mean": "BA mean", "ba_median": "BA median", "ba_unperturbed_all_pairs": "BA unperturbed", "n_pairs": "Pairs"})
@@ -303,6 +317,24 @@ def build_supp(out):
               [1.0, 1.0, 0.9, 0.9, 1.0, 1.1, 1.1], size=8, landscape=True)
     csv_table(d, TAB / "tableS_run1_vs_run2_confirmatory.csv", "Run 1 versus run 2: confirmatory comparisons (Hodges-Lehmann median paired difference in balanced accuracy with species-clustered 95% bootstrap interval; Holm-adjusted Wilcoxon p).", "Table S16B",
               [0.6, 0.8, 0.7, 0.7, 0.7, 0.8, 0.7, 0.7, 0.7, 0.8], size=7.5, landscape=True)
+    e2 = pd.DataFrame(R2["E2_means"]); recd = {r["model"]: r["carrier_recall"] for r in R2["E2_carrier_recall"]}
+    rows = []
+    for m in ["R1", "LR-A", "GBT-A", "LR-H", "GBT-MR", "Proposed"]:
+        g = e2[e2.model == m].set_index("metric")["mean"]; ci = e2[(e2.model == m) & (e2.metric == "ba")].iloc[0]
+        rows.append([m, f"{ci['mean']:.3f} ({ci['lo']:.3f}–{ci['hi']:.3f})", f"{g['vme']:.3f}", f"{g['me']:.3f}", f"{100 * recd[m]:.0f}"])
+    d.table(["Model", "Balanced accuracy (95% CI)", "Very major error rate", "Major error rate", "Recall of resistant carriers (%)"], rows,
+            caption=f"Whole-family hold-out (exploratory): every allele of the withheld gene families or residue sites is absent from training. {R2['E2_design']['n_pairs']} pairs, {R2['E2_design']['n_draws']} draws; recall is pooled over carrier draws.",
+            label="Table S17A", col_widths=[1.0, 1.8, 1.2, 1.1, 1.4], font_size=8)
+    cmp2 = pd.DataFrame([r for r in R2["comparisons"] if r["experiment"] == "E2"])
+    rows = [[("Gain over LR-A: whole-family minus single-allele hold-out" if r.a == "gain_NOVELFAM" else f"{r.a} − {r.b}"), str(r.n), f"{r.mean_diff:+.4f}", f"{r.hl:+.4f} ({r.hl_lo:+.4f} to {r.hl_hi:+.4f})", f"{r.wins}/{r.ties}/{r.losses}", f"{r.wilcoxon_p_bh:.2g}"] for r in cmp2.itertuples()]
+    d.table(["Comparison", "Pairs", "Mean diff.", "HL difference (95% CI)", "W/T/L", "p (BH)"], rows,
+            caption="Paired comparisons in the whole-family hold-out (balanced accuracy; the last row compares the gain of Proposed over LR-A in this design with its gain in the allele-level design on the same pairs).",
+            label="Table S17B", col_widths=[2.6, 0.5, 0.8, 1.9, 0.8, 0.6], font_size=7.5)
+    e3 = pd.DataFrame(R2["E3_dose_response"])
+    d.table(["Regime", "Coverage measure", "Pairs", "Mean share of unseen occurrences (%)", "Spearman ρ with gain", "p (unadjusted)"],
+            [[r.split, r.coverage.replace("_", " "), str(r.n_pairs), f"{100 * r.mean_share:.0f}", f"{r.spearman_rho:+.2f}", f"{r.p_unadjusted:.3f}"] for r in e3.itertuples()],
+            caption="Dose–response (post hoc, descriptive): pair-level Spearman correlation between the gain of Proposed over LR-A and the share of unseen-element occurrences whose family or site, any hierarchy ancestor, or class had been seen in training. Pairs of a species share isolates, so p-values are anti-conservative.",
+            label="Table S17C", col_widths=[0.8, 1.3, 0.5, 1.6, 1.2, 1.0], font_size=8)
     d.portrait_section()
     d.h1("SUPPLEMENTARY FIGURES")
     d.figure(FIG / "fig5_robustness.png", "Robustness of balanced accuracy to label noise, element dropout, training-set size and minority down-sampling under cluster-disjoint and temporal splits.", label="Fig. S1")

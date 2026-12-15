@@ -41,6 +41,18 @@ CHECKS = [
     ("minority fractions", " or ".join(pct(q) for q in RB.MINOR_FRAC)), ("LOSO min species", "at least three species"),
     ("R2 rule", "training positive predictive value is ≥0.5 and support ≥5"),
 ]
+from src.evaluation import review2 as RV2           # exploratory experiments E1/E2 (DEVIATIONS.md D5)
+_g = RV2.GBT_GRID; _sig = inspect.signature(RV2.novel_family_splits).parameters
+_w = {1: "one", 3: "three", 8: "eight"}
+CHECKS += [
+    ("E1 C grid", "C in {" + ", ".join(f"{c:g}" for c in RV2.C_GRID) + "}"),
+    ("E1 LightGBM grid: leaves", f"{min(g[0] for g in _g)}–{max(g[0] for g in _g)} leaves"), ("E1 LightGBM grid: trees", f"{min(g[1] for g in _g)}–{max(g[1] for g in _g)} trees"),
+    ("E1 LightGBM grid: learning rate", f"learning rate {min(g[2] for g in _g):g}–{max(g[2] for g in _g):g}"), ("E1 LightGBM grid: min leaf", f"{min(g[3] for g in _g)}–{max(g[3] for g in _g)} samples per leaf"),
+    ("E1 inner CV folds", "three-fold stratified cross-validation"),
+    ("E2 max carrier share", f"at most {pct(_sig['max_share'].default)} of the pair's isolates"), ("E2 min families", f"at least {_w[_sig['min_cand'].default]} candidate families"),
+    ("E2 withheld fraction", f"{pct(_sig['frac'].default)} of them (at least one)"), ("E2 control fraction", f"{pct(_sig['ctrl_frac'].default)} of the remaining isolates"),
+    ("E2 seeds", f"{_w[len(_sig['seeds'].default)]} seeds per pair"),
+]
 bad = 0
 for name, snippet in CHECKS:
     ok = snippet in TEXT; bad += (not ok)

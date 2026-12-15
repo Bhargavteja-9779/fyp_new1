@@ -7,7 +7,7 @@
  {
   "check": "abstract <= 250 words (assumed limit)",
   "ok": true,
-  "detail": "245 words"
+  "detail": "248 words"
  },
  {
   "check": "importance <= 150 words (assumed limit)",
@@ -37,7 +37,7 @@
  {
   "check": "every supplementary table/figure cited in the main text exists in the supplement",
   "ok": true,
-  "detail": "cited 15, missing []"
+  "detail": "cited 16, missing []"
  },
  {
   "check": "reference list numbered 1..n without gaps",
@@ -62,6 +62,6 @@
  {
   "check": "every numeric claim in the map has a result-file source",
   "ok": true,
-  "detail": "276 claims, 0 without source"
+  "detail": "313 claims, 0 without source"
  }
 ]
