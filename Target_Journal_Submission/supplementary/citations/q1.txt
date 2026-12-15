@@ -1,0 +1,18 @@
+AMRFinderPlus and the Reference Gene Catalog facilitate examination of the genomic links among antimicrobial resistance, stress response, and virulence
+Validating the AMRFinder tool and resistance gene database by using antimicrobial resistance genotype-phenotype correlations in a collection of isolates
+Yu Wheeler Barquist population structure bias machine learning antimicrobial resistance prediction PLOS Biology 2025
+Hu Assessing computational predictions of antimicrobial resistance phenotypes from microbial genomes Briefings in Bioinformatics 2024
+Luftinger genome distance aware cross validation antimicrobial resistance prediction machine learning Frontiers Cellular Infection Microbiology
+Hicks Evaluation of parameters affecting performance and reliability of machine learning-based antibiotic susceptibility testing from whole genome sequencing data
+Aytan-Aktug Prediction of acquired antimicrobial resistance for multiple bacterial species using neural networks mSystems
+Nguyen Using machine learning to predict antimicrobial MICs and associated genomic features for nontyphoidal Salmonella
+Nguyen Developing an in silico minimum inhibitory concentration panel test for Klebsiella pneumoniae
+Ren Prediction of antimicrobial resistance based on whole-genome sequencing and machine learning Bioinformatics
+Moradigaravand Prediction of antibiotic resistance in Escherichia coli from large-scale pan-genome data
+Pesesky Evaluation of machine learning and rules-based approaches for predicting antimicrobial resistance profiles in Gram-negative bacilli from whole genome sequence data
+Kim Machine learning for antimicrobial resistance prediction: current practice, limitations, and clinical perspective
+Roberts Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure
+Ellington The role of whole genome sequencing in antimicrobial susceptibility testing of bacteria: report from the EUCAST Subcommittee
+National Antimicrobial Resistance Monitoring System: two decades of advancing public health through integrated surveillance of antimicrobial resistance
+McDermott Whole-genome sequencing for detecting antimicrobial resistance in nontyphoidal Salmonella
+Inda-Diaz conformal prediction antimicrobial resistance mBio

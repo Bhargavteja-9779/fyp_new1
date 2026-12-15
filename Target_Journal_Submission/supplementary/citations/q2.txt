@@ -1,0 +1,23 @@
+VAMPr VAriant Mapping and Prediction of antibiotic resistance via explainable features and machine learning
+PARMAP A pan-genome-based computational framework for predicting antimicrobial resistance
+Ontology-aware deep learning for antibiotic resistance gene prediction: novel function discovery and comprehensive profiling from metagenomic data
+Accessory genes define species-specific routes to antibiotic resistance machine learning 27,155 genomes
+Wilcoxon Individual comparisons by ranking methods Biometrics 1945
+Holm A simple sequentially rejective multiple test procedure Scandinavian Journal of Statistics 1979
+Benjamini Hochberg Controlling the false discovery rate: a practical and powerful approach to multiple testing
+Hodges Lehmann Estimates of location based on rank tests Annals of Mathematical Statistics 1963
+Mantel Haenszel Statistical aspects of the analysis of data from retrospective studies of disease
+Schuirmann A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability
+McNemar Note on the sampling error of the difference between correlated proportions or percentages Psychometrika
+Cameron Gelbach Miller Bootstrap-based improvements for inference with clustered errors
+Kerby The simple difference formula: an approach to teaching nonparametric correlation
+Brodersen The balanced accuracy and its posterior distribution
+Chicco Jurman The advantages of the Matthews correlation coefficient over F1 score and accuracy in binary classification evaluation
+Scikit-learn: Machine learning in Python Pedregosa
+Paszke PyTorch: An imperative style high-performance deep learning library
+Koh WILDS: A benchmark of in-the-wild distribution shifts
+Srivastava Dropout: a simple way to prevent neural networks from overfitting
+Bush Jacoby Updated functional classification of beta-lactamases
+Hooper Jacoby Mechanisms of drug resistance: quinolone resistance
+Guo On calibration of modern neural networks
+Clinical Laboratory Standards very major error major error definitions whole genome sequencing antimicrobial susceptibility testing categorical agreement

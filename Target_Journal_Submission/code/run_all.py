@@ -1,0 +1,49 @@
+#!/usr/bin/env python
+"""Single entry point.  python run_all.py --mode quick|full [--stages main,robust,stats,figures,tables] [--out DIR]
+
+quick : two species, <=3 pairs each, reduced replication (minutes; smoke test only, never used for reported numbers)
+full  : the pre-registered protocol (config/default.yaml) on all eligible species-drug pairs.
+Stages are idempotent: a stage is skipped when its output already exists unless --force is given.
+"""
+import argparse, json, pathlib, sys, time, platform
+ROOT = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=["quick", "full"], default="quick")
+    ap.add_argument("--stages", default="main,robust,stats,figures,tables")
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--n_jobs", type=int, default=None)
+    a = ap.parse_args()
+    from src.evaluation.run_experiments import load_cfg, run_all
+    from src.utils.device import describe_hardware
+    cfg = load_cfg(ROOT / "config" / ("quick.yaml" if a.mode == "quick" else "default.yaml"))
+    if a.n_jobs: cfg["n_jobs"] = a.n_jobs
+    out = pathlib.Path(a.out) if a.out else (ROOT.parent / "results" if a.mode == "full" else ROOT / "results_quick")
+    (out / "experiment_logs").mkdir(parents=True, exist_ok=True)
+    logf = open(out / "experiment_logs" / f"run_{a.mode}_{time.strftime('%Y%m%d_%H%M%S')}.log", "a")
+    def log(*s):
+        m = " ".join(str(x) for x in s); print(m, flush=True); logf.write(m + "\n"); logf.flush()
+    log("mode", a.mode, "| python", platform.python_version(), "| hardware:", describe_hardware())
+    stages = a.stages.split(",")
+    import os; os.chdir(ROOT)
+    if "main" in stages and (a.force or not (out / "raw_results.csv").exists()):
+        run_all(cfg, out, log=log)
+    if "robust" in stages:
+        from src.evaluation.robustness import run_robustness
+        run_robustness(cfg, out, force=a.force, log=log)
+    if "stats" in stages:
+        from src.statistics.analyze import run_statistics
+        run_statistics(cfg, out, log=log)
+    if "figures" in stages:
+        from src.visualization.make_figures import make_figures
+        make_figures(out, ROOT.parent / ("figures" if a.mode == "full" else "figures_quick"), log=log)
+    if "tables" in stages:
+        from src.visualization.make_tables import make_tables
+        make_tables(out, ROOT.parent / ("tables" if a.mode == "full" else "tables_quick"), log=log)
+    log("finished", a.mode)
+
+if __name__ == "__main__":
+    main()

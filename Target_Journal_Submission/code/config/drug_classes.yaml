@@ -1,0 +1,13 @@
+# A-priori drug -> antimicrobial class map, used only for the "one pair per (species, drug class)" sensitivity analysis (PROTOCOL 7).
+aminoglycoside: [amikacin, gentamicin, kanamycin, streptomycin, tobramycin]
+penicillin_betalactam: [ampicillin, amoxicillin-clavulanic acid, ampicillin-sulbactam, penicillin, oxacillin, piperacillin-tazobactam]
+cephalosporin: [cefazolin, cefepime, cefotaxime, cefoxitin, ceftazidime, ceftiofur, ceftriaxone]
+carbapenem: [doripenem, ertapenem, imipenem, meropenem]
+monobactam: [aztreonam]
+quinolone: [ciprofloxacin, levofloxacin, nalidixic acid]
+macrolide: [azithromycin, erythromycin, telithromycin]
+lincosamide: [clindamycin]
+phenicol: [chloramphenicol]
+tetracycline: [tetracycline]
+folate_pathway: [sulfamethoxazole, sulfisoxazole, trimethoprim, trimethoprim-sulfamethoxazole]
+polymyxin: [polymyxin b]

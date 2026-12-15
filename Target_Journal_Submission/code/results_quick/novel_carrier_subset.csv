@@ -1,0 +1,37 @@
+org,drug,model,car_tp,car_fn,car_tn,car_fp,carrier_recall,carrier_spec
+Campylobacter,ciprofloxacin,GBT-A,20.0,16.0,2.0,0.0,0.5555555555555556,1.0
+Campylobacter,ciprofloxacin,LR-A,20.0,16.0,2.0,0.0,0.5555555555555556,1.0
+Campylobacter,ciprofloxacin,LR-AH,36.0,0.0,2.0,0.0,1.0,1.0
+Campylobacter,ciprofloxacin,LR-H,36.0,0.0,0.0,2.0,1.0,0.0
+Campylobacter,ciprofloxacin,LR-MR,36.0,0.0,2.0,0.0,1.0,1.0
+Campylobacter,ciprofloxacin,MLP-A,20.0,16.0,2.0,0.0,0.5555555555555556,1.0
+Campylobacter,ciprofloxacin,Proposed,36.0,0.0,0.0,2.0,1.0,0.0
+Campylobacter,ciprofloxacin,R1,36.0,0.0,0.0,2.0,1.0,0.0
+Campylobacter,ciprofloxacin,R2,36.0,0.0,0.0,2.0,1.0,0.0
+Salmonella,amoxicillin-clavulanic acid,GBT-A,149.0,683.0,340.0,1.0,0.17908653846153846,0.9970674486803519
+Salmonella,amoxicillin-clavulanic acid,LR-A,210.0,622.0,341.0,0.0,0.25240384615384615,1.0
+Salmonella,amoxicillin-clavulanic acid,LR-AH,829.0,3.0,335.0,6.0,0.9963942307692307,0.9824046920821115
+Salmonella,amoxicillin-clavulanic acid,LR-H,831.0,1.0,335.0,6.0,0.9987980769230769,0.9824046920821115
+Salmonella,amoxicillin-clavulanic acid,LR-MR,826.0,6.0,335.0,6.0,0.9927884615384616,0.9824046920821115
+Salmonella,amoxicillin-clavulanic acid,MLP-A,197.0,635.0,341.0,0.0,0.23677884615384615,1.0
+Salmonella,amoxicillin-clavulanic acid,Proposed,826.0,6.0,335.0,6.0,0.9927884615384616,0.9824046920821115
+Salmonella,amoxicillin-clavulanic acid,R1,832.0,0.0,0.0,341.0,1.0,0.0
+Salmonella,amoxicillin-clavulanic acid,R2,30.0,802.0,17.0,324.0,0.036057692307692304,0.04985337243401759
+Salmonella,ampicillin,GBT-A,266.0,1451.0,16.0,3.0,0.15492137449039023,0.8421052631578947
+Salmonella,ampicillin,LR-A,243.0,1474.0,16.0,3.0,0.1415259172976121,0.8421052631578947
+Salmonella,ampicillin,LR-AH,1481.0,236.0,0.0,19.0,0.8625509609784507,0.0
+Salmonella,ampicillin,LR-H,1701.0,16.0,0.0,19.0,0.9906814210832848,0.0
+Salmonella,ampicillin,LR-MR,1638.0,79.0,0.0,19.0,0.9539895165987187,0.0
+Salmonella,ampicillin,MLP-A,253.0,1464.0,16.0,3.0,0.1473500291205591,0.8421052631578947
+Salmonella,ampicillin,Proposed,1677.0,40.0,0.0,19.0,0.976703552708212,0.0
+Salmonella,ampicillin,R1,1717.0,0.0,0.0,19.0,1.0,0.0
+Salmonella,ampicillin,R2,1717.0,0.0,0.0,19.0,1.0,0.0
+Salmonella,cefoxitin,GBT-A,68.0,8.0,14.0,0.0,0.8947368421052632,1.0
+Salmonella,cefoxitin,LR-A,68.0,8.0,14.0,0.0,0.8947368421052632,1.0
+Salmonella,cefoxitin,LR-AH,76.0,0.0,12.0,2.0,1.0,0.8571428571428571
+Salmonella,cefoxitin,LR-H,76.0,0.0,10.0,4.0,1.0,0.7142857142857143
+Salmonella,cefoxitin,LR-MR,76.0,0.0,9.0,5.0,1.0,0.6428571428571429
+Salmonella,cefoxitin,MLP-A,68.0,8.0,14.0,0.0,0.8947368421052632,1.0
+Salmonella,cefoxitin,Proposed,76.0,0.0,9.0,5.0,1.0,0.6428571428571429
+Salmonella,cefoxitin,R1,76.0,0.0,0.0,14.0,1.0,0.0
+Salmonella,cefoxitin,R2,76.0,0.0,0.0,14.0,1.0,0.0
