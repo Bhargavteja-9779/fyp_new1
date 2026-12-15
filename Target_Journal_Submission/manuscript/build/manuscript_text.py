@@ -455,8 +455,10 @@ BODY = [
       "pinned in requirements.txt). Random seeds are fixed in the configuration, and the feature vocabulary is built in sorted order so that results do not depend on Python's hash seed. "
       "An earlier complete run, in which the column order of the feature matrix (and therefore which alleles were withheld in the unseen-allele draws) depended on the hash seed, was replaced by the deterministic run reported here, "
       "a decision recorded before the new results were inspected (experiments/DEVIATIONS.md, D4). The two runs agreed closely: the largest difference in mean balanced accuracy was {{rr_max_abs_mean_ba_change_nonnovel}} in the regimes without withheld alleles and {{rr_max_abs_mean_ba_change_novel}} under unseen-allele hold-out, "
-      "the largest change in a confirmatory Hodges–Lehmann difference was {{rr_max_hl_change}}, and the per-pair differences between Proposed and LR-A were correlated at r = {{rr_NOVEL_corr}} (unseen alleles) and {{rr_TEMPORAL_corr}} (temporal) between runs (Supplementary Table S16). Every number reported in this paper is read from a machine-generated result file, "
-      "and a claim-to-source map is provided with the submission package."),
+      "the largest change in a confirmatory Hodges–Lehmann difference was {{rr_max_hl_change}}, and the per-pair differences between Proposed and LR-A were correlated at r = {{rr_NOVEL_corr}} (unseen alleles) and {{rr_TEMPORAL_corr}} (temporal) between runs (Supplementary Table S16). "
+      "A complete re-run of every stage in a fresh clone reproduced the primary results file exactly and, apart from one exploratory experiment, every other compared result file (CSV and JSON); that experiment (element dropout in the robustness analysis) showed the same hash-order dependence, was corrected, "
+      "re-run together with everything derived from it (D6), and was then reproduced exactly in a second fresh clone under a different hash seed (final audit in the submission package). "
+      "Every number reported in this paper is read from a machine-generated result file, and a claim-to-source map is provided with the submission package."),
 ("h1", "DATA AND CODE AVAILABILITY"),
 ("p", "The input data are public NCBI Pathogen Detection and AMRFinderPlus files; the compressed snapshot used here, all source code, configuration, protocol and "
       "deviations log, unit tests, raw per-split results, statistics and figures are provided in the submission package. A public repository with a persistent identifier "

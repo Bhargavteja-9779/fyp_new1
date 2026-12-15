@@ -9,7 +9,7 @@ Pathogen Detection AMR metadata and the AMRFinderPlus reference catalogue (relea
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt          # pinned versions used for the reported results (Python 3.13)
-python -m pytest tests -q                # 28 unit tests, a few seconds (one is skipped until the `data` stage has built data/processed)
+python -m pytest tests -q                # 29 unit tests, a few seconds (one is skipped until the `data` stage has built data/processed)
 python run_all.py --mode quick           # smoke test: 2 species, <=3 drugs each, reduced replication (minutes; never used for reported numbers)
 python run_all.py --mode full            # every stage on all 108 species-drug pairs, writes ../results, ../figures, ../tables (see "Run time")
 python run_all.py --mode full --out ../results_rerun   # same, in a new folder, so the committed results are not touched (see "Verify a re-run")
@@ -58,8 +58,8 @@ scripts/           restore_snapshot.py, compare_results.py (compare two raw_resu
 
 ## Reproducibility notes
 
-* **Determinism.** All random seeds are in the configuration. The feature vocabulary is built in sorted order, so results do not depend on Python's string-hash seed
-  (`tests/test_determinism.py`; an earlier version did, which is why the reported results come from a re-run — see `experiments/DEVIATIONS.md`, D4). Timing columns (`fit_s`, `pred_s`) are the only
+* **Determinism.** All random seeds are in the configuration. The feature vocabulary and the element-dropout perturbation visit elements in sorted order, so results do not depend on Python's string-hash seed
+  (`tests/test_determinism.py`; two earlier versions did, which is why the main results come from a re-run and the robustness stage was re-run again — see `experiments/DEVIATIONS.md`, D4 and D6). Timing columns (`fit_s`, `pred_s`) are the only
   values expected to differ between runs.
 * **Data.** `data/snapshot` pins the exact input. Re-downloading `latest_snps` files (`src/data/fetch_pathogen_detection.py`) will give different, larger data, because Pathogen Detection is updated continuously.
 * **Hardware.** Reported on a 4-core CPU, no GPU. Models are CPU-only (scikit-learn, LightGBM, a small PyTorch MLP).
@@ -79,7 +79,7 @@ Wall-clock times of the reported run (4-core CPU, no GPU, Python 3.13; stage tim
 | `audit`, `eff` | about 1 min each |
 | `review`, `review_stats` | about 4 min |
 | `review2`, `review2_stats` | about 10.5 min together (E1 tuned baselines, E2 whole-family hold-out) |
-| `robust` | 402 s (6.7 min) |
+| `robust` | 367-402 s (about 6-7 min) |
 | `stats` | about 6 min |
 | `error`, `figures`, `tables` | under 1 min together |
 | **All stages** | **about 66 min** |
@@ -94,6 +94,9 @@ The committed `../results/` already holds the reported output, so a plain `pytho
 python run_all.py --mode full --stages data,main --out ../results_rerun    # about 30 min; figures and tables (if requested) go to ../results_rerun/
 python scripts/compare_results.py ../results/raw_results.csv ../results_rerun/raw_results.csv
 ```
+
+To compare every result file (CSV and JSON, timing columns skipped) rather than only `raw_results.csv`, run
+`python ../REVIEW/evidence/compare_run_dirs.py ../results ../results_rerun` after a complete re-run (`python run_all.py --mode full --out ../results_rerun`, about 67 min); `--only NAME ...` restricts it to named files.
 
 `compare_results.py` matches rows on organism, drug, split, split id, model and seed, ignores the timing columns and prints `REPRODUCED` when every other value agrees to 1e-9. For a quicker check of three species–drug pairs
 (about 2 min) use `python ../REVIEW/evidence/reproduce_pair.py .` after the `data` stage. Both checks were run in a fresh clone under a different `PYTHONHASHSEED` (see `../REVIEW/final_audit.md`).

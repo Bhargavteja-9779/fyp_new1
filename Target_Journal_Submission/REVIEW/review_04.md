@@ -4,7 +4,7 @@
 
 **Reviewer stance.** An ML methodologist who does not trust the Methods section and reads the code to see whether the paper describes what the code does: feature construction, split construction, leakage paths, thresholds, class weights, seeds, stochastic learners, and statistics code.
 
-**Material reviewed.** `src/` (features, splits, models, metrics, statistics), `config/*.yaml`, `experiments/PROTOCOL.md`, `DEVIATIONS.md`, the 25 unit tests, and the Methods section of the manuscript.
+**Material reviewed.** `src/` (features, splits, models, metrics, statistics), `config/*.yaml`, `experiments/PROTOCOL.md`, `DEVIATIONS.md`, the unit tests (25 when this review was written, 28 now: three were added for the whole-family hold-out), and the Methods section of the manuscript.
 
 **Verdict: MAJOR REVISION for the draft reviewed; PASS after the fixes.** One reproducibility defect that would have invalidated a claim ("all results can be re-derived") and five statements in the Methods that did not match the code.
 
@@ -30,7 +30,7 @@
 | **Test-set peeking** | No model selection uses test data in the main analysis. The regularisation sweep and R1b were added after seeing the main results (labelled exploratory, `DEVIATIONS.md`). The tuned baselines of round 3 select hyper-parameters by cross-validation *inside* the training set |
 | **Seeds** | Stochastic learners (GBT, MLP, RF, masked LR) use fixed seeds; TEMPORAL uses three model seeds (one split only), RAND/GROUP/NOVEL one seed per split with many splits. No seed was selected after seeing results |
 | **Independent re-implementation of the statistics** | `evidence/independent_recompute.py` recomputes means, Wilcoxon p-values and Hodges–Lehmann differences from `raw_results.csv` without importing the project code and recomputes balanced accuracy from stored predictions (1,688 comparisons, max difference 1e-16) |
-| **Unit tests** | 25 tests pass (hierarchy parsing, masking, splits, metrics, statistics, determinism) |
+| **Unit tests** | 29 tests pass (hierarchy parsing, masking, splits, metrics, statistics, determinism of the vocabulary and of the element-dropout perturbation, whole-family hold-out) |
 
 ## Author response and changes
 Items 1–8 above are in the code, the manuscript and the supplement. The reproducibility defect is described in the Methods ("Software and reproducibility") instead of being silently repaired: a reader should know that an earlier run existed and why it was discarded.

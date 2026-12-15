@@ -1,0 +1,24 @@
+=== clone (16:08:48)
+clone rc=0
+bd9e9c9 Fix hash-order dependence in the element-dropout robustness experiment (D6); re-run robustness and downstream stages; rebuild manuscript, supplement and tables
+=== data (16:08:53)
+building processed data: {"organism": "Neisseria_gonorrhoeae", "raw_rows": 794, "after_dedup_asm": 794, "after_dedup_biosample": 794, "frac_in_snp_cluster": 0.7695214105793451, "isolates": 794, "label
+finished full
+data secs=14
+=== pytest (16:09:07)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+29 passed, 1 warning in 12.47s
+secs=13
+=== robust+stats (16:09:20)
+statistics written: 6 confirmatory tests; 90 ablation comparisons
+robustness summary: 20 rows
+finished full
+robust rc=0 secs=698
+=== compare (16:20:58)
+raw_robustness.csv                                      identical (within tol)
+robustness_summary.csv                                  identical (within tol)
+robustness_summary.json                                 identical (within tol)
+
+files identical within 1e-09: 3 | files that differ or are missing: 0
+compare rc=0
+EXIT
