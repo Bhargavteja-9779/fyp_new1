@@ -1,0 +1,48 @@
+# OUP
+Bioinformatics
+Brief Bioinform
+J Antimicrob Chemother
+NAR Genom Bioinform
+Gigascience
+J Am Med Inform Assoc
+Clin Infect Dis
+J Infect Dis
+JAC Antimicrob Resist
+Open Forum Infect Dis
+# Elsevier
+Int J Antimicrob Agents
+Clin Microbiol Infect
+J Infect
+J Glob Antimicrob Resist
+J Hosp Infect
+Comput Biol Med
+J Biomed Inform
+Artif Intell Med
+Comput Struct Biotechnol J
+Int J Infect Dis
+EBioMedicine
+Drug Resist Updat
+# Springer Nature
+Genome Med
+Genome Biol
+Microbiome
+Nat Commun
+Commun Biol
+Commun Med
+NPJ Digit Med
+Antimicrob Resist Infect Control
+BMC Med
+Sci Rep
+BMC Bioinformatics
+Infection
+NPJ Antimicrob Resist
+# T&F / ASM / others
+Emerg Microbes Infect
+Gut Microbes
+mSystems
+J Clin Microbiol
+Antimicrob Agents Chemother
+mBio
+Microb Genom
+PLoS Comput Biol
+Patterns (N Y)

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+Target_Journal_Submission/code/data/raw/*.all_isolates.tsv
+Target_Journal_Submission/code/data/raw/*.ast.tsv
+Target_Journal_Submission/code/data/processed/
+*.egg-info/
+.ipynb_checkpoints/
