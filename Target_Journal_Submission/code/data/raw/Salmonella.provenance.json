@@ -1,0 +1,8 @@
+{
+ "organism": "Salmonella",
+ "source_url": "https://ftp.ncbi.nlm.nih.gov/pathogen/Results/Salmonella/latest_snps/AMR/PDG000000002.4337.amr.metadata.tsv",
+ "retrieved_utc": "2026-12-15T07:45:27.406077Z",
+ "rows_total": 926102,
+ "rows_with_sir": 9936,
+ "curl_exit": 0
+}

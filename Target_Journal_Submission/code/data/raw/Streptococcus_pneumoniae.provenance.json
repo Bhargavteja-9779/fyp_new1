@@ -1,0 +1,8 @@
+{
+ "organism": "Streptococcus_pneumoniae",
+ "source_url": "https://ftp.ncbi.nlm.nih.gov/pathogen/Results/Streptococcus_pneumoniae/latest_snps/AMR/PDG000000074.793.amr.metadata.tsv",
+ "retrieved_utc": "2026-12-15T07:46:08.010266Z",
+ "rows_total": 128809,
+ "rows_with_sir": 378,
+ "curl_exit": 0
+}

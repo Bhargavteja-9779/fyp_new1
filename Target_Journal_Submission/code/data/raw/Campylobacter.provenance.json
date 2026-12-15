@@ -1,0 +1,8 @@
+{
+ "organism": "Campylobacter",
+ "source_url": "https://ftp.ncbi.nlm.nih.gov/pathogen/Results/Campylobacter/latest_snps/AMR/PDG000000003.2974.amr.metadata.tsv",
+ "retrieved_utc": "2026-12-15T07:45:32.688825Z",
+ "rows_total": 178847,
+ "rows_with_sir": 4428,
+ "curl_exit": 0
+}

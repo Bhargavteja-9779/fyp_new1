@@ -1,0 +1,8 @@
+{
+ "organism": "Enterococcus_faecium",
+ "source_url": "https://ftp.ncbi.nlm.nih.gov/pathogen/Results/Enterococcus_faecium/latest_snps/AMR/PDG000000071.997.amr.metadata.tsv",
+ "retrieved_utc": "2026-12-15T07:46:05.524946Z",
+ "rows_total": 52361,
+ "rows_with_sir": 63,
+ "curl_exit": 0
+}

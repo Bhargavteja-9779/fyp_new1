@@ -1,0 +1,8 @@
+{
+ "organism": "Klebsiella",
+ "source_url": "https://ftp.ncbi.nlm.nih.gov/pathogen/Results/Klebsiella/latest_snps/AMR/PDG000000012.2608.amr.metadata.tsv",
+ "retrieved_utc": "2026-12-15T07:45:30.806822Z",
+ "rows_total": 185368,
+ "rows_with_sir": 2430,
+ "curl_exit": 0
+}

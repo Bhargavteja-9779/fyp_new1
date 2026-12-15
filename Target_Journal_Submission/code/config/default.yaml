@@ -1,0 +1,17 @@
+# Full-experiment configuration (mirrors experiments/PROTOCOL.md). Do not change after the protocol freeze without logging in DEVIATIONS.md.
+mode: full
+organisms: [Escherichia_coli_Shigella, Salmonella, Klebsiella, Campylobacter, Staphylococcus_aureus, Pseudomonas_aeruginosa, Acinetobacter, Neisseria_gonorrhoeae]
+inclusion: {min_labeled: 400, min_minority: 50}
+splits:
+  rand:   {seeds: [0], k: 5}
+  group:  {seeds: [0, 1], k: 5}
+  temporal: {target_share: 0.70, min_test: 30, min_minor: 10}
+  novel:  {seeds: [0, 1, 2, 3, 4, 5, 6, 7], frac: 0.30, ctrl_frac: 0.20, min_carriers: 5, max_share: 0.10, min_minor: 10}
+  bioproject: {min_share: 0.10}
+model_seeds_temporal: [0, 1, 2]
+models_main: [R1, R2, LR-A, RF-A, GBT-A, MLP-A, LR-H, GBT-MR, Proposed]
+models_ablation: [LR-AH, LR-AK, LR-MR, LR-Honly, Proposed-p0.1, Proposed-p0.5, Proposed-p0.7, Proposed-noH, Proposed-noK, Proposed-K1]
+ablation_splits: [GROUP, TEMPORAL, NOVEL]
+save_predictions_models: [R1, LR-A, GBT-A, Proposed]
+save_predictions_splits: [TEMPORAL, NOVEL]
+n_jobs: 4

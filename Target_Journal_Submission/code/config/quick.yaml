@@ -1,0 +1,18 @@
+# Pipeline-verification configuration: 2 species, few drugs, reduced replication (NOT used for any reported result).
+mode: quick
+organisms: [Salmonella, Campylobacter]
+max_pairs_per_org: 3
+inclusion: {min_labeled: 400, min_minority: 50}
+splits:
+  rand:   {seeds: [0], k: 3}
+  group:  {seeds: [0], k: 3}
+  temporal: {target_share: 0.70, min_test: 30, min_minor: 10}
+  novel:  {seeds: [0, 1], frac: 0.30, ctrl_frac: 0.20, min_carriers: 5, max_share: 0.10, min_minor: 10}
+  bioproject: {min_share: 0.10}
+model_seeds_temporal: [0]
+models_main: [R1, R2, LR-A, GBT-A, MLP-A, LR-H, Proposed]
+models_ablation: [LR-AH, LR-MR]
+ablation_splits: [TEMPORAL, NOVEL]
+save_predictions_models: [R1, LR-A, Proposed]
+save_predictions_splits: [TEMPORAL, NOVEL]
+n_jobs: 2
