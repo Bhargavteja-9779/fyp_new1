@@ -16,9 +16,9 @@
   },
   "NOVEL": {
    "n_splits": 743,
-   "cluster_mate_share_mean": 0.48371854063964287,
-   "identical_genotype_share_mean": 0.5504303405093981,
-   "twin_label_agreement_mean": 0.971504696280711
+   "cluster_mate_share_mean": 0.48421930767576865,
+   "identical_genotype_share_mean": 0.5510780477316706,
+   "twin_label_agreement_mean": 0.9713308712011814
   },
   "RAND": {
    "n_splits": 540,

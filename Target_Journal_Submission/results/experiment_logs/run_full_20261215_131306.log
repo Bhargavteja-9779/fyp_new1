@@ -1,0 +1,4 @@
+mode full | python 3.13.18 | hardware: {'device': 'cpu', 'cpu_count': 4, 'platform': 'Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39', 'python': '3.13.18', 'torch': '2.15.0+cpu'}
+108 species-drug pairs
+done: 43638 result rows in 1668s
+finished full

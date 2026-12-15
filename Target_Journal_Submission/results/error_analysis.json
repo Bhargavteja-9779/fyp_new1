@@ -3,24 +3,24 @@
   {
    "split": "TEMPORAL",
    "model": "Proposed",
-   "flagged_error": 0.11046624105242793,
-   "unflagged_error": 0.03143249742356578,
+   "flagged_error": 0.1101760495260205,
+   "unflagged_error": 0.03178747280430551,
    "n_flagged": 10338,
    "n_unflagged": 87330
   },
   {
    "split": "TEMPORAL",
    "model": "LR-A",
-   "flagged_error": 0.14586960727413426,
-   "unflagged_error": 0.03624184129165235,
+   "flagged_error": 0.1460630682917392,
+   "unflagged_error": 0.03629909538532005,
    "n_flagged": 10338,
    "n_unflagged": 87330
   },
   {
    "split": "TEMPORAL",
    "model": "GBT-A",
-   "flagged_error": 0.142774230992455,
-   "unflagged_error": 0.03507385778083133,
+   "flagged_error": 0.144999032694912,
+   "unflagged_error": 0.03484484140616054,
    "n_flagged": 10338,
    "n_unflagged": 87330
   },
@@ -43,54 +43,54 @@
   {
    "split": "NOVEL",
    "model": "Proposed",
-   "flagged_error": 0.11809726315265913,
-   "unflagged_error": 0.02910915398478887,
-   "n_flagged": 160842,
-   "n_unflagged": 421139
+   "flagged_error": 0.11702313727449902,
+   "unflagged_error": 0.0289517597267421,
+   "n_flagged": 160088,
+   "n_unflagged": 421287
   },
   {
    "split": "NOVEL",
    "model": "LR-A",
-   "flagged_error": 0.3409495032392037,
-   "unflagged_error": 0.030367645836647757,
-   "n_flagged": 160842,
-   "n_unflagged": 421139
+   "flagged_error": 0.34030033481585126,
+   "unflagged_error": 0.03046141941241956,
+   "n_flagged": 160088,
+   "n_unflagged": 421287
   },
   {
    "split": "NOVEL",
    "model": "GBT-A",
-   "flagged_error": 0.3520038298454384,
-   "unflagged_error": 0.027762805154592663,
-   "n_flagged": 160842,
-   "n_unflagged": 421139
+   "flagged_error": 0.3511193843386138,
+   "unflagged_error": 0.027591641802381748,
+   "n_flagged": 160088,
+   "n_unflagged": 421287
   },
   {
    "split": "NOVEL",
    "model": "R1",
-   "flagged_error": 0.18862610512179653,
-   "unflagged_error": 0.06044322658314713,
-   "n_flagged": 160842,
-   "n_unflagged": 421139
+   "flagged_error": 0.19040152915896258,
+   "unflagged_error": 0.060203614163266375,
+   "n_flagged": 160088,
+   "n_unflagged": 421287
   },
   {
    "split": "NOVEL",
    "model": "R1b",
-   "flagged_error": 0.18539933599432984,
-   "unflagged_error": 0.03479611244743422,
-   "n_flagged": 160842,
-   "n_unflagged": 421139
+   "flagged_error": 0.18700339813102793,
+   "unflagged_error": 0.03486696717439655,
+   "n_flagged": 160088,
+   "n_unflagged": 421287
   }
  ],
  "triage_pooled": [
   {
    "n": 97668,
-   "errors": 3887,
+   "errors": 3915,
    "flagged": 10338,
-   "errors_flagged": 1142,
+   "errors_flagged": 1139,
    "workload": 0.10584838432239833,
-   "capture": 0.2937998456393105,
-   "precision": 0.11046624105242793,
-   "lift": 2.7756667947282048,
+   "capture": 0.2909323116219668,
+   "precision": 0.1101760495260205,
+   "lift": 2.7485758378307463,
    "split": "TEMPORAL",
    "model": "Proposed",
    "level": "pooled",
@@ -99,13 +99,13 @@
   },
   {
    "n": 97668,
-   "errors": 4673,
+   "errors": 4680,
    "flagged": 10338,
-   "errors_flagged": 1508,
+   "errors_flagged": 1510,
    "workload": 0.10584838432239833,
-   "capture": 0.3227049004921892,
-   "precision": 0.14586960727413426,
-   "lift": 3.048746587470607,
+   "capture": 0.32264957264957267,
+   "precision": 0.1460630682917392,
+   "lift": 3.048223879042219,
    "split": "TEMPORAL",
    "model": "LR-A",
    "level": "pooled",
@@ -114,13 +114,13 @@
   },
   {
    "n": 97668,
-   "errors": 4539,
+   "errors": 4542,
    "flagged": 10338,
-   "errors_flagged": 1476,
+   "errors_flagged": 1499,
    "workload": 0.10584838432239833,
-   "capture": 0.325181758096497,
-   "precision": 0.142774230992455,
-   "lift": 3.0721466385924425,
+   "capture": 0.3300308234258036,
+   "precision": 0.144999032694912,
+   "lift": 3.117958063682665,
    "split": "TEMPORAL",
    "model": "GBT-A",
    "level": "pooled",
@@ -128,14 +128,14 @@
    "drug": NaN
   },
   {
-   "n": 581981,
-   "errors": 31254,
-   "flagged": 160842,
-   "errors_flagged": 18995,
-   "workload": 0.2763698471255934,
-   "capture": 0.607762206437576,
-   "precision": 0.11809726315265913,
-   "lift": 2.199090142280915,
+   "n": 581375,
+   "errors": 30931,
+   "flagged": 160088,
+   "errors_flagged": 18734,
+   "workload": 0.2753609976349172,
+   "capture": 0.6056706863664285,
+   "precision": 0.11702313727449902,
+   "lift": 2.199551467232287,
    "split": "NOVEL",
    "model": "Proposed",
    "level": "pooled",
@@ -143,14 +143,14 @@
    "drug": NaN
   },
   {
-   "n": 581981,
-   "errors": 67628,
-   "flagged": 160842,
-   "errors_flagged": 54839,
-   "workload": 0.2763698471255934,
-   "capture": 0.8108919382504288,
-   "precision": 0.3409495032392037,
-   "lift": 2.934082522692598,
+   "n": 581375,
+   "errors": 67311,
+   "flagged": 160088,
+   "errors_flagged": 54478,
+   "workload": 0.2753609976349172,
+   "capture": 0.8093476549152442,
+   "precision": 0.34030033481585126,
+   "lift": 2.9392240072731877,
    "split": "NOVEL",
    "model": "LR-A",
    "level": "pooled",
@@ -158,14 +158,14 @@
    "drug": NaN
   },
   {
-   "n": 581981,
-   "errors": 68309,
-   "flagged": 160842,
-   "errors_flagged": 56617,
-   "workload": 0.2763698471255934,
-   "capture": 0.8288366101099416,
-   "precision": 0.3520038298454384,
-   "lift": 2.9990124419516913,
+   "n": 581375,
+   "errors": 67834,
+   "flagged": 160088,
+   "errors_flagged": 56210,
+   "workload": 0.2753609976349172,
+   "capture": 0.828640504761624,
+   "precision": 0.3511193843386138,
+   "lift": 3.009287850780753,
    "split": "NOVEL",
    "model": "GBT-A",
    "level": "pooled",
@@ -177,28 +177,28 @@
   "NOVEL": {
    "n_pairs": 93,
    "median_workload": 0.3525678015002885,
-   "median_capture": 0.6015625,
-   "median_lift": 1.4808184143222507,
-   "frac_pairs_lift_gt1": 0.8494623655913979
+   "median_capture": 0.6016949152542372,
+   "median_lift": 1.489449967813461,
+   "frac_pairs_lift_gt1": 0.8279569892473119
   },
   "TEMPORAL": {
    "n_pairs": 101,
    "median_workload": 0.18973214285714285,
-   "median_capture": 0.26666666666666666,
-   "median_lift": 1.4134078212290504,
-   "frac_pairs_lift_gt1": 0.7029702970297029
+   "median_capture": 0.25,
+   "median_lift": 1.4726277372262775,
+   "frac_pairs_lift_gt1": 0.7128712871287128
   }
  },
  "gain_by_class": {
   "GROUP": [
    {
     "drug_class": "aminoglycoside",
-    "mean": 0.0138,
+    "mean": 0.014,
     "count": 18
    },
    {
     "drug_class": "carbapenem",
-    "mean": 0.0248,
+    "mean": 0.0249,
     "count": 11
    },
    {
@@ -208,84 +208,84 @@
    },
    {
     "drug_class": "folate_pathway",
-    "mean": 0.0118,
+    "mean": 0.0113,
     "count": 10
    },
    {
     "drug_class": "lincosamide",
-    "mean": 0.0039,
+    "mean": 0.0042,
     "count": 2
    },
    {
     "drug_class": "macrolide",
-    "mean": 0.0041,
+    "mean": 0.0006,
     "count": 6
    },
    {
     "drug_class": "monobactam",
-    "mean": 0.0272,
+    "mean": 0.0151,
     "count": 2
    },
    {
     "drug_class": "penicillin_betalactam",
-    "mean": 0.0101,
+    "mean": 0.0106,
     "count": 13
    },
    {
     "drug_class": "phenicol",
-    "mean": 0.0064,
+    "mean": 0.0063,
     "count": 2
    },
    {
     "drug_class": "polymyxin",
-    "mean": 0.0231,
+    "mean": 0.0283,
     "count": 1
    },
    {
     "drug_class": "quinolone",
-    "mean": 0.0055,
+    "mean": 0.0062,
     "count": 15
    },
    {
     "drug_class": "tetracycline",
-    "mean": 0.0191,
+    "mean": 0.0187,
     "count": 7
    }
   ],
   "NOVEL": [
    {
     "drug_class": "aminoglycoside",
-    "mean": 0.0678,
+    "mean": 0.0676,
     "count": 15
    },
    {
     "drug_class": "carbapenem",
-    "mean": 0.0322,
+    "mean": 0.0326,
     "count": 11
    },
    {
     "drug_class": "cephalosporin",
-    "mean": 0.0517,
+    "mean": 0.0518,
     "count": 20
    },
    {
     "drug_class": "folate_pathway",
-    "mean": 0.0896,
+    "mean": 0.0883,
     "count": 7
    },
    {
     "drug_class": "lincosamide",
-    "mean": 0.2337,
+    "mean": 0.2316,
     "count": 1
    },
    {
     "drug_class": "macrolide",
-    "mean": 0.1994,
+    "mean": 0.2004,
     "count": 2
    },
    {
     "drug_class": "monobactam",
-    "mean": 0.0656,
+    "mean": 0.0692,
     "count": 2
    },
    {
@@ -295,22 +295,22 @@
    },
    {
     "drug_class": "phenicol",
-    "mean": 0.1951,
+    "mean": 0.1967,
     "count": 2
    },
    {
     "drug_class": "polymyxin",
-    "mean": 0.0353,
+    "mean": 0.0309,
     "count": 1
    },
    {
     "drug_class": "quinolone",
-    "mean": 0.0325,
+    "mean": 0.0303,
     "count": 15
    },
    {
     "drug_class": "tetracycline",
-    "mean": 0.0386,
+    "mean": 0.0383,
     "count": 4
    }
   ],
@@ -322,17 +322,17 @@
    },
    {
     "drug_class": "carbapenem",
-    "mean": 0.0178,
+    "mean": 0.0172,
     "count": 10
    },
    {
     "drug_class": "cephalosporin",
-    "mean": 0.0451,
+    "mean": 0.0441,
     "count": 21
    },
    {
     "drug_class": "folate_pathway",
-    "mean": 0.0116,
+    "mean": 0.0121,
     "count": 9
    },
    {
@@ -342,37 +342,37 @@
    },
    {
     "drug_class": "macrolide",
-    "mean": 0.0111,
+    "mean": 0.0113,
     "count": 4
    },
    {
     "drug_class": "monobactam",
-    "mean": 0.0096,
+    "mean": 0.0107,
     "count": 2
    },
    {
     "drug_class": "penicillin_betalactam",
-    "mean": 0.0221,
+    "mean": 0.0219,
     "count": 11
    },
    {
     "drug_class": "phenicol",
-    "mean": 0.0039,
+    "mean": 0.0041,
     "count": 2
    },
    {
     "drug_class": "polymyxin",
-    "mean": -0.0201,
+    "mean": 0.0177,
     "count": 1
    },
    {
     "drug_class": "quinolone",
-    "mean": 0.0069,
+    "mean": 0.0066,
     "count": 15
    },
    {
     "drug_class": "tetracycline",
-    "mean": 0.0272,
+    "mean": 0.0271,
     "count": 7
    }
   ]
@@ -381,17 +381,17 @@
   "GROUP": [
    {
     "org": "Acinetobacter",
-    "mean": 0.0205,
+    "mean": 0.0209,
     "count": 12
    },
    {
     "org": "Campylobacter",
-    "mean": 0.0034,
+    "mean": 0.0035,
     "count": 7
    },
    {
     "org": "Escherichia_coli_Shigella",
-    "mean": 0.0084,
+    "mean": 0.008,
     "count": 30
    },
    {
@@ -401,71 +401,71 @@
    },
    {
     "org": "Neisseria_gonorrhoeae",
-    "mean": 0.0045,
+    "mean": -0.0036,
     "count": 3
    },
    {
     "org": "Pseudomonas_aeruginosa",
-    "mean": 0.0385,
+    "mean": 0.0392,
     "count": 10
    },
    {
     "org": "Salmonella",
-    "mean": 0.007,
+    "mean": 0.0068,
     "count": 15
    },
    {
     "org": "Staphylococcus_aureus",
-    "mean": 0.0031,
+    "mean": 0.0032,
     "count": 9
    }
   ],
   "NOVEL": [
    {
     "org": "Acinetobacter",
-    "mean": 0.0164,
+    "mean": 0.0179,
     "count": 10
    },
    {
     "org": "Campylobacter",
-    "mean": 0.0204,
+    "mean": 0.0203,
     "count": 2
    },
    {
     "org": "Escherichia_coli_Shigella",
-    "mean": 0.0806,
+    "mean": 0.0794,
     "count": 28
    },
    {
     "org": "Klebsiella",
-    "mean": 0.0254,
+    "mean": 0.025,
     "count": 22
    },
    {
     "org": "Neisseria_gonorrhoeae",
-    "mean": 0.0005,
+    "mean": 0.0017,
     "count": 1
    },
    {
     "org": "Pseudomonas_aeruginosa",
-    "mean": 0.0245,
+    "mean": 0.025,
     "count": 10
    },
    {
     "org": "Salmonella",
-    "mean": 0.14,
+    "mean": 0.1402,
     "count": 12
    },
    {
     "org": "Staphylococcus_aureus",
-    "mean": 0.0826,
+    "mean": 0.0807,
     "count": 8
    }
   ],
   "TEMPORAL": [
    {
     "org": "Acinetobacter",
-    "mean": 0.0123,
+    "mean": 0.0125,
     "count": 12
    },
    {
@@ -475,32 +475,32 @@
    },
    {
     "org": "Escherichia_coli_Shigella",
-    "mean": 0.0245,
+    "mean": 0.0246,
     "count": 28
    },
    {
     "org": "Klebsiella",
-    "mean": 0.0322,
+    "mean": 0.0328,
     "count": 21
    },
    {
     "org": "Neisseria_gonorrhoeae",
-    "mean": -0.0315,
+    "mean": -0.034,
     "count": 2
    },
    {
     "org": "Pseudomonas_aeruginosa",
-    "mean": 0.0449,
+    "mean": 0.0451,
     "count": 10
    },
    {
     "org": "Salmonella",
-    "mean": 0.0007,
+    "mean": 0.0005,
     "count": 14
    },
    {
     "org": "Staphylococcus_aureus",
-    "mean": 0.0039,
+    "mean": 0.0036,
     "count": 8
    }
   ]

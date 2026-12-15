@@ -1,0 +1,67 @@
+[
+ {
+  "check": "no unresolved placeholders, NaN or TODO",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "abstract <= 250 words (assumed limit)",
+  "ok": true,
+  "detail": "245 words"
+ },
+ {
+  "check": "importance <= 150 words (assumed limit)",
+  "ok": true,
+  "detail": "141 words"
+ },
+ {
+  "check": "every table cited in the text has a caption, and vice versa",
+  "ok": true,
+  "detail": "captions ['1', '2', '3', '4', '5', '6'] cited ['1', '2', '3', '4', '5', '6']"
+ },
+ {
+  "check": "every figure cited in the text has a caption, and vice versa",
+  "ok": true,
+  "detail": "captions ['1', '2', '3', '4', '5', '6'] cited ['1', '2', '3', '4', '5', '6']"
+ },
+ {
+  "check": "tables are first cited in numerical order",
+  "ok": true,
+  "detail": "['1', '2', '3', '4', '5', '6']"
+ },
+ {
+  "check": "figures are first cited in numerical order",
+  "ok": true,
+  "detail": "['1', '2', '3', '4', '5', '6']"
+ },
+ {
+  "check": "every supplementary table/figure cited in the main text exists in the supplement",
+  "ok": true,
+  "detail": "cited 15, missing []"
+ },
+ {
+  "check": "reference list numbered 1..n without gaps",
+  "ok": true,
+  "detail": "43 references"
+ },
+ {
+  "check": "citation numbers in text are within the list",
+  "ok": true,
+  "detail": "max cited 43"
+ },
+ {
+  "check": "no inflated claims",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "equations (1)-(3) present",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "every numeric claim in the map has a result-file source",
+  "ok": true,
+  "detail": "276 claims, 0 without source"
+ }
+]

@@ -1,0 +1,236 @@
+[
+ {
+  "id": "Q01",
+  "claim": "Both pre-specified hypotheses supported against all three comparators after Holm correction",
+  "passed": true,
+  "evidence": "NOVEL/LR-A holm=3.6e-15 HLlo=+0.0197; NOVEL/GBT-A holm=3.0e-15 HLlo=+0.0211; NOVEL/R1 holm=6.6e-08 HLlo=+0.0028; TEMPORAL/LR-A holm=2.1e-07 HLlo=+0.0027; TEMPORAL/GBT-A holm=4.1e-08 HLlo=+0.0052; TEMPORAL/R1 holm=8.1e-09 HLlo=+0.0111"
+ },
+ {
+  "id": "Q02",
+  "claim": "mixed model: all six intervals excluding zero",
+  "passed": true,
+  "evidence": "n=6 min lo=+0.0050"
+ },
+ {
+  "id": "Q03",
+  "claim": "one-pair-per-class temporal interval vs LR-A reaches zero (lower limit <= ~0)",
+  "passed": true,
+  "evidence": "lo=-1.11e-16"
+ },
+ {
+  "id": "Q03b",
+  "claim": "one-pair-per-class unseen-allele interval vs LR-A excludes zero",
+  "passed": true,
+  "evidence": "lo=+0.0192"
+ },
+ {
+  "id": "Q03c",
+  "claim": "one-pair-per-class unseen-allele interval vs R1 reaches zero",
+  "passed": true,
+  "evidence": "lo=-0.0046"
+ },
+ {
+  "id": "Q04-NOVEL",
+  "claim": "jackknife NOVEL: every leave-one-species-out interval excludes zero",
+  "passed": true,
+  "evidence": "n=8 min lo=+0.0163"
+ },
+ {
+  "id": "Q04-TEMPORAL",
+  "claim": "jackknife TEMPORAL: every leave-one-species-out interval excludes zero",
+  "passed": true,
+  "evidence": "n=8 min lo=+0.0011"
+ },
+ {
+  "id": "Q05-LR-A",
+  "claim": "LR-A: balanced accuracy falls monotonically RAND > GROUP > TEMPORAL > NOVEL",
+  "passed": true,
+  "evidence": "0.931 > 0.911 > 0.879 > 0.849"
+ },
+ {
+  "id": "Q05-GBT-A",
+  "claim": "GBT-A: balanced accuracy falls monotonically RAND > GROUP > TEMPORAL > NOVEL",
+  "passed": true,
+  "evidence": "0.927 > 0.907 > 0.872 > 0.841"
+ },
+ {
+  "id": "Q05-RF-A",
+  "claim": "RF-A: balanced accuracy falls monotonically RAND > GROUP > TEMPORAL > NOVEL",
+  "passed": true,
+  "evidence": "0.910 > 0.885 > 0.840 > 0.823"
+ },
+ {
+  "id": "Q05-MLP-A",
+  "claim": "MLP-A: balanced accuracy falls monotonically RAND > GROUP > TEMPORAL > NOVEL",
+  "passed": true,
+  "evidence": "0.919 > 0.895 > 0.857 > 0.839"
+ },
+ {
+  "id": "Q06",
+  "claim": "GBT-A, RF-A, MLP-A were no better than LR-A in any regime (mean BA)",
+  "passed": true,
+  "evidence": "GBT-A-RAND:-0.0043; GBT-A-GROUP:-0.0036; GBT-A-TEMPORAL:-0.0071; GBT-A-NOVEL:-0.0082; RF-A-RAND:-0.0206; RF-A-GROUP:-0.0257; RF-A-TEMPORAL:-0.0389; RF-A-NOVEL:-0.0261; MLP-A-RAND:-0.0124; MLP-A-GROUP:-0.0157; MLP-A-TEMPORAL:-0.0224; MLP-A-NOVEL:-0.0104"
+ },
+ {
+  "id": "Q07",
+  "claim": "loss under unseen-allele hold-out is mostly missed resistance: VME rises, ME stays flat (LR-A)",
+  "passed": true,
+  "evidence": "VME 0.091->0.230; ME 0.047->0.072"
+ },
+ {
+  "id": "Q08",
+  "claim": "LR-H (no allele features) as accurate as Proposed under shift (|diff|<=0.002 BA)",
+  "passed": true,
+  "evidence": "TEMPORAL: LR-H 0.8995 vs Proposed 0.8989; NOVEL: LR-H 0.9104 vs Proposed 0.9089"
+ },
+ {
+  "id": "Q09",
+  "claim": "LR-H slightly less accurate than Proposed under random and cluster-disjoint splits",
+  "passed": true,
+  "evidence": "RAND: 0.9362 < 0.9389; GROUP: 0.9217 < 0.9234"
+ },
+ {
+  "id": "Q10",
+  "claim": "masking probabilities 0.1-0.7 indistinguishable (range of BA <= 0.003 in each regime)",
+  "passed": true,
+  "evidence": "GROUP: range 0.0007; TEMPORAL: range 0.0002; NOVEL: range 0.0017"
+ },
+ {
+  "id": "Q11",
+  "claim": "GBT on all levels (GBT-MR) improves on GBT-A under unseen-allele hold-out",
+  "passed": true,
+  "evidence": "0.899 vs 0.841"
+ },
+ {
+  "id": "Q12",
+  "claim": "removing hierarchy reduces BA more than removing class under unseen-allele hold-out; class CI includes zero",
+  "passed": true,
+  "evidence": "noH -0.0079 [-0.0140,-0.0004]; noK -0.0023 [-0.0099,+0.0018]"
+ },
+ {
+  "id": "Q13",
+  "claim": "unseen-allele: shuffled-annotation Proposed no better than LR-A (CI includes zero) and well below Proposed (CI excludes zero)",
+  "passed": true,
+  "evidence": "shuf-LR-A -0.0016 [-0.0076,+0.0029]; Proposed-shuf +0.0525 [+0.0248,+0.0886]"
+ },
+ {
+  "id": "Q13b",
+  "claim": "temporal: shuffled model not better than LR-A (CI includes zero); Proposed better than shuffled (CI excludes zero)",
+  "passed": true,
+  "evidence": "shuf-LR-A -0.0019 [-0.0086,+0.0020]; Proposed-shuf +0.0163 [+0.0024,+0.0320]"
+ },
+ {
+  "id": "Q13c",
+  "claim": "cluster-disjoint: shuffled annotations slightly hurt relative to LR-A (CI excludes zero, negative)",
+  "passed": true,
+  "evidence": "-0.0030 [-0.0069,-0.0003]"
+ },
+ {
+  "id": "Q14",
+  "claim": "R1 has the lowest VME of any model under unseen-allele hold-out",
+  "passed": true,
+  "evidence": "R1 0.067; min other 0.083"
+ },
+ {
+  "id": "Q15",
+  "claim": "R1 major error rate far above Proposed under unseen-allele hold-out (>2x)",
+  "passed": true,
+  "evidence": "0.264 vs 0.087"
+ },
+ {
+  "id": "Q16",
+  "claim": "R1b narrowed but did not close the gap to Proposed (R1 < R1b < Proposed, BA unseen-allele)",
+  "passed": true,
+  "evidence": "0.834 < 0.857 < 0.909"
+ },
+ {
+  "id": "Q17",
+  "claim": "R2 much weaker than R1 (BA at least 0.1 lower)",
+  "passed": true,
+  "evidence": "0.834 vs 0.664"
+ },
+ {
+  "id": "Q17b",
+  "claim": "Proposed VME is between LR-A and R1 under unseen-allele hold-out",
+  "passed": true,
+  "evidence": "0.067 < 0.095 < 0.230"
+ },
+ {
+  "id": "Q18",
+  "claim": "Proposed at least as accurate as LR-A in every perturbation setting",
+  "passed": true,
+  "evidence": "min diff +0.0075 over 18 settings"
+ },
+ {
+  "id": "Q19",
+  "claim": "removing 30% of elements cost all learned models about 0.06-0.12 BA",
+  "passed": true,
+  "evidence": "[{'split': 'GROUP', 'delta_vs_unperturbed_LR-A': -0.101, 'delta_vs_unperturbed_GBT-A': -0.098, 'delta_vs_unperturbed_Proposed': -0.1}, {'split': 'TEMPORAL', 'delta_vs_unperturbed_LR-A': -0.097, 'delta_vs_unperturbed_GBT-A': -0.099, 'delta_vs_unperturbed_Proposed': -0.099}]"
+ },
+ {
+  "id": "Q20",
+  "claim": "bioproject hold-out: Proposed > LR-A > R1",
+  "passed": true,
+  "evidence": "0.893 > 0.877 > 0.822"
+ },
+ {
+  "id": "Q21",
+  "claim": "LOSO: R1 > Proposed > LR-A and Proposed vs R1 not significant (BH p > 0.05)",
+  "passed": true,
+  "evidence": "R1 0.809 Proposed 0.791 LR-A 0.732; p_bh_vs_R1=1.000"
+ },
+ {
+  "id": "Q22",
+  "claim": "unseen-allele gain largest for Salmonella, S. aureus, E. coli/Shigella (top 3 of 8)",
+  "passed": true,
+  "evidence": "{'Salmonella': 0.14, 'Staphylococcus_aureus': 0.081, 'Escherichia_coli_Shigella': 0.079, 'Klebsiella': 0.025, 'Pseudomonas_aeruginosa': 0.025, 'Campylobacter': 0.02, 'Acinetobacter': 0.018, 'Neisseria_gonorrhoeae': 0.002}"
+ },
+ {
+  "id": "Q23",
+  "claim": "among species with >=5 pairs, smallest gains are Acinetobacter, Klebsiella, P. aeruginosa",
+  "passed": true,
+  "evidence": "{'Acinetobacter': 0.018, 'Klebsiella': 0.025, 'Pseudomonas_aeruginosa': 0.025, 'Escherichia_coli_Shigella': 0.079, 'Staphylococcus_aureus': 0.081, 'Salmonella': 0.14}"
+ },
+ {
+  "id": "Q24",
+  "claim": "Campylobacter and N. gonorrhoeae rest on <=2 and 1 NOVEL pairs",
+  "passed": true,
+  "evidence": "n_pairs from statistics.json"
+ },
+ {
+  "id": "Q25",
+  "claim": "macrolide, lincosamide, phenicol gains are the largest by class and rest on <=2 pairs each",
+  "passed": true,
+  "evidence": "{'aminoglycoside': (0.0676, 15), 'carbapenem': (0.0326, 11), 'cephalosporin': (0.0518, 20), 'folate_pathway': (0.0883, 7), 'lincosamide': (0.2316, 1), 'macrolide': (0.2004, 2), 'monobactam': (0.0692, 2), 'penicillin_betalactam': (0.0573, 13), 'phenicol': (0.1967, 2), 'polymyxin': (0.0309, 1), 'quinolone': (0.0303, 15), 'tetracycline': (0.0383, 4)}"
+ },
+ {
+  "id": "Q26",
+  "claim": "unseen-allele: unflagged isolates, Proposed and LR-A error rates equal within 0.5 points; flagged: Proposed far lower",
+  "passed": true,
+  "evidence": "unflagged 0.029 vs 0.030; flagged 0.117 vs 0.340"
+ },
+ {
+  "id": "Q27",
+  "claim": "temporal: error rate in flagged isolates several-fold (>=3x) that of unflagged (Proposed)",
+  "passed": true,
+  "evidence": "0.110 vs 0.032 = 3.47x"
+ },
+ {
+  "id": "Q28",
+  "claim": "CMH odds ratio >1 with CI excluding 1; Breslow-Day heterogeneity significant (so OR not constant)",
+  "passed": true,
+  "evidence": "OR 1.65 [1.51,1.79], BD p=0"
+ },
+ {
+  "id": "Q29",
+  "claim": "equivalence (+-0.02) established for RAND and GROUP with CI inside the margin",
+  "passed": true,
+  "evidence": "RAND HL +0.0062 [+0.0025,+0.0117]; GROUP HL +0.0094 [+0.0042,+0.0181]"
+ },
+ {
+  "id": "Q30",
+  "claim": "Proposed nominally slightly better than LR-A under RAND/GROUP (HL > 0)",
+  "passed": true,
+  "evidence": "same rows as Q29"
+ }
+]

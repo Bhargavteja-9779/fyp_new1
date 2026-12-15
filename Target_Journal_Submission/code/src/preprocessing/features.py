@@ -42,18 +42,18 @@ class FeatureStore:
             swapped = {t: (cache[t][0], cache[with_hk[j]][1], cache[with_hk[j]][2], cache[t][3]) for t, j in zip(with_hk, perm)}
             cache.update(swapped)
         for i, toks in enumerate(iso.tokens):
-            for t in set(toks):
+            for t in sorted(set(toks)):      # sorted: vocabulary order must not depend on Python's string-hash seed (PYTHONHASHSEED)
                 if t not in cache:
                     a, h, k, d = element_features(t, tg, cat)
                     cache[t] = (a, h, k, d)
                 a, h, k, d = cache[t]
                 for blk, feats in (("A", a), ("H", h), ("K", k)):
-                    for f in feats:
+                    for f in sorted(feats):
                         j = vocab[blk].setdefault(f, len(vocab[blk]))
                         rows[blk].append(i); cols[blk].append(j)
                 a_info[f"A:{t}"] = (d["symbol"], frozenset(d["sub"]), bool(d["core"] and d["complete"]), bool(d["known"]))
                 if d["core"] and d["complete"]:  # rule baseline R1 uses complete, core-scope elements only
-                    for s in d["sub"]:
+                    for s in sorted(d["sub"]):
                         j = vocab["S"].setdefault(s, len(vocab["S"]))
                         rows["S"].append(i); cols["S"].append(j)
         n = len(iso)

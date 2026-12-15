@@ -1,0 +1,115 @@
+[
+ {
+  "query": "(\"CARD\"[tiab] OR \"Comprehensive Antibiotic Resistance Database\"[tiab] OR \"ARO\"[tiab]) AND \"machine learning\"[tiab] AND (phenotype[tiab] AND predict*[tiab]) AND (\"antimicrobial resistance\"[tiab] OR \"antibiotic resistance\"[tiab])",
+  "count": "2",
+  "hits": [
+   {
+    "pmid": "42470920",
+    "year": "2026",
+    "journal": "Vet Microbiol",
+    "title": "Genotypic-phenotypic concordance of Pasteurella multocida isolated from bovine respiratory disease cases."
+   },
+   {
+    "pmid": "41997420",
+    "year": "2026",
+    "journal": "J Glob Antimicrob Resist",
+    "title": "A metatranscriptome based approach to predict multidrug resistance phenotypes in Klebsiella pneumoniae without culturing."
+   }
+  ]
+ },
+ {
+  "query": "(\"antimicrobial resistance\"[tiab] OR \"antibiotic resistance\"[tiab]) AND (\"drug class\"[tiab] OR \"resistance class\"[tiab] OR \"gene family\"[tiab]) AND (feature*[tiab] OR encoding[tiab] OR representation[tiab]) AND \"machine learning\"[tiab] AND genotype[tiab]",
+  "count": "1",
+  "hits": [
+   {
+    "pmid": "42658718",
+    "year": "2026",
+    "journal": "Brief Bioinform",
+    "title": "Uncovering species- and drug-class-specific antimicrobial resistance mechanisms from large-scale whole-genome sequencing data using discordance analysis and machine learning."
+   }
+  ]
+ },
+ {
+  "query": "(\"antimicrobial resistance\"[tiab] OR \"antibiotic resistance\"[tiab]) AND (\"rare\"[tiab] OR \"low-frequency\"[tiab] OR \"unseen\"[tiab] OR \"novel\"[tiab]) AND (\"resistance genes\"[tiab] OR \"resistance determinants\"[tiab] OR mutations[tiab]) AND \"machine learning\"[tiab] AND (generaliz*[tiab] OR robust*[tiab] OR \"held-out\"[tiab])",
+  "count": "12",
+  "hits": [
+   {
+    "pmid": "36421255",
+    "year": "2022",
+    "journal": "Antibiotics (Basel)",
+    "title": "Deep Transfer Learning Enables Robust Prediction of Antimicrobial Resistance for Novel Antibiotics."
+   },
+   {
+    "pmid": "34427505",
+    "year": "2021",
+    "journal": "mSystems",
+    "title": "Machine Learning Prediction of Resistance to Subinhibitory Antimicrobial Concentrations from Escherichia coli Genomes."
+   },
+   {
+    "pmid": "40530807",
+    "year": "2025",
+    "journal": "Microbiol Spectr",
+    "title": "Genomic and machine learning approaches to predict antimicrobial resistance in Stenotrophomonas maltophilia."
+   },
+   {
+    "pmid": "32153541",
+    "year": "2020",
+    "journal": "Front Microbiol",
+    "title": "Analysis of Identification Method for Bacterial Species and Antibiotic Resistance Genes Using Optical Data From DNA Oligomers."
+   },
+   {
+    "pmid": "40055840",
+    "year": "2025",
+    "journal": "Microbiome",
+    "title": "DRAMMA: a multifaceted machine learning approach for novel antimicrobial resistance gene detection in metagenomic data."
+   },
+   {
+    "pmid": "41218531",
+    "year": "2025",
+    "journal": "Sci Total Environ",
+    "title": "MCT-ARG: Identification and classification of antibiotic resistance genes based on a multi-channel Transformer model."
+   },
+   {
+    "pmid": "41151605",
+    "year": "2025",
+    "journal": "Curr Opin Infect Dis",
+    "title": "Is it possible to identify genotypes underlying resistant phenotypes in Gram-negative pathogens?"
+   },
+   {
+    "pmid": "41284101",
+    "year": "2025",
+    "journal": "Biodegradation",
+    "title": "Advanced integrated Eco-strategies for effective antibiotic waste management."
+   },
+   {
+    "pmid": "41395110",
+    "year": "2025",
+    "journal": "Comput Struct Biotechnol J",
+    "title": "PanARGMiner (Pan-Genomic Antimicrobial Resistance Gene Miner): An advanced feature selection framework for extracting key resistance genes from pan-genomic datasets."
+   },
+   {
+    "pmid": "42688152",
+    "year": "2026",
+    "journal": "Front Microbiol",
+    "title": "Computational mapping of resistance-relevant signals in proteins using deep and classical feature spaces."
+   },
+   {
+    "pmid": "41199746",
+    "year": "2025",
+    "journal": "Front Genet",
+    "title": "aiGeneR 3.0: an enhanced deep network model for resistant strain identification and multi-drug resistance prediction in Escherichia coli causing urinary tract infection using next-generation sequencing data."
+   },
+   {
+    "pmid": "42661162",
+    "year": "2026",
+    "journal": "BMC Microbiol",
+    "title": "Comprehensive in silico genomics analysis of global trends and host-specific emergence of aminoglycoside resistance in Staphylococcus aureus: a One-Health perspective."
+   }
+  ]
+ },
+ {
+  "query": "(\"antimicrobial resistance\"[tiab] OR \"antibiotic resistance\"[tiab]) AND (\"genotype\"[tiab]) AND (\"temporal validation\"[tiab] OR \"temporal split\"[tiab] OR \"time-split\"[tiab] OR \"chronological\"[tiab] OR \"year-based\"[tiab])",
+  "count": "0",
+  "hits": []
+ }
+]

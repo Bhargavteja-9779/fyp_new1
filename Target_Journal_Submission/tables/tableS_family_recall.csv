@@ -1,99 +1,99 @@
 family,n_resistant_carrier_draws,n_pairs,example_alleles,recall_Proposed,recall_LR-A,recall_GBT-A,recall_R1
-blaCMY,14606,27,"blaCMY-2, blaCMY, blaCMY-6",97,25,22,100
-blaCTX-M,13928,26,"blaCTX-M-15, blaCTX-M-14, blaCTX-M-55",95,48,48,100
-blaOXA,10207,35,"blaOXA-1, blaOXA-48, blaOXA-232",87,81,81,100
-gyrA,5309,11,"gyrA_D87Y, gyrA_D87N, gyrA_S83L",93,47,35,100
-cmlA_floR,4131,2,floR,91,24,15,100
-aac(6')-Ib-cr,3379,7,aac(6')-Ib-cr5,95,79,70,100
+blaCMY,14631,27,"blaCMY-2, blaCMY, blaCMY-6",96,25,22,100
+blaCTX-M,13930,26,"blaCTX-M-15, blaCTX-M-14, blaCTX-M-55",95,49,48,100
+blaOXA,9954,34,"blaOXA-1, blaOXA-48, blaOXA-232",87,80,80,100
+gyrA,5059,11,"gyrA_D87Y, gyrA_D87N, gyrA_S83L",95,49,38,100
+cmlA_floR,4131,2,floR,92,24,14,100
+blaNDM,3418,38,"blaNDM-1, blaNDM-5, blaNDM-7",96,90,91,100
+ompK36,3391,13,"ompK36_D135DGD, ompK36_T136TDT, ompK36_D135DD",99,97,97,100
+aac(6')-Ib-cr,3374,7,aac(6')-Ib-cr5,96,79,70,100
 erm-23S_rRNA,3354,2,"erm(C), erm(T)",98,18,19,100
-ompK35,3264,14,"ompK35_G62AfsTer1, ompK35_Q273Ter, ompK35_R60LfsTer31",95,91,93,100
-ompK36,3232,13,"ompK36_D135DGD, ompK36_T136TDT, ompK36_D135DD",99,95,96,100
-blaNDM,3076,38,"blaNDM-1, blaNDM-5, blaNDM-7",96,90,90,100
-parE,3050,6,"parE_S458A, parE_I529L, parE_L416F",100,99,99,100
-blaR1_gen,2848,3,mecR1,100,98,96,100
-parC,2768,11,"parC_E84V, parC_S80I, parC_E88K",98,92,93,100
-dfrA,2266,5,"dfrA14, dfrA1, dfrA5",96,35,30,100
-blaKPC,2219,26,"blaKPC-3, blaKPC-2",90,74,75,100
-ampC,2069,12,"ampC_C-42T, ampC_T-32A",73,18,18,100
-blaSHV,1885,24,"blaSHV-12, blaSHV-5, blaSHV-7",90,62,63,100
+ompK35,3159,14,"ompK35_G62AfsTer1, ompK35_Q273Ter, ompK35_R60LfsTer31",94,91,92,100
+parE,3089,6,"parE_S458A, parE_I529L, parE_L416F",100,99,99,100
+blaI_gen,2792,3,mecI,100,97,98,100
+parC,2642,11,"parC_E84V, parC_E88K, parC_E84K",97,91,92,100
+blaKPC,2436,26,"blaKPC-3, blaKPC-2",92,74,76,100
+dfrA,2266,5,"dfrA14, dfrA1, dfrA5",96,35,31,100
+ampC,2069,12,"ampC_C-42T, ampC_T-32A",71,18,18,100
 aac(3)-II,1796,3,"aac(3)-IIe, aac(3)-IId",100,25,22,100
-ftsI,1784,21,"ftsI_N337NYRIN, ftsI_R504C, ftsI_I336IKYRI",85,77,75,100
-ant(3'')-Ia,1695,2,"aadA2, aadA6, aadA7",97,33,48,100
+blaSHV,1704,24,"blaSHV-12, blaSHV-5, blaSHV-187",87,60,59,100
+ant(3'')-Ia,1695,2,"aadA2, aadA6, aadA7",97,33,47,100
 aac(3),1526,3,"aac(3)-VIa, aac(3)-IIIa",100,27,44,100
+blaADC,1509,3,"blaADC, blaADC-11, blaADC-162",93,88,90,100
 aph(3')-I,1422,1,aph(3')-Ia,77,45,28,100
-blaADC,1412,3,"blaADC, blaADC-176, blaADC-162",92,86,89,100
+ftsI,1265,21,"ftsI_N337NYRIN, ftsI_R504C, ftsI_I336IKYRI",82,78,74,100
 ant(2''),1206,8,ant(2'')-Ia,69,51,52,100
 tet_A_B_C_D,1105,3,"tet(C), tet(D), tet(G)",100,26,26,100
-rmt,1091,4,armA,90,69,75,100
-blaPDC,897,3,"blaPDC-35, blaPDC-19a, blaPDC-16",79,74,77,100
-oprD,886,5,"oprD_V127EfsTer91, oprD_D286GfsTer32, oprD_A145RfsTer24",87,80,86,100
-aac(3)_IV_fam,853,5,aac(3)-IVa,79,17,15,100
-qnrB,838,7,"qnrB19, qnrB6, qnrB4",70,39,44,100
+rmt,1091,4,armA,92,70,75,100
+qnrB,849,7,"qnrB19, qnrB6, qnrB4",69,40,44,100
+oprD,840,5,"oprD_D286GfsTer32, oprD_A145RfsTer24, oprD_V127EfsTer91",88,81,85,100
 aph(3')-II,828,1,aph(3')-IIa,59,11,4,100
 aph(6)-Ic_gen,775,2,aph(6)-Ic,93,99,99,100
-blaHER,714,2,"blaHER-3, blaHER",94,21,22,100
-blaDHA,618,19,blaDHA-1,74,65,64,100
-dfrA12_A21,616,2,dfrA12,94,27,26,100
-qnrS,583,5,"qnrS1, qnrS2",66,40,39,100
-sul,560,1,sul3,100,52,26,100
-tet_L_K_45,558,1,"tet(K), tet(L)",25,19,8,100
+blaPDC,767,3,"blaPDC-35, blaPDC-16, blaPDC-19a",78,77,80,100
+aac(3)_IV_fam,737,5,aac(3)-IVa,77,18,16,100
+blaHER,714,2,"blaHER-3, blaHER",97,21,22,100
+dfrA12_A21,616,2,dfrA12,94,27,24,100
+qnrS,578,5,"qnrS1, qnrS2",66,40,38,100
+sul,560,1,sul3,100,52,25,100
+tet_L_K_45,558,1,"tet(K), tet(L)",23,19,8,100
+blaDHA,524,19,blaDHA-1,74,66,66,100
 tet(M-W-O-S),507,3,tet(M),66,64,62,100
-aac(6')-Ib,482,10,"aac(6')-Ib3, aac(6')-Ib4, aac(6')-Ib-cr",96,82,77,100
+aac(6')-Ib,482,10,"aac(6')-Ib3, aac(6')-Ib4, aac(6')-Ib-cr",95,82,77,100
 cmlA,468,2,"cmlA1, cmlA5",97,51,51,100
-ampC-Kaer,430,9,ampC_Kaer-1,100,47,65,100
-blaTEM,377,5,"blaTEM, blaTEM-52, blaTEM-135",98,72,75,100
-ompF,315,15,"ompF_Y253EfsTer3, ompF_D34RfsTer1, ompF_Q88Ter",95,88,88,100
-oqxB,304,2,"oqxB5, oqxB25, oqxB20",76,76,85,100
-blaVIM,298,10,"blaVIM-2, blaVIM-1",94,84,85,100
-dfr_DGK,288,1,dfrG,88,53,27,100
-aac(6')-I,245,4,aac(6')-Il,99,93,89,100
-acrR,237,3,"acrR_L109YfsTer28, acrR_T5N, acrR_E67Ter",97,97,97,100
-mrx(A),222,1,mrx(A),75,35,5,100
-ramR,210,6,"ramR_E146SfsTer42, ramR_Q122Ter, ramR_W95Ter",98,98,95,100
-aph(3'),206,4,"aph(3')-VI, aph(3')-XV",90,84,86,100
-blaPER,195,3,"blaPER-1, blaPER-7",56,55,55,100
-dfr_gen,168,4,"dfrA8, dfrA44, dfrA19",95,60,61,100
-blaSPM,159,4,blaSPM-1,100,100,100,100
-blaPSE,148,2,blaCARB-2,100,22,24,100
+ampC-Kaer,430,9,ampC_Kaer-1,100,50,62,100
+blaTEM,377,5,"blaTEM, blaTEM-52, blaTEM-135",98,74,74,100
+oqxB,305,2,"oqxB5, oqxB25, oqxB20",75,76,85,100
+blaVIM,301,10,"blaVIM-2, blaVIM-1",96,84,84,100
+dfr_DGK,288,1,dfrG,86,53,25,100
+ompF,288,15,"ompF_Y253EfsTer3, ompF_D34RfsTer1, ompF_Q88Ter",94,87,86,100
+aac(6')-I,245,4,aac(6')-Il,99,93,87,100
+mph_gen,240,1,mph(A),46,10,0,100
+acrR,231,3,"acrR_L109YfsTer28, acrR_T5N, acrR_E67Ter",96,97,97,100
+ramR,210,6,"ramR_E146SfsTer42, ramR_Q122Ter, ramR_W95Ter",99,98,96,100
+aph(3'),206,4,"aph(3')-VI, aph(3')-XV",88,84,88,100
+blaGES,195,5,"blaGES-20, blaGES-19, blaGES-1",94,91,95,100
+blaSPM,180,4,blaSPM-1,100,100,100,100
+blaPER,175,3,"blaPER-1, blaPER-7",82,83,83,100
+dfr_gen,168,4,"dfrA8, dfrA44, dfrA19",95,60,60,100
+aac(6')-Ib-G,167,2,aac(6')-Ib',98,89,95,100
+blaR1_gen,160,3,mecR1,100,100,100,100
+blaPSE,148,2,blaCARB-2,99,21,22,100
+aadA_4_5,144,2,aadA5,98,97,97,100
 folP,144,1,folP_F28L,100,100,100,100
-aadA_4_5,144,2,aadA5,97,97,97,100
-aac(6')-Ib-G,143,2,aac(6')-Ib',99,92,95,100
-blaGES,137,5,"blaGES-20, blaGES-1, blaGES-9",91,87,91,100
-soxS,131,5,soxS_A12S,94,89,88,100
+soxS,131,5,soxS_A12S,95,89,88,100
 RND-IM,128,2,cmeB,100,100,100,100
-aph(3')-VI,114,3,"aph(3')-VIb, aph(3')-VIa",74,48,45,100
-oqxR,113,2,"oqxR_D95E, oqxR_V113I",73,57,69,100
-blaI_gen,104,3,mecI,100,65,79,100
-qnrVC,102,2,qnrVC1,98,77,80,100
-oqxA,101,2,"oqxA11, oqxA10, oqxA3",63,64,77,100
-catA,88,2,"catA1, catA2",68,15,12,100
+aph(3')-VI,114,3,"aph(3')-VIb, aph(3')-VIa",78,48,47,100
+oqxR,113,2,"oqxR_D95E, oqxR_V113I",73,57,65,100
+qnrVC,102,2,qnrVC1,98,77,78,100
+oqxA,101,2,"oqxA11, oqxA10, oqxA3",61,64,76,100
+catA,88,2,"catA1, catA2",73,15,12,100
 aac(6'),84,1,aac(6')-Ian,77,29,29,100
-ampD,83,2,"ampD_S175CfsTer6, ampD_W97Ter",45,5,61,100
-nalD,73,4,"nalD_V133AfsTer188, nalD_V151SfsTer167",100,100,100,100
+ampD,83,2,"ampD_S175CfsTer6, ampD_W97Ter",61,24,59,100
 aac(3)-I,72,1,aac(3)-Id,100,100,100,100
+nalD,67,4,"nalD_V133AfsTer188, nalD_V151SfsTer167",100,100,100,100
 norM,65,1,norM_C-104T,100,100,100,100
+qnrA,62,4,qnrA1,73,40,63,100
 pmrB,60,1,pmrB_T157P,90,53,67,100
-qnrA,56,4,qnrA1,70,34,55,100
-gyrB,44,2,"gyrB_S466F, gyrB_E468D",75,30,36,100
-mph_gen,43,1,mph(A),44,14,0,100
-blaVEB,39,3,blaVEB-9,100,100,100,100
-ompC,39,10,"ompC_R195L, ompC_Q82Ter",95,87,85,100
+ompC,45,10,"ompC_R195L, ompC_Q82Ter",100,91,84,100
+gyrB,44,2,"gyrB_S466F, gyrB_E468D",73,30,36,100
+blaVEB,40,2,blaVEB-9,98,100,100,100
+mrx(A),37,1,mrx(A),68,24,0,100
 aac(6')_Ia_fam,36,1,aac(6')-Iq,92,0,61,100
 soxR,34,3,soxR_G121D,100,100,100,100
 qepA,34,2,qepA4,100,100,100,100
-phoQ,24,1,phoQ_V24G,100,100,92,100
+phoQ,24,1,phoQ_V24G,100,100,83,100
 dfrC,20,1,dfrS1,95,45,10,100
-blaPME,18,3,blaPME-1,100,100,100,100
-dfrB,16,1,"dfrB_A135T, dfrB_F99Y",81,50,19,100
+blaPME,19,3,blaPME-1,100,100,100,100
+dfrB,16,1,"dfrB_A135T, dfrB_F99Y",75,50,25,100
 aac(6')-II,15,2,aac(6')-IIc,100,53,67,100
 catB,12,1,catB3,100,100,100,100
-mcr-3,10,1,mcr-3.22,80,10,0,100
+mcr-3,10,1,mcr-3.22,90,10,0,100
 mcr-1,10,1,mcr-1.1,100,80,80,100
 mexZ,10,1,mexZ_E98GfsTer209,100,100,100,100
 cfr_gen,6,1,cfr,100,100,100,100
 lnu_AE,5,1,lnu(A),100,100,100,100
 msr,4,1,msr(E),100,100,100,100
-mef_gen,3,1,mef(B),100,100,67,100
 blaIMP,2,1,blaIMP-1,100,50,100,100
-lsa,2,1,lsa(B),100,100,100,100
 marR,2,1,marR_S3N,100,100,0,100
+lsa,2,1,lsa(B),100,100,100,100
+mef_gen,2,1,mef(B),100,100,100,100

@@ -28,7 +28,7 @@ def fill(text, where):
             MISSING.add(k); return "??" + k + "??"
         CLAIMS.append(dict(section=where, context=text[:70].replace("\n", " "), key=k, value=V[k], source=SRC.get(k, "")))
         return re.sub(r"(?<![\w.])-(?=\d)", "−", V[k])
-    return re.sub(r"\{\{([^}]+)\}\}", sub, text)
+    return re.sub(r"\{\{([^}]+)\}\}", sub, text).replace("= <", "<")
 
 def cite_key_text(k):
     return k
@@ -163,6 +163,8 @@ def build_main(out):
             sec = sec.split(" / ")[0] + " / " + blk[1]; d.h2(fill(blk[1], sec))
         elif kind == "p":
             d.para(prep(blk[1], sec), align="justify")
+        elif kind == "eq":
+            d.equation(blk[1], blk[2])
         elif kind == "fig":
             _, fn, label, cap = blk
             d.figure(FIG / fn, prep(cap, sec), label=label); fig_seen.append(label)
@@ -251,8 +253,12 @@ def build_supp(out):
     rows = [[m, f"{v['n_features']:,}", f"{v['n_params']:,}", f"{v['fit_s']:.3f}", f"{v['predict_ms_per_isolate']:.4f}", f"{v['extra_peak_mb']:.1f}"]
             for m, v in eb.items() if m != "LOAD"]
     d.table(["Model", "Features", "Parameters", "Fit time (s)", "Predict (ms/isolate)", "Extra peak memory (MB)"], rows,
-            caption=f"Computational cost on one thread for a single 80/20 split of the E. coli–ampicillin pair ({eb['LR-A']['n_train']:,} training and {eb['LR-A']['n_test']:,} test isolates).",
-            label="Table S6", col_widths=[1.2, 0.9, 1.0, 1.0, 1.2, 1.2], font_size=8.5)
+            caption=f"Computational cost on one thread for a single 80/20 split of the E. coli–ampicillin pair ({eb['LR-A']['n_train']:,} training and {eb['LR-A']['n_test']:,} test isolates); fit time is the median of three fits and extra peak memory is the peak resident set size minus that of a process that only loaded the data. Energy was not measured.",
+            label="Table S6A", col_widths=[1.2, 0.9, 1.0, 1.0, 1.2, 1.2], font_size=8.5)
+    sc = pd.DataFrame(json.load(open(RES / "efficiency_benchmark.json"))["scaling"])
+    d.table(["Model", "Training fraction", "Training isolates", "Fit time (s)", "Extra peak memory (MB)"],
+            [[r.model, f"{r.fraction:g}", f"{int(r.n_train):,}", f"{r.fit_s:.3f}", f"{r.extra_peak_mb:.1f}"] for r in sc.itertuples()],
+            caption="Fit time against training-set size (random subsets of the training split of the same pair; one thread; median of three fits).", label="Table S6B", col_widths=[1.2, 1.2, 1.3, 1.1, 1.3], font_size=8.5)
     csv_table(d, TAB / "tableS_leakage_audit.csv", "Leakage audit over all splits of each regime.", "Table S7", [1.0, 0.9, 1.5, 1.6, 1.5], size=8, landscape=True)
     csv_table(d, TAB / "tableS_error_taxonomy.csv", "Error taxonomy (mutually exclusive classes; shares of all errors and of all predictions).", "Table S8A", [0.8, 0.8, 2.6, 0.7, 0.8, 0.8], size=7.5, landscape=True)
     csv_table(d, TAB / "tableS_flag_triage.csv", "Use of the unseen-element flag for triage (workload = flagged share of calls; capture = share of errors that are flagged; lift = precision/base error rate).", "Table S8B",
@@ -286,6 +292,17 @@ def build_supp(out):
     pd.DataFrame(rows).to_csv(TAB / "tableS_r1_false_positive_families.csv", index=False)
     csv_table(d, TAB / "tableS_r1_false_positive_families.csv", "Gene families behind the false resistance calls of the catalogue rule R1 (all isolates, no hold-out; top five families per species group). Carrier calls are isolate-drug calls in which the isolate carries an allele that satisfies the rule; ppv, share of carrier calls that were resistant; share, share of the susceptible carrier calls of the species group.", "Table S14",
               [1.5, 1.2, 0.6, 0.9, 0.9, 0.6, 1.2], size=8, landscape=True, rename={"ppv_pct": "ppv %", "share_of_susceptible_calls_pct": "share of susceptible calls %", "carrier_calls": "carrier calls"})
+    jk = pd.DataFrame(RC["species_jackknife"]); jk = jk[["split", "left_out", "n_pairs", "n_species", "mean_diff", "hl", "hl_lo", "hl_hi", "wilcoxon_p"]]
+    jk.to_csv(TAB / "tableS_species_jackknife.csv", index=False)
+    csv_table(d, TAB / "tableS_species_jackknife.csv", "Leave-one-species-out sensitivity of the confirmatory comparisons against LR-A (Proposed minus LR-A, balanced accuracy; Hodges–Lehmann difference with species-clustered 95% bootstrap interval, 2,000 resamples; left_out = none is the full comparison).", "Table S15",
+              [1.0, 1.7, 0.6, 0.7, 0.8, 0.7, 0.7, 0.7, 0.8], size=8, landscape=True, rename={"hl_lo": "HL lo", "hl_hi": "HL hi", "hl": "HL", "mean_diff": "mean diff", "wilcoxon_p": "Wilcoxon p"})
+    import run_comparison
+    RA, RC_, _k = run_comparison.compute()
+    RA.to_csv(TAB / "tableS_run1_vs_run2_balanced_accuracy.csv", index=False); RC_.to_csv(TAB / "tableS_run1_vs_run2_confirmatory.csv", index=False)
+    csv_table(d, TAB / "tableS_run1_vs_run2_balanced_accuracy.csv", "Run 1 (feature order depended on the Python hash seed; discarded) versus run 2 (deterministic; reported): mean balanced accuracy over species-drug pairs.", "Table S16A",
+              [1.0, 1.0, 0.9, 0.9, 1.0, 1.1, 1.1], size=8, landscape=True)
+    csv_table(d, TAB / "tableS_run1_vs_run2_confirmatory.csv", "Run 1 versus run 2: confirmatory comparisons (Hodges-Lehmann median paired difference in balanced accuracy with species-clustered 95% bootstrap interval; Holm-adjusted Wilcoxon p).", "Table S16B",
+              [0.6, 0.8, 0.7, 0.7, 0.7, 0.8, 0.7, 0.7, 0.7, 0.8], size=7.5, landscape=True)
     d.portrait_section()
     d.h1("SUPPLEMENTARY FIGURES")
     d.figure(FIG / "fig5_robustness.png", "Robustness of balanced accuracy to label noise, element dropout, training-set size and minority down-sampling under cluster-disjoint and temporal splits.", label="Fig. S1")

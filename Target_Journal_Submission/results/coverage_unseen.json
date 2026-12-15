@@ -1,14 +1,14 @@
 {
  "NOVEL": {
   "n_splits": 743,
-  "flagged_share": 0.2763698471255934,
-  "occ": 246675,
-  "family_seen": 0.6856106212627952,
-  "anyH_seen": 0.9776183237052802,
-  "class_seen": 0.993704266747745,
-  "H_or_K_seen": 0.9957190635451505,
-  "flagged_fully_covered": 0.9937827184441874,
-  "flagged_fully_covered_anyH": 0.9941122343666455
+  "flagged_share": 0.2753609976349172,
+  "occ": 244014,
+  "family_seen": 0.6920627504979222,
+  "anyH_seen": 0.9799027924627276,
+  "class_seen": 0.993647905448048,
+  "H_or_K_seen": 0.9958281082232987,
+  "flagged_fully_covered": 0.9940095447503873,
+  "flagged_fully_covered_anyH": 0.9942968867123082
  },
  "TEMPORAL": {
   "n_splits": 101,

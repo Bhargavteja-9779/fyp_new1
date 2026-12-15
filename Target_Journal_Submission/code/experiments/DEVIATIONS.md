@@ -71,3 +71,35 @@ Added after the main results, the ablation and the first manuscript draft had be
 * `FeatureStore.build(shuffle_hk_seed=...)` and `splits.novel_allele_splits(...)['extra']['held']` were added for these checks; default behaviour is unchanged (tests in `tests/test_review_checks.py`).
 * Leakage-audit interpretation corrected before submission: the "twin label agreement" is the accuracy of a majority-phenotype lookup for isolates with an identical genotype in training;
   its complement is an *upper bound* on the unavoidable error for those isolates, not a floor (REVIEW/review_02).
+
+### D3.8 (post-hoc, exploratory; 2026-12-15) - further review-driven checks and corrections
+* **Correction of the D3.2 attribution.** D3.2 (written before any data were examined for this purpose) attributed the false resistance calls of R1 to chromosomal beta-lactamases in *Acinetobacter* and
+  *P. aeruginosa* and to efflux elements in *Klebsiella*. `run_all.py --stages review` now writes `results/r1_rule_elements_by_{allele,family}.csv` (all isolates, no hold-out; descriptive). The *Acinetobacter*
+  (blaOXA + blaADC) and *P. aeruginosa* (blaPDC, oprD, nalC) attributions are supported; the *Klebsiella* efflux attribution is **not** (blaCTX-M, oqxA/RND-peri, ompK35 and others each contribute 9-14%, no dominant family) and
+  has been removed from the manuscript. Two further drivers were found only by looking: *Campylobacter* rplV_A103V (98% of susceptible rule-carrier calls; 77 of 3,076 carriers resistant) and *N. gonorrhoeae* mtrR
+  substitutions (68%). R1 itself is unchanged (pre-registered rule table).
+* **Species jackknife** of the two confirmatory contrasts against LR-A (`review_checks.json["species_jackknife"]`): added because the clustered bootstrap rests on only eight species clusters.
+* **AMRFinderPlus database versions** behind the genotype lists were counted (six versions, 2025-12-03 to 2026-10-29) and reported as a limitation.
+* **Pipeline fixes found by the fresh-clone reproducibility audit (REVIEW/review_06):** `run_all.py` gained a `data` stage (restore snapshot, build `data/processed`) because a fresh clone could not start otherwise;
+  `run_statistics` no longer fails in quick mode when the regularisation sweep (`sens` stage) has not been run. Neither change alters any reported number.
+* **Citation corrections from the citation audit (REVIEW/review_09):** ellington2017 had been cited as evidence that genotype and phenotype agree well, but the abstract says the evidence is limited; the citation was moved
+  to a statement that the evidence base needs extending. feldgarden2021 was cited for "new alleles are added with every release", which its abstract does not say; wording changed. hicks2019/luftinger2021/yu2025 were
+  attached to claims they do support individually. Kim 2022 and Pesesky 2016 are now cited with what their abstracts say about the failure mode (qualitative prior art).
+
+## D4. Non-determinism found by the fresh-clone reproducibility audit; full re-run (2026-12-15)
+* **Finding.** A fresh clone, built from the committed data snapshot, did not reproduce `results/raw_results.csv` for the same species-drug pair (Neisseria gonorrhoeae - ciprofloxacin: counts such as `tp`,
+  `n_flag`, `prev_test` differed in 76 of 428 compared rows; temporal splits were identical). Cause: `FeatureStore.build` iterated Python `set`s of strings, so the order of the feature vocabulary (column
+  order) depended on `PYTHONHASHSEED`. The unseen-allele hold-out chooses the withheld alleles by column index, so the withheld alleles differed between processes (the feature *sets* were identical).
+* **Decision, taken before looking at any new result.** (i) Vocabulary construction now iterates in sorted order (`src/preprocessing/features.py`; `tests/test_determinism.py` builds the store under two hash seeds
+  and compares). (ii) The whole pipeline (`run_all.py --mode full`, all stages) is re-run from scratch; **the re-run (run 2) becomes the primary result set, whatever it shows**, because run 1 cannot be reproduced
+  bit-for-bit. (iii) Run 1 is kept as `results/run1_hash_order_comparison/` and compared with run 2 in the manuscript supplement as an independent replication with a different random draw of the
+  withheld alleles. Nothing else (models, hyper-parameters, split rules, seeds, statistics code) is changed for run 2.
+* Run 1 corresponds to git commits up to and including `a9b7454`; all earlier numbers quoted in `REVIEW/` files written before this entry refer to run 1 unless stated.
+
+### D4.1 Statements in the frozen protocol and first manuscript draft that did not match the implementation (found by the code-versus-manuscript review, REVIEW/review_04)
+* `PROTOCOL.md` (NOVEL row) says candidate alleles are "carried by 5 .. 10% of the pair's labelled isolates". The implementation (`config/default.yaml: min_carriers: 5, max_share: 0.10`; `splits.novel_allele_splits`)
+  uses **at least five carrier isolates and at most 10% of the pair's isolates**. The implementation was written after the freeze commit (`da6e317`) and before any model was evaluated; the frozen text is left
+  unchanged (this file is append-only) and the manuscript now states the implemented rule. All reported results use the implemented rule.
+* The first manuscript draft also said that the BIOPROJECT threshold (10%) was relative to the *species'* isolates (it is relative to the pair's labelled isolates), that LOSO "removed species indicators" (there are none in the
+  feature space), that H3 used Schuirmann's t-based TOST (it uses two one-sided Wilcoxon signed-rank tests on the paired differences), and it omitted the NOVEL skip rules, LightGBM sub-sampling parameters and MLP optimiser settings.
+  All corrected in the manuscript; no code or result changed.

@@ -122,6 +122,15 @@ class Doc:
         if indent: p.paragraph_format.left_indent = Inches(indent)
         return p
 
+    def equation(self, text, number):
+        """Display equation: centred expression, right-aligned number (tab stops), inline tags allowed."""
+        from docx.enum.text import WD_TAB_ALIGNMENT
+        p = self.d.add_paragraph(); pf = p.paragraph_format
+        pf.tab_stops.add_tab_stop(Inches(3.25), WD_TAB_ALIGNMENT.CENTER); pf.tab_stops.add_tab_stop(Inches(6.5), WD_TAB_ALIGNMENT.RIGHT)
+        pf.space_before = Pt(4); pf.space_after = Pt(8); pf.keep_together = True
+        p.add_run("\t"); add_runs(p, text, size=self.body_size); p.add_run("\t(" + str(number) + ")")
+        return p
+
     def bullet(self, text):
         p = self.d.add_paragraph(style="List Bullet"); add_runs(p, text, size=self.body_size); return p
 

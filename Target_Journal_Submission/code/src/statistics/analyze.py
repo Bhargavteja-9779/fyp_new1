@@ -260,7 +260,8 @@ def run_statistics(cfg, out_dir, log=print):
 
     # --- regularisation-strength sensitivity (post hoc, exploratory; DEVIATIONS D3.3)
     cs = []
-    for split in ["GROUP", "TEMPORAL", "NOVEL"]:
+    has_C = bool(df.model.isin(["Proposed-C0.1"]).any())          # the regularisation sweep is a separate stage ("sens"); absent in quick mode
+    for split in (["GROUP", "TEMPORAL", "NOVEL"] if has_C else []):
         pt = pair_table(df, split, "ba")
         for c in ["0.1", "0.3", "1", "3", "10"]:
             sfx = "" if c == "1" else f"-C{c}"

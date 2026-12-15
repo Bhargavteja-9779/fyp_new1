@@ -41,6 +41,17 @@ def run_review_stats(out_dir, log=print):
         est, lo, hi = _weighted_boot(d, n.values, sp)
         wrows.append(dict(split=split, n_pairs=int(len(d)), weighted_mean_diff=est, lo=lo, hi=hi, unweighted_mean_diff=float(d.mean())))
     R["isolate_weighted"] = wrows
+    # ---- species jackknife: leave one species group out of the H1/H2 comparison against LR-A (only eight species clusters)
+    jr = []
+    for split in ["NOVEL", "TEMPORAL"]:
+        pt = pair_table(df, split, "ba", ["Proposed", "LR-A"]).dropna()
+        spc = np.array([i[0] for i in pt.index])
+        for sp_out in [None] + sorted(set(spc)):
+            keep = spc != sp_out if sp_out else np.ones(len(spc), bool)
+            sub = pt[keep]; r = paired_compare(sub["Proposed"], sub["LR-A"], species_of, label=f"jackknife {split} -{sp_out}", n_boot=2000)
+            jr.append(dict(split=split, left_out=sp_out or "none", n_pairs=int(keep.sum()), n_species=int(len(set(spc[keep]))), mean_diff=float((sub["Proposed"] - sub["LR-A"]).mean()),
+                           hl=float(r["hl"]), hl_lo=float(r["hl_lo"]), hl_hi=float(r["hl_hi"]), wilcoxon_p=float(r["wilcoxon_p"])))
+    R["species_jackknife"] = jr
     cj = out / "coverage_unseen.json"
     if cj.exists(): R["coverage_unseen"] = json.load(open(cj))
     json.dump(R, open(out / "review_checks.json", "w"), indent=1, default=float)

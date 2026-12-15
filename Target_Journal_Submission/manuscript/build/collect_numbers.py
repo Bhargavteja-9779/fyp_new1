@@ -8,8 +8,9 @@ V, SRC = {}, {}
 
 def s3(x):
     """Signed 3-decimal format; switches to 4 decimals when a non-zero value would print as +0.000 / -0.000."""
+    if abs(x) < 5e-5: return "0.000"          # numerical zero (e.g. -1e-16 from the Hodges-Lehmann estimator) is printed unsigned
     t = f"{x:+.3f}"
-    return f"{x:+.4f}" if t in ("+0.000", "-0.000") and x != 0 else t
+    return f"{x:+.4f}" if t in ("+0.000", "-0.000") else t
 
 def put(k, val, src, fmt="{:.3f}"):
     if fmt == "{:+.3f}" and isinstance(val, (float, np.floating)): V[k] = s3(float(val)); SRC[k] = src; return
@@ -121,6 +122,9 @@ def build():
         g = ps[ps.split == s_]
         put(f"nspecies_pos_{s_}", int((g.mean_gain > 0).sum()), "statistics.json:per_species_gain_vs_LR-A", "{}"); put(f"nspecies_{s_}", len(g), "statistics.json:per_species_gain_vs_LR-A", "{}")
         for _, r in g.iterrows(): put(f"spgain_{s_}_{r.org}", r.mean_gain, "statistics.json:per_species_gain_vs_LR-A", "{:+.3f}")
+    # the prose names N. gonorrhoeae as the smallest unseen-allele gain and the only negative temporal gain: fail the build if the data disagree
+    _g = ps[ps.split == "NOVEL"]; assert _g.loc[_g.mean_gain.idxmin(), "org"] == "Neisseria_gonorrhoeae", "text names N. gonorrhoeae as smallest NOVEL gain"
+    _g = ps[ps.split == "TEMPORAL"]; assert list(_g[_g.mean_gain <= 0].org) == ["Neisseria_gonorrhoeae"], "text names N. gonorrhoeae as the only non-positive TEMPORAL gain"
     for s_, lst in E["gain_by_class"].items():
         for r in lst: put(f"gainclass_{s_}_{r['drug_class']}", r["mean"], "error_analysis.json:gain_by_class", "{:+.3f}"); put(f"gainclass_n_{s_}_{r['drug_class']}", r["count"], "error_analysis.json:gain_by_class", "{}")
     # ---- review-driven checks (review_checks.json, family_recall.csv)
@@ -147,6 +151,25 @@ def build():
         put(k + "_n", int(r.n_resistant_carrier_draws), "family_recall.csv", "{:,}"); put(k + "_pairs", int(r.n_pairs), "family_recall.csv", "{}")
         for m in ("Proposed", "LR-A", "GBT-A", "R1"): put(f"{k}_{m}", 100 * r[f"recall_{m}"], "family_recall.csv", "{:.0f}")
     put("fam_n_families", len(fam), "family_recall.csv", "{}"); put("fam_total_draws", int(fam.n_resistant_carrier_draws.sum()), "family_recall.csv", "{:,}")
+    # ---- species jackknife (review_checks.json["species_jackknife"])
+    for sp_ in ("NOVEL", "TEMPORAL"):
+        jk = [r for r in RC["species_jackknife"] if r["split"] == sp_ and r["left_out"] != "none"]
+        put(f"jk_{sp_}_hl_min", min(r["hl"] for r in jk), src + ":species_jackknife", "{:+.3f}"); put(f"jk_{sp_}_hl_max", max(r["hl"] for r in jk), src + ":species_jackknife", "{:+.3f}")
+        put(f"jk_{sp_}_lo_min", min(r["hl_lo"] for r in jk), src + ":species_jackknife", "{:+.4f}")
+        put(f"jk_{sp_}_n_excl0", sum(r["hl_lo"] > 0 for r in jk), src + ":species_jackknife", "{}"); put(f"jk_{sp_}_n", len(jk), src + ":species_jackknife", "{}")
+    # ---- AMRFinderPlus database versions behind the genotype lists (data/processed isolates; rebuilt by the "data" stage)
+    from scipy.stats import spearmanr
+    PROC = RES.parent / "code" / "data" / "processed"
+    iv = pd.concat([pd.read_pickle(f)[["year", "refgene_db_version"]] for f in sorted(PROC.glob("*.isolates.pkl.gz"))]).dropna()
+    vd = pd.to_datetime(iv.refgene_db_version.astype(str).str.extract(r"(\d{4}-\d{2}-\d{2})")[0])
+    put("dbver_n", iv.refgene_db_version.nunique(), "data/processed isolates", "{}"); put("dbver_min", vd.min().strftime("%Y-%m-%d"), "data/processed isolates", "{}"); put("dbver_max", vd.max().strftime("%Y-%m-%d"), "data/processed isolates", "{}")
+    put("dbver_rho_year", spearmanr(iv.year, vd.map(pd.Timestamp.toordinal)).statistic, "data/processed isolates", "{:.2f}")
+    # ---- run 1 (hash-order feature vocabulary) versus run 2 (deterministic; primary): see experiments/DEVIATIONS.md D4
+    import run_comparison
+    _A, _C, rk = run_comparison.compute()
+    for k_, v_ in rk.items(): put(k_, v_, "run_comparison.py", "{:.4f}" if "corr" not in k_ and "npairs" not in k_ else ("{:.3f}" if "corr" in k_ else "{}"))
+    put("rr_max_hl_change", float((_C.hl_run2 - _C.hl_run1).abs().max()), "run_comparison.py", "{:.4f}")
+    put("rr_all_holm_sig_run1", int((_C.holm_p_run1 < 0.05).sum()), "run_comparison.py", "{}"); put("rr_all_holm_sig_run2", int((_C.holm_p_run2 < 0.05).sum()), "run_comparison.py", "{}")
     # ---- composition of species groups and groups excluded by the inclusion rule (from the data snapshot)
     import gzip, json as _json
     SNAP = RES.parent / "code" / "data" / "snapshot"
@@ -183,9 +206,9 @@ def build():
         for m in ["R1", "LR-A", "GBT-A", "Proposed"]:
             if not pd.isna(r.get(f"ba_{m}")): put(f"{k}_{m}", r[f"ba_{m}"], "results/robustness_summary.csv", "{:.3f}")
             if not pd.isna(r.get(f"delta_vs_unperturbed_{m}", np.nan)): put(f"{k}_d_{m}", r[f"delta_vs_unperturbed_{m}"], "robustness_summary.csv", "{:+.3f}")
-        put(f"{k}_diffLRA", r["diff_vs_LR-A"], "robustness_summary.csv", "{:+.3f}"); V[f"{k}_pbhLRA"] = p_fmt(r["p_bh_vs_LR-A"]); V[f"{k}_wtlLRA"] = r["wtl_vs_LR-A"]
+        put(f"{k}_diffLRA", r["diff_vs_LR-A"], "robustness_summary.csv", "{:+.3f}"); put(f"{k}_pbhLRA", p_fmt(r["p_bh_vs_LR-A"]), "robustness_summary.csv", "{}"); put(f"{k}_wtlLRA", r["wtl_vs_LR-A"], "robustness_summary.csv", "{}")
         put(f"{k}_n", int(r.n_pairs), "robustness_summary.csv", "{}")
-        if not pd.isna(r.get("diff_vs_R1", np.nan)): put(f"{k}_diffR1", r["diff_vs_R1"], "robustness_summary.csv", "{:+.3f}"); V[f"{k}_pbhR1"] = p_fmt(r["p_bh_vs_R1"]); V[f"{k}_wtlR1"] = r["wtl_vs_R1"]
+        if not pd.isna(r.get("diff_vs_R1", np.nan)): put(f"{k}_diffR1", r["diff_vs_R1"], "robustness_summary.csv", "{:+.3f}"); put(f"{k}_pbhR1", p_fmt(r["p_bh_vs_R1"]), "robustness_summary.csv", "{}"); put(f"{k}_wtlR1", r["wtl_vs_R1"], "robustness_summary.csv", "{}")
     # ---- leakage
     for s_, v in LA["residual_dependence"].items():
         put(f"leak_{s_}_cluster", 100 * v["cluster_mate_share_mean"], "results/leakage_audit.json", "{:.0f}"); put(f"leak_{s_}_twin", 100 * v["identical_genotype_share_mean"], "leakage_audit.json", "{:.0f}")
@@ -196,6 +219,13 @@ def build():
     for m, v in EB.items():
         if m == "LOAD": continue
         put(f"eff_{m}_fit", v["fit_s"], "results/efficiency_benchmark.json", "{:.2f}"); put(f"eff_{m}_mem", v["extra_peak_mb"], "efficiency_benchmark.json", "{:.0f}"); put(f"eff_{m}_params", v["n_params"], "efficiency_benchmark.json", "{:,}")
+    SC = pd.DataFrame(json.load(open(RES / "efficiency_benchmark.json"))["scaling"])
+    for m in ["LR-A", "Proposed", "GBT-A"]:
+        g = SC[SC.model == m].sort_values("n_train")
+        put(f"scal_{m}_n_lo", int(g.n_train.iloc[0]), "efficiency_benchmark.json:scaling", "{:,}"); put(f"scal_{m}_n_hi", int(g.n_train.iloc[-1]), "efficiency_benchmark.json:scaling", "{:,}")
+        put(f"scal_{m}_fit_lo", float(g.fit_s.iloc[0]), "efficiency_benchmark.json:scaling", "{:.2f}"); put(f"scal_{m}_fit_hi", float(g.fit_s.iloc[-1]), "efficiency_benchmark.json:scaling", "{:.2f}")
+    a = SC[SC.model == "Proposed"].sort_values("n_train").fit_s.values / SC[SC.model == "LR-A"].sort_values("n_train").fit_s.values
+    put("scal_ratio_min", float(a.min()), "efficiency_benchmark.json:scaling (Proposed/LR-A fit time)", "{:.0f}"); put("scal_ratio_max", float(a.max()), "efficiency_benchmark.json:scaling (Proposed/LR-A fit time)", "{:.0f}")
     return V, SRC
 
 if __name__ == "__main__":
