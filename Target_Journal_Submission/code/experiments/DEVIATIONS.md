@@ -33,3 +33,8 @@ stronger rule baseline that uses the *same a-priori drug-to-mechanism table* as 
 the training fold (class-level prior) or has training PPV >= 0.5. R1b is **post hoc**, is NOT part of the confirmatory family, and was
 defined after seeing R1's results. R1 results are reported exactly as pre-registered; R1b is reported alongside as an exploratory baseline
 (`run_all.py --stages extra`; splits are identical to the main run).
+
+### D3.3 (post-hoc, exploratory) - regularisation-strength sensitivity
+Because the protocol fixed C = 1 for all logistic models without tuning, a reviewer could argue the allele-only baseline is disadvantaged.
+We therefore re-ran LR-A, LR-H (H+K) and Proposed with C in {0.1, 0.3, 3, 10} on the same splits (`run_all.py --stages sens`).
+These runs are exploratory and are not used to change the headline configuration (C = 1 stays the pre-registered default).

@@ -107,6 +107,19 @@ def make_tables(out_dir, tdir, proc_dir="data/processed", log=print):
         ref = base.groupby(["split", "model"]).ba.mean().rename("ba_unperturbed_all_pairs").reset_index()
         r = r.merge(ref, on=["split", "model"], how="left")
         _save(r[r.split.isin(["GROUP", "TEMPORAL"])], tdir, "table5_robustness", "Table 5. Robustness: balanced accuracy under perturbation (mean over pairs; last column = unperturbed full-protocol reference)")
+    # ---- C sensitivity + per-species gains + leakage audit + error taxonomy
+    if "C_sensitivity" in S:
+        c = pd.DataFrame(S["C_sensitivity"])[["split", "kind", "C", "n", "mean_a", "mean_b", "mean_diff", "hl", "hl_lo", "hl_hi", "wins", "ties", "losses", "wilcoxon_p"]]
+        c = c.rename(columns={"mean_a": "mean BA (Proposed)", "mean_b": "mean BA (LR-A)"})
+        _save(c, tdir, "tableS_C_sensitivity", "Table S. Sensitivity to the L2 regularisation strength C (post hoc): Proposed vs allele-only LR-A at the same C, and Proposed(C=1) vs the best-C LR-A", "{:.4g}")
+    if "per_species_gain_vs_LR-A" in S:
+        _save(pd.DataFrame(S["per_species_gain_vs_LR-A"]), tdir, "tableS_per_species_gain", "Table S. Per-species mean gain in balanced accuracy, Proposed minus LR-A", "{:.4f}")
+    if (out / "leakage_audit.json").exists():
+        la = json.load(open(out / "leakage_audit.json"))["residual_dependence"]
+        _save(pd.DataFrame([dict(split=k, **v) for k, v in la.items()]), tdir, "tableS_leakage_audit", "Table S. Residual train-test dependence by evaluation regime (share of test isolates with a same-SNP-cluster isolate or an identical allele-level genotype in the training set)", "{:.3f}")
+    if (out / "error_taxonomy.csv").exists():
+        _save(pd.read_csv(out / "error_taxonomy.csv"), tdir, "tableS_error_taxonomy", "Table S. Error taxonomy (pooled over pairs; classes are mutually exclusive, priority: unseen element > catalogue mechanism present > none)", "{:.4f}")
+        _save(pd.read_csv(out / "flag_triage.csv").query("level == 'pooled'").drop(columns=["org", "drug"]), tdir, "tableS_flag_triage", "Table S. Unseen-element flag as a triage rule: workload (share flagged) vs share of errors captured", "{:.4f}")
     # ---- per-pair results (supplement)
     pp = df.groupby(["org", "drug", "split", "model"], as_index=False)[["ba", "vme", "me", "mcc"]].mean()
     pp.to_csv(tdir / "tableS_per_pair_results.csv", index=False)

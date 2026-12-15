@@ -17,6 +17,12 @@ SPECS = {
     "Proposed-noH": dict(kind="masked_lr", blocks="AK", p=0.3, K=5), "Proposed-noK": dict(kind="masked_lr", blocks="AH", p=0.3, K=5),
     "Proposed-K1": dict(kind="masked_lr", blocks="AHK", p=0.3, K=1),
 }
+# regularisation-strength sensitivity (exploratory; fairness check for the unpenalised-tuning baseline)
+for _c in (0.1, 0.3, 3.0, 10.0):
+    SPECS[f"LR-A-C{_c:g}"] = dict(kind="lr", blocks="A", C=_c)
+    SPECS[f"LR-H-C{_c:g}"] = dict(kind="lr", blocks="HK", C=_c)
+    SPECS[f"Proposed-C{_c:g}"] = dict(kind="masked_lr", blocks="AHK", p=0.3, K=5, C=_c)
+C_MODELS = [k for k in SPECS if "-C" in k]
 STOCHASTIC = {"rf", "gbt", "mlp", "masked_lr"}
 
 def is_stochastic(name):
@@ -51,9 +57,9 @@ def fit_predict(name, X_tr, y_tr, X_te, is_allele, seed=0, rule_pred=None, kcols
         pred = (np.asarray(Xr_te[:, keep].sum(1)).ravel() > 0).astype(int) if len(keep) else np.zeros(Xr_te.shape[0], int)
         return None, pred, t1 - t0, time.perf_counter() - t1, len(keep)
     if kind == "lr":
-        m = L.make_lr().fit(X_tr, y_tr); n_par = X_tr.shape[1] + 1
+        m = L.make_lr(spec.get("C", 1.0)).fit(X_tr, y_tr); n_par = X_tr.shape[1] + 1
     elif kind == "masked_lr":
-        m = L.fit_masked_lr(X_tr, y_tr, is_allele, p=spec["p"], K=spec["K"], seed=seed); n_par = X_tr.shape[1] + 1
+        m = L.fit_masked_lr(X_tr, y_tr, is_allele, p=spec["p"], K=spec["K"], C=spec.get("C", 1.0), seed=seed); n_par = X_tr.shape[1] + 1
     elif kind == "rf":
         m = L.make_rf(seed).fit(X_tr, y_tr); n_par = sum(e.tree_.node_count for e in m.estimators_)
     elif kind == "gbt":

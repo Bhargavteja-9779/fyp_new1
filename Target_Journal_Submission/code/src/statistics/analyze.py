@@ -258,8 +258,45 @@ def run_statistics(cfg, out_dir, log=print):
                                          comparator_sig_better=int(((g.p_bh < .05) & (g.prop_only_correct < g.comp_only_correct)).sum()))
                                     for (s, c), g in t.groupby(["split", "comparator"])]
 
+    # --- regularisation-strength sensitivity (post hoc, exploratory; DEVIATIONS D3.3)
+    cs = []
+    for split in ["GROUP", "TEMPORAL", "NOVEL"]:
+        pt = pair_table(df, split, "ba")
+        for c in ["0.1", "0.3", "1", "3", "10"]:
+            sfx = "" if c == "1" else f"-C{c}"
+            a = pt["Proposed" if c == "1" else f"Proposed-C{c}"]; b = pt["LR-A" if c == "1" else f"LR-A-C{c}"]; h = pt["LR-H" if c == "1" else f"LR-H-C{c}"]
+            r = paired_compare(a, b, species_of, label=f"Proposed vs LR-A at C={c} [{split}]", n_boot=2000); r.update(split=split, C=float(c), mean_LR_H=float(h.mean()), kind="Proposed_vs_LR-A"); cs.append(r)
+        best = max(["0.1", "0.3", "1", "3", "10"], key=lambda c: pt["LR-A" if c == "1" else f"LR-A-C{c}"].mean())
+        r = paired_compare(pt["Proposed"], pt["LR-A" if best == "1" else f"LR-A-C{best}"], species_of, label=f"Proposed(C=1) vs best-C LR-A (C={best}) [{split}]", n_boot=2000)
+        r.update(split=split, C=float(best), kind="Proposed_C1_vs_bestC_LR-A"); cs.append(r)
+    S["C_sensitivity"] = cs
+
+    # --- per-species view of the confirmatory contrast (descriptive)
+    ps = []
+    for split in ["NOVEL", "TEMPORAL"]:
+        pt = pair_table(df, split, "ba"); d = (pt["Proposed"] - pt["LR-A"]).dropna()
+        for o, g in d.groupby(level=0):
+            ps.append(dict(split=split, org=o, n_pairs=int(len(g)), mean_gain=float(g.mean()), median_gain=float(g.median()), n_positive=int((g > 0).sum()), n_negative=int((g < 0).sum())))
+    S["per_species_gain_vs_LR-A"] = ps
+
+    # --- sensitivity: random-intercept model (species) for the confirmatory contrasts
+    import statsmodels.formula.api as smf, warnings
+    me = []
+    for split, hyp in CONF:
+        pt = pair_table(df, split, "ba")
+        for comp in CONF_COMPARATORS:
+            if comp not in pt.columns: continue
+            d = (pt["Proposed"] - pt[comp]).dropna(); dd = pd.DataFrame(dict(d=d.values, sp=[i[0] for i in d.index]))
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                m = smf.mixedlm("d ~ 1", dd, groups=dd["sp"]).fit(reml=True)
+            ci = m.conf_int().loc["Intercept"]
+            me.append(dict(hypothesis=hyp, split=split, comparator=comp, n=int(len(dd)), n_species=int(dd.sp.nunique()), estimate=float(m.params["Intercept"]),
+                           lo=float(ci[0]), hi=float(ci[1]), p=float(m.pvalues["Intercept"]), species_var=float(m.cov_re.iloc[0, 0])))
+    S["mixed_effects_sensitivity"] = me
+
     # --- ablation (exploratory)
-    abl_models = [m for m in df.model.unique() if m.startswith("LR-") or m.startswith("Proposed")]
+    abl_models = [m for m in df.model.unique() if (m.startswith("LR-") or m.startswith("Proposed")) and "-C" not in m]
     abl = []
     for split in ["GROUP", "TEMPORAL", "NOVEL"]:
         pt = pair_table(df, split, "ba")

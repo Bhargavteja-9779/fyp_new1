@@ -40,12 +40,24 @@ def main():
     if "extra" in stages:
         from src.evaluation.run_experiments import run_extra
         run_extra(cfg, out, ["R1b"], log=log)
+    if "sens" in stages:
+        from src.evaluation.run_experiments import run_extra
+        from src.models.registry import C_MODELS
+        run_extra(cfg, out, C_MODELS, log=log)
+    if "audit" in stages:
+        from src.evaluation.leakage_audit import run_leakage_audit
+        run_leakage_audit(cfg, out, log=log)
+    if "eff" in stages:
+        from src.evaluation.efficiency import run as run_eff
+        run_eff(out_path=out / "efficiency_benchmark.json", log=log)
     if "robust" in stages:
         from src.evaluation.robustness import run_robustness
         run_robustness(cfg, out, force=a.force, log=log)
     if "stats" in stages:
         from src.statistics.analyze import run_statistics
         run_statistics(cfg, out, log=log)
+        from src.statistics.robust_stats import run_robust_stats
+        if (out / "raw_robustness.csv").exists(): run_robust_stats(out, log=log)
     if "error" in stages:
         from src.statistics.error_analysis import run_error_analysis
         run_error_analysis(out, log=log)

@@ -1,0 +1,36 @@
+{
+ "invariants_checked": [
+  "no train/test overlap",
+  "GROUP: zero shared SNP clusters",
+  "TEMPORAL: chronological order",
+  "unique biosample per pair"
+ ],
+ "n_pairs": 108,
+ "n_splits_checked": 2464,
+ "residual_dependence": {
+  "GROUP": {
+   "n_splits": 1080,
+   "cluster_mate_share_mean": 0.0,
+   "identical_genotype_share_mean": 0.6085967066322208,
+   "twin_label_agreement_mean": 0.9660842676663607
+  },
+  "NOVEL": {
+   "n_splits": 743,
+   "cluster_mate_share_mean": 0.48371854063964287,
+   "identical_genotype_share_mean": 0.5504303405093981,
+   "twin_label_agreement_mean": 0.971504696280711
+  },
+  "RAND": {
+   "n_splits": 540,
+   "cluster_mate_share_mean": 0.5796689984035579,
+   "identical_genotype_share_mean": 0.7233071619898149,
+   "twin_label_agreement_mean": 0.973177195159246
+  },
+  "TEMPORAL": {
+   "n_splits": 101,
+   "cluster_mate_share_mean": 0.439406970553303,
+   "identical_genotype_share_mean": 0.602786992669042,
+   "twin_label_agreement_mean": 0.9459754065528299
+  }
+ }
+}
