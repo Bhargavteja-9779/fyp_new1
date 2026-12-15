@@ -124,3 +124,15 @@ Both are post hoc, outside the pre-registered confirmatory family (H1-H5), and a
 * **E3. Dose-response of the gain on coverage (added during review 8; disclosed ordering).** A quick ad hoc look at the pair-level Spearman correlation between the gain of Proposed over LR-A and the share of unseen
   elements whose family or site had been seen in training was made *before* it was written into the code; it was then added to `review2_stats.py` (`E3_dose_response`) so that the number is reproducible. It is
   descriptive (pairs of a species share isolates, so the p-value is anti-conservative) and no hypothesis was fixed in advance. It can contradict the mechanistic explanation for the temporal gain and is reported either way.
+
+## D6. Second non-determinism, found by the full fresh-clone re-run; robustness experiments re-run (2026-12-15)
+* **Finding.** A complete re-run of every stage in a fresh clone (different `PYTHONHASHSEED`; 4006 s) reproduced `raw_results.csv` exactly (76,478 rows, maximum absolute difference 0.0) and 23 of 26 compared
+  result files to within 1e-9. The three that differed (`raw_robustness.csv` and its two summaries) differed **only** in the `element_dropout` experiment (4,901 of 19,797 rows; levels 10% and 30%, GROUP and TEMPORAL,
+  all four models); label noise, training-set size, minority down-sampling, leave-one-BioProject-out and leave-one-species-out were identical.
+* **Cause.** `perturb_rows` visited each isolate's detected elements with `for t in set(...)` and drew one random number per element, so which elements were removed depended on the string-hash order. The random
+  generator seed itself was deterministic. This is the same class of defect as D4, in a stage D4's fix did not touch.
+* **Decision, taken before looking at the re-run values.** (i) `perturb_rows` iterates in sorted order; `tests/test_determinism.py::test_element_dropout_independent_of_hash_seed` fails on the old code and passes on the
+  new. (ii) The `robust` stage and everything downstream of `raw_robustness.csv` (`stats`, `error`, `figures`, `tables`, and then the manuscript and supplement) are re-run with `--force`; the corrected run is primary
+  whatever it shows. The element-dropout experiment is exploratory, no confirmatory test depends on it, and no other model, split, seed or hyper-parameter was changed. The earlier element-dropout values are
+  superseded; they remain in the git history (commits up to and including the one that introduced this entry).
+* A second fresh-clone re-run of the `robust` stage under a different hash seed is used to confirm the fix (`REVIEW/final_audit.md`, Phase 35).

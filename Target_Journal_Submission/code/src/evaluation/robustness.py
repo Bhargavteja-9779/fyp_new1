@@ -43,7 +43,7 @@ def perturb_rows(store, rows, q, rng, tm):
     nc = dict(A=len(store.names["A"]), H=len(store.names["H"]), K=len(store.names["K"]), S=len(store.core_sub_names))
     ri = {b: [] for b in nc}; ci = {b: [] for b in nc}
     for r, i in enumerate(rows):
-        for t in set(store.iso.tokens.iloc[i]):
+        for t in sorted(set(store.iso.tokens.iloc[i])):  # sorted: set order depends on PYTHONHASHSEED and rng.random() is drawn per element (DEVIATIONS D6)
             if rng.random() < q: continue
             for b in nc:
                 for c in tm[t][b]: ri[b].append(r); ci[b].append(c)

@@ -165,7 +165,7 @@
   "id": "Q19",
   "claim": "removing 30% of elements cost all learned models about 0.06-0.12 BA",
   "passed": true,
-  "evidence": "[{'split': 'GROUP', 'delta_vs_unperturbed_LR-A': -0.101, 'delta_vs_unperturbed_GBT-A': -0.098, 'delta_vs_unperturbed_Proposed': -0.1}, {'split': 'TEMPORAL', 'delta_vs_unperturbed_LR-A': -0.097, 'delta_vs_unperturbed_GBT-A': -0.099, 'delta_vs_unperturbed_Proposed': -0.099}]"
+  "evidence": "[{'split': 'GROUP', 'delta_vs_unperturbed_LR-A': -0.1, 'delta_vs_unperturbed_GBT-A': -0.096, 'delta_vs_unperturbed_Proposed': -0.1}, {'split': 'TEMPORAL', 'delta_vs_unperturbed_LR-A': -0.1, 'delta_vs_unperturbed_GBT-A': -0.105, 'delta_vs_unperturbed_Proposed': -0.098}]"
  },
  {
   "id": "Q20",

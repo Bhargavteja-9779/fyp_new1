@@ -2,22 +2,22 @@
 
 | experiment | level | split | model | n_pairs | ba_mean | ba_median | ba_unperturbed_all_pairs |
 |---|---|---|---|---|---|---|---|
-| element_dropout | 0.1 | GROUP | GBT-A | 108 | 0.879 | 0.893 | 0.907 |
-| element_dropout | 0.1 | GROUP | LR-A | 108 | 0.883 | 0.897 | 0.911 |
-| element_dropout | 0.1 | GROUP | Proposed | 108 | 0.894 | 0.907 | 0.923 |
-| element_dropout | 0.1 | GROUP | R1 | 108 | 0.817 | 0.873 | 0.837 |
-| element_dropout | 0.1 | TEMPORAL | GBT-A | 101 | 0.842 | 0.880 | 0.872 |
-| element_dropout | 0.1 | TEMPORAL | LR-A | 101 | 0.850 | 0.872 | 0.879 |
-| element_dropout | 0.1 | TEMPORAL | Proposed | 101 | 0.867 | 0.893 | 0.899 |
-| element_dropout | 0.1 | TEMPORAL | R1 | 101 | 0.794 | 0.849 | 0.813 |
-| element_dropout | 0.3 | GROUP | GBT-A | 108 | 0.809 | 0.829 | 0.907 |
-| element_dropout | 0.3 | GROUP | LR-A | 108 | 0.810 | 0.827 | 0.911 |
+| element_dropout | 0.1 | GROUP | GBT-A | 108 | 0.878 | 0.892 | 0.907 |
+| element_dropout | 0.1 | GROUP | LR-A | 108 | 0.881 | 0.892 | 0.911 |
+| element_dropout | 0.1 | GROUP | Proposed | 108 | 0.893 | 0.906 | 0.923 |
+| element_dropout | 0.1 | GROUP | R1 | 108 | 0.816 | 0.871 | 0.837 |
+| element_dropout | 0.1 | TEMPORAL | GBT-A | 101 | 0.843 | 0.880 | 0.872 |
+| element_dropout | 0.1 | TEMPORAL | LR-A | 101 | 0.854 | 0.888 | 0.879 |
+| element_dropout | 0.1 | TEMPORAL | Proposed | 101 | 0.872 | 0.894 | 0.899 |
+| element_dropout | 0.1 | TEMPORAL | R1 | 101 | 0.796 | 0.842 | 0.813 |
+| element_dropout | 0.3 | GROUP | GBT-A | 108 | 0.811 | 0.825 | 0.907 |
+| element_dropout | 0.3 | GROUP | LR-A | 108 | 0.810 | 0.823 | 0.911 |
 | element_dropout | 0.3 | GROUP | Proposed | 108 | 0.823 | 0.834 | 0.923 |
-| element_dropout | 0.3 | GROUP | R1 | 108 | 0.772 | 0.810 | 0.837 |
-| element_dropout | 0.3 | TEMPORAL | GBT-A | 101 | 0.773 | 0.797 | 0.872 |
-| element_dropout | 0.3 | TEMPORAL | LR-A | 101 | 0.782 | 0.801 | 0.879 |
-| element_dropout | 0.3 | TEMPORAL | Proposed | 101 | 0.800 | 0.820 | 0.899 |
-| element_dropout | 0.3 | TEMPORAL | R1 | 101 | 0.754 | 0.786 | 0.813 |
+| element_dropout | 0.3 | GROUP | R1 | 108 | 0.773 | 0.814 | 0.837 |
+| element_dropout | 0.3 | TEMPORAL | GBT-A | 101 | 0.767 | 0.798 | 0.872 |
+| element_dropout | 0.3 | TEMPORAL | LR-A | 101 | 0.779 | 0.806 | 0.879 |
+| element_dropout | 0.3 | TEMPORAL | Proposed | 101 | 0.801 | 0.822 | 0.899 |
+| element_dropout | 0.3 | TEMPORAL | R1 | 101 | 0.753 | 0.785 | 0.813 |
 | label_noise | 0.05 | GROUP | GBT-A | 108 | 0.894 | 0.910 | 0.907 |
 | label_noise | 0.05 | GROUP | LR-A | 108 | 0.898 | 0.917 | 0.911 |
 | label_noise | 0.05 | GROUP | Proposed | 108 | 0.907 | 0.927 | 0.923 |

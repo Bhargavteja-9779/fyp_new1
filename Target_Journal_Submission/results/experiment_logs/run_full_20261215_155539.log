@@ -1,0 +1,27 @@
+mode full | python 3.13.18 | hardware: {'device': 'cpu', 'cpu_count': 4, 'platform': 'Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39', 'python': '3.13.18', 'torch': '2.15.0+cpu'}
+robustness: 108 pairs
+LOSO amikacin: 4 species
+LOSO amoxicillin-clavulanic acid: 3 species
+LOSO ampicillin-sulbactam: 3 species
+LOSO azithromycin: 3 species
+LOSO cefepime: 3 species
+LOSO cefoxitin: 4 species
+LOSO ceftazidime: 4 species
+LOSO ceftriaxone: 4 species
+LOSO ciprofloxacin: 7 species
+LOSO gentamicin: 6 species
+LOSO imipenem: 4 species
+LOSO levofloxacin: 5 species
+LOSO meropenem: 4 species
+LOSO nalidixic acid: 3 species
+LOSO piperacillin-tazobactam: 3 species
+LOSO tetracycline: 7 species
+LOSO tobramycin: 4 species
+LOSO trimethoprim-sulfamethoxazole: 5 species
+robustness done: 19797 rows in 367s
+statistics written: 6 confirmatory tests; 90 ablation comparisons
+robustness summary: 20 rows
+error analysis written
+figures written to /home/user/fyp_new1/Target_Journal_Submission/figures
+tables written to /home/user/fyp_new1/Target_Journal_Submission/tables
+finished full

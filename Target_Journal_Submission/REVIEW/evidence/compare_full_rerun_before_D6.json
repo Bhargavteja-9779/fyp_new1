@@ -1,0 +1,105 @@
+{
+ "coverage_unseen.json": "identical (within tol)",
+ "coverage_unseen_by_split.csv": "identical (within tol)",
+ "efficiency.csv": "skipped (timing)",
+ "efficiency_benchmark.json": "skipped (timing)",
+ "error_analysis.json": "identical (within tol)",
+ "error_taxonomy.csv": "identical (within tol)",
+ "family_recall.csv": "identical (within tol)",
+ "family_recall_carriers.csv": "identical (within tol)",
+ "flag_triage.csv": "identical (within tol)",
+ "gain_by_pair.csv": "identical (within tol)",
+ "leakage_audit.json": "identical (within tol)",
+ "leakage_audit_by_split.csv": "identical (within tol)",
+ "mcnemar_pairs.csv": "identical (within tol)",
+ "metrics.json": "identical (within tol)",
+ "novel_carrier_subset.csv": "identical (within tol)",
+ "r1_rule_elements_by_allele.csv": "identical (within tol)",
+ "r1_rule_elements_by_family.csv": "identical (within tol)",
+ "raw_negctl.csv": "identical (within tol)",
+ "raw_novelfam.csv": "identical (within tol)",
+ "raw_results.csv": "identical (within tol)",
+ "raw_robustness.csv": [
+  [
+   "tp",
+   "max abs diff 3.800e+01"
+  ],
+  [
+   "fp",
+   "max abs diff 1.900e+01"
+  ],
+  [
+   "tn",
+   "max abs diff 1.900e+01"
+  ],
+  [
+   "fn",
+   "max abs diff 3.800e+01"
+  ],
+  [
+   "sens",
+   "max abs diff 3.571e-01"
+  ],
+  [
+   "spec",
+   "max abs diff 2.222e-01"
+  ]
+ ],
+ "raw_tuned.csv": "identical (within tol)",
+ "review2_stats.json": "identical (within tol)",
+ "review_checks.json": "identical (within tol)",
+ "robustness_summary.csv": [
+  [
+   "wtl_vs_LR-A",
+   "text differs"
+  ],
+  [
+   "wtl_vs_GBT-A",
+   "text differs"
+  ],
+  [
+   "wtl_vs_R1",
+   "text differs"
+  ],
+  [
+   "ba_R1",
+   "max abs diff 7.709e-04"
+  ],
+  [
+   "lo_R1",
+   "max abs diff 4.755e-03"
+  ],
+  [
+   "hi_R1",
+   "max abs diff 4.456e-03"
+  ]
+ ],
+ "robustness_summary.json": [
+  [
+   "[0]/ba_GBT-A",
+   "0.8790450237236915 vs 0.8785255935460471"
+  ],
+  [
+   "[0]/ba_LR-A",
+   "0.8829167649519477 vs 0.8829111714395402"
+  ],
+  [
+   "[0]/ba_Proposed",
+   "0.8942040885665286 vs 0.8940625051239304"
+  ],
+  [
+   "[0]/ba_R1",
+   "0.8168822780564626 vs 0.8171835340931651"
+  ],
+  [
+   "[0]/delta_vs_unperturbed_GBT-A",
+   "-0.028019618560913458 vs -0.02853904873855773"
+  ],
+  [
+   "[0]/delta_vs_unperturbed_LR-A",
+   "-0.027794553906000694 vs -0.027800147418408187"
+  ]
+ ],
+ "statistics.json": "identical (within tol)",
+ "summary_by_split_model.csv": "identical (within tol)"
+}

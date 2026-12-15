@@ -1,6 +1,9 @@
 """Reproducibility audit (phase 35): compare every machine-generated result file of a fresh full re-run with the committed results.
 
-    python compare_run_dirs.py <committed results dir> <re-run results dir> [--tol 1e-9]
+    python compare_run_dirs.py <committed results dir> <re-run results dir> [--tol 1e-9] [--only NAME ...] [--json-out FILE]
+
+--only restricts the comparison to the named files (used to verify a partial re-run of one stage); --json-out sets where the report is written
+(default: compare_run_dirs.json beside this script).
 
 CSV files are compared cell by cell (same shape, same columns, numeric cells within --tol, text cells equal; rows are matched in file order after sorting on all
 non-numeric columns).  JSON files are compared recursively (numbers within --tol).  Timing and memory values are measurements, not results, and are skipped:
@@ -48,9 +51,11 @@ def cmp_csv(pa, pb, tol):
     return bad
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("ref"); ap.add_argument("new"); ap.add_argument("--tol", type=float, default=1e-9); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("ref"); ap.add_argument("new"); ap.add_argument("--tol", type=float, default=1e-9)
+    ap.add_argument("--only", nargs="*", default=None); ap.add_argument("--json-out", default=None); a = ap.parse_args()
     ref, new = pathlib.Path(a.ref), pathlib.Path(a.new); report = {}; n_ok = n_bad = 0
     for f in sorted(list(ref.glob("*.csv")) + list(ref.glob("*.json"))):
+        if a.only is not None and f.name not in a.only: continue
         if f.name.startswith(("efficiency", "run_")) or skip(f.stem): report[f.name] = "skipped (timing)"; continue
         g = new / f.name
         if not g.exists(): report[f.name] = "MISSING in re-run"; n_bad += 1; continue
@@ -60,7 +65,7 @@ def main():
         n_ok += not bad; n_bad += bool(bad)
     for k, v in report.items(): print(f"{k:55s} {v}")
     print(f"\nfiles identical within {a.tol:g}: {n_ok} | files that differ or are missing: {n_bad}")
-    json.dump({k: (v if isinstance(v, str) else [list(x) for x in v]) for k, v in report.items()}, open(pathlib.Path(__file__).with_name("compare_run_dirs.json"), "w"), indent=1)
+    json.dump({k: (v if isinstance(v, str) else [list(x) for x in v]) for k, v in report.items()}, open(a.json_out or pathlib.Path(__file__).with_name("compare_run_dirs.json"), "w"), indent=1)
     sys.exit(0 if n_bad == 0 else 1)
 
 if __name__ == "__main__":
