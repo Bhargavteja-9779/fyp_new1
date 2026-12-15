@@ -5,3 +5,7 @@ Target_Journal_Submission/code/data/raw/*.ast.tsv
 Target_Journal_Submission/code/data/processed/
 *.egg-info/
 .ipynb_checkpoints/
+Target_Journal_Submission/code/results_quick/
+Target_Journal_Submission/code/figures_quick/
+Target_Journal_Submission/code/tables_quick/
+.pytest_cache/
