@@ -1,0 +1,80 @@
+[
+ {
+  "org": "Neisseria_gonorrhoeae",
+  "drug": "ciprofloxacin",
+  "rows_old": 748,
+  "rows_new": 428,
+  "rows_compared": 428,
+  "rows_new_not_in_reference": 0,
+  "rows_reference_from_other_stages": 320,
+  "other_stage_models": [
+   "LR-A-C0.1",
+   "LR-A-C0.3",
+   "LR-A-C10",
+   "LR-A-C3",
+   "LR-H-C0.1",
+   "LR-H-C0.3",
+   "LR-H-C10",
+   "LR-H-C3",
+   "Proposed-C0.1",
+   "Proposed-C0.3",
+   "Proposed-C10",
+   "Proposed-C3",
+   "R1b"
+  ],
+  "columns_compared": 34,
+  "max_abs_diff": 1.1102230246251565e-16
+ },
+ {
+  "org": "Pseudomonas_aeruginosa",
+  "drug": "ciprofloxacin",
+  "rows_old": 748,
+  "rows_new": 428,
+  "rows_compared": 428,
+  "rows_new_not_in_reference": 0,
+  "rows_reference_from_other_stages": 320,
+  "other_stage_models": [
+   "LR-A-C0.1",
+   "LR-A-C0.3",
+   "LR-A-C10",
+   "LR-A-C3",
+   "LR-H-C0.1",
+   "LR-H-C0.3",
+   "LR-H-C10",
+   "LR-H-C3",
+   "Proposed-C0.1",
+   "Proposed-C0.3",
+   "Proposed-C10",
+   "Proposed-C3",
+   "R1b"
+  ],
+  "columns_compared": 34,
+  "max_abs_diff": 1.1102230246251565e-16
+ },
+ {
+  "org": "Staphylococcus_aureus",
+  "drug": "erythromycin",
+  "rows_old": 748,
+  "rows_new": 428,
+  "rows_compared": 428,
+  "rows_new_not_in_reference": 0,
+  "rows_reference_from_other_stages": 320,
+  "other_stage_models": [
+   "LR-A-C0.1",
+   "LR-A-C0.3",
+   "LR-A-C10",
+   "LR-A-C3",
+   "LR-H-C0.1",
+   "LR-H-C0.3",
+   "LR-H-C10",
+   "LR-H-C3",
+   "Proposed-C0.1",
+   "Proposed-C0.3",
+   "Proposed-C10",
+   "Proposed-C3",
+   "R1b"
+  ],
+  "columns_compared": 34,
+  "max_abs_diff": 1.1102230246251565e-16
+ }
+]

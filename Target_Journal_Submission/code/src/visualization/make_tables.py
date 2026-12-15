@@ -108,11 +108,11 @@ def make_tables(out_dir, tdir, proc_dir="data/processed", log=print):
         r = r.merge(ref, on=["split", "model"], how="left")
         _save(r[r.split.isin(["GROUP", "TEMPORAL"])], tdir, "table5_robustness", "Table 5. Robustness: balanced accuracy under perturbation (mean over pairs; last column = unperturbed full-protocol reference)")
     # ---- C sensitivity + per-species gains + leakage audit + error taxonomy
-    if "C_sensitivity" in S:
+    if S.get("C_sensitivity"):
         c = pd.DataFrame(S["C_sensitivity"])[["split", "kind", "C", "n", "mean_a", "mean_b", "mean_diff", "hl", "hl_lo", "hl_hi", "wins", "ties", "losses", "wilcoxon_p"]]
         c = c.rename(columns={"mean_a": "mean BA (Proposed)", "mean_b": "mean BA (LR-A)"})
         _save(c, tdir, "tableS_C_sensitivity", "Table S. Sensitivity to the L2 regularisation strength C (post hoc): Proposed vs allele-only LR-A at the same C, and Proposed(C=1) vs the best-C LR-A", "{:.4g}")
-    if "per_species_gain_vs_LR-A" in S:
+    if S.get("per_species_gain_vs_LR-A"):
         _save(pd.DataFrame(S["per_species_gain_vs_LR-A"]), tdir, "tableS_per_species_gain", "Table S. Per-species mean gain in balanced accuracy, Proposed minus LR-A", "{:.4f}")
     if (out / "leakage_audit.json").exists():
         la = json.load(open(out / "leakage_audit.json"))["residual_dependence"]

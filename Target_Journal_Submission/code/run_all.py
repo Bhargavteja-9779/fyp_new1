@@ -1,6 +1,9 @@
 #!/usr/bin/env python
 """Single entry point.  python run_all.py --mode quick|full [--stages main,robust,stats,figures,tables] [--out DIR]
 
+Default stages: quick = data,main,robust,stats,error,figures,tables; full = ALL_STAGES (every stage that feeds a number in the manuscript).
+With --out DIR the figures and tables are written to DIR/figures and DIR/tables, so a re-run in a new folder never overwrites the committed results.
+
 Stage "data" restores the pinned raw-data snapshot (data/snapshot -> data/raw) and builds data/processed when missing.
 quick : two species, <=3 pairs each, reduced replication (minutes; smoke test only, never used for reported numbers)
 full  : the pre-registered protocol (config/default.yaml) on all eligible species-drug pairs.
@@ -10,10 +13,13 @@ import argparse, json, pathlib, sys, time, platform
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
+ALL_STAGES = "data,main,extra,sens,audit,eff,review,review_stats,review2,review2_stats,robust,stats,error,figures,tables"
+QUICK_STAGES = "data,main,robust,stats,error,figures,tables"
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["quick", "full"], default="quick")
-    ap.add_argument("--stages", default="data,main,robust,stats,error,figures,tables")
+    ap.add_argument("--stages", default=None, help="comma-separated; default depends on --mode (see module docstring)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--n_jobs", type=int, default=None)
@@ -28,7 +34,9 @@ def main():
     def log(*s):
         m = " ".join(str(x) for x in s); print(m, flush=True); logf.write(m + "\n"); logf.flush()
     log("mode", a.mode, "| python", platform.python_version(), "| hardware:", describe_hardware())
-    stages = a.stages.split(",")
+    stages = (a.stages or (ALL_STAGES if a.mode == "full" else QUICK_STAGES)).split(",")
+    figdir = out / "figures" if a.out else ROOT.parent / ("figures" if a.mode == "full" else "figures_quick")
+    tabdir = out / "tables" if a.out else ROOT.parent / ("tables" if a.mode == "full" else "tables_quick")
     import os; os.chdir(ROOT)
     if "data" in stages:
         import subprocess
@@ -87,10 +95,10 @@ def main():
         run_error_analysis(out, log=log)
     if "figures" in stages:
         from src.visualization.make_figures import make_figures
-        make_figures(out, ROOT.parent / ("figures" if a.mode == "full" else "figures_quick"), log=log)
+        make_figures(out, figdir, log=log)
     if "tables" in stages:
         from src.visualization.make_tables import make_tables
-        make_tables(out, ROOT.parent / ("tables" if a.mode == "full" else "tables_quick"), log=log)
+        make_tables(out, tabdir, log=log)
     log("finished", a.mode)
 
 if __name__ == "__main__":
