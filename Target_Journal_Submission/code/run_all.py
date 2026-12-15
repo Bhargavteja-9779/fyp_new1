@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["quick", "full"], default="quick")
-    ap.add_argument("--stages", default="main,robust,stats,figures,tables")
+    ap.add_argument("--stages", default="main,robust,stats,error,figures,tables")
     ap.add_argument("--out", default=None)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--n_jobs", type=int, default=None)
@@ -31,12 +31,24 @@ def main():
     import os; os.chdir(ROOT)
     if "main" in stages and (a.force or not (out / "raw_results.csv").exists()):
         run_all(cfg, out, log=log)
+    if "main_fix" in stages:
+        from src.evaluation.run_experiments import rerun_pairs
+        from src.preprocessing.features import get_store
+        from src.evaluation.run_experiments import eligible_pairs
+        fix = [(o, "trimethoprim") for o in cfg["organisms"] if "trimethoprim" in eligible_pairs(get_store(o, "data/processed", "data/reference"), cfg["inclusion"])]
+        log("main_fix pairs:", fix); rerun_pairs(cfg, out, fix, log=log)
+    if "extra" in stages:
+        from src.evaluation.run_experiments import run_extra
+        run_extra(cfg, out, ["R1b"], log=log)
     if "robust" in stages:
         from src.evaluation.robustness import run_robustness
         run_robustness(cfg, out, force=a.force, log=log)
     if "stats" in stages:
         from src.statistics.analyze import run_statistics
         run_statistics(cfg, out, log=log)
+    if "error" in stages:
+        from src.statistics.error_analysis import run_error_analysis
+        run_error_analysis(out, log=log)
     if "figures" in stages:
         from src.visualization.make_figures import make_figures
         make_figures(out, ROOT.parent / ("figures" if a.mode == "full" else "figures_quick"), log=log)

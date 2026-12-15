@@ -1,0 +1,8 @@
+{
+ "organism": "Pseudomonas_aeruginosa",
+ "source_url": "https://ftp.ncbi.nlm.nih.gov/pathogen/Results/Pseudomonas_aeruginosa/latest_snps/AMR/PDG000000036.1864.amr.metadata.tsv",
+ "retrieved_utc": "2026-12-15T07:45:43.417886Z",
+ "rows_total": 68687,
+ "rows_with_sir": 979,
+ "curl_exit": 0
+}

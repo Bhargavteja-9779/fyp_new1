@@ -40,6 +40,8 @@ def run_pair(org, drug, cfg, proc_dir="data/processed", ref_dir="data/reference"
     toks = set(rules.get(drug, [])) if rules else set()
     rule_cols = [j for j, nme in enumerate(store.core_sub_names) if nme in toks]
     rule_pred_all = (np.asarray(core[:, rule_cols].sum(1)).ravel() > 0) if rule_cols else np.zeros(len(idx), bool)
+    # allele-level columns that are complete core elements whose subclass tokens match the drug's a-priori token set (used by R1b only)
+    rule_cols_A = [j for j, (c, sb) in enumerate(zip(store.a_meta["core"], store.a_meta["sub"])) if c and (set(sb) & toks)]
     sp_cfg = cfg["splits"]
     all_splits = []
     all_splits += S.rand_splits(y, **sp_cfg["rand"]) if "rand" in sp_cfg else []
@@ -61,7 +63,7 @@ def run_pair(org, drug, cfg, proc_dir="data/processed", ref_dir="data/reference"
         flag = np.asarray(XA[te][:, ~seen_A].sum(1)).ravel() > 0 if (~seen_A).any() else np.zeros(len(te), bool)
         car = sp_["extra"].get("carrier_mask")
         for name in names:
-            if name == "R1" and not toks: continue
+            if name in ("R1", "R1b") and not toks: continue
             stochastic = R.is_stochastic(name)
             seeds = cfg["model_seeds_temporal"] if (sp_["split"] == "TEMPORAL" and stochastic) else [0]
             blocks = R.blocks_of(name)
@@ -76,7 +78,8 @@ def run_pair(org, drug, cfg, proc_dir="data/processed", ref_dir="data/reference"
                 else:
                     Xtr = Xte = isal = None; nfeat = 0
                 kc = (XK[tr], XK[te]) if name == "R2" else None
-                prob, pred, tfit, tpred, npar = R.fit_predict(name, Xtr, y[tr], Xte, isal, seed=seed, rule_pred=rule_pred_all[te], kcols=kc)
+                rc = (XA[tr][:, rule_cols_A], XA[te][:, rule_cols_A], y[tr]) if name == "R1b" else None
+                prob, pred, tfit, tpred, npar = R.fit_predict(name, Xtr, y[tr], Xte, isal, seed=seed, rule_pred=rule_pred_all[te], kcols=kc, rcols=rc)
                 m = compute_metrics(y[te], pred, prob)
                 row = dict(org=org, drug=drug, split=sp_["split"], split_id=sp_["split_id"], model=name, seed=seed,
                            n_train=len(tr), n_test=len(te), prev_test=float(y[te].mean()), prev_train=float(y[tr].mean()),
@@ -111,3 +114,35 @@ def run_all(cfg, out_dir, proc_dir="data/processed", ref_dir="data/reference", r
     if pr: pd.concat(pr, ignore_index=True).to_parquet(out / "predictions.parquet", index=False)
     log(f"done: {len(df)} result rows in {time.time()-t0:.0f}s")
     return df
+
+def rerun_pairs(cfg, out_dir, pairs, proc_dir="data/processed", ref_dir="data/reference", rules_path="config/drug_rules.yaml", log=print):
+    """Re-run selected (org, drug) pairs and replace their rows in raw_results.csv / predictions.parquet (see DEVIATIONS.md D3.1)."""
+    out = pathlib.Path(out_dir); rules = yaml.safe_load(open(rules_path))
+    res = Parallel(n_jobs=cfg["n_jobs"])(delayed(run_pair)(o, d, cfg, proc_dir, ref_dir, rules) for o, d in pairs)
+    df = pd.read_csv(out / "raw_results.csv"); key = set(pairs)
+    keep = df[[ (o, d) not in key for o, d in zip(df.org, df.drug)]]
+    new = pd.DataFrame([r for rr, _ in res for r in rr])
+    log(f"rerun: removed {len(df)-len(keep)} old rows, added {len(new)} new rows for {len(pairs)} pairs")
+    pd.concat([keep, new], ignore_index=True).to_csv(out / "raw_results.csv", index=False)
+    pp = out / "predictions.parquet"
+    if pp.exists():
+        old = pd.read_parquet(pp); old = old[[ (o, d) not in key for o, d in zip(old.org, old.drug)]]
+        npred = [p for _, p in res if p is not None]
+        pd.concat([old] + npred, ignore_index=True).to_parquet(pp, index=False)
+
+
+def run_extra(cfg, out_dir, models, proc_dir="data/processed", ref_dir="data/reference", rules_path="config/drug_rules.yaml", tag="extra", log=print):
+    """Run additional (post-hoc, disclosed) models on exactly the same splits and append them to raw_results.csv / predictions.parquet."""
+    out = pathlib.Path(out_dir); rules = yaml.safe_load(open(rules_path))
+    c2 = dict(cfg); c2["models_main"] = list(models); c2["models_ablation"] = []; c2["save_predictions_models"] = list(models)
+    df = pd.read_csv(out / "raw_results.csv")
+    if set(models) & set(df.model.unique()):
+        log("extra models already present; skipping"); return df
+    tasks = sorted(df[["org", "drug"]].drop_duplicates().itertuples(index=False, name=None))
+    res = Parallel(n_jobs=cfg["n_jobs"])(delayed(run_pair)(o, d, c2, proc_dir, ref_dir, rules, False) for o, d in tasks)
+    new = pd.DataFrame([r for rr, _ in res for r in rr])
+    log(f"extra models {models}: {len(new)} rows")
+    pd.concat([df, new], ignore_index=True).to_csv(out / "raw_results.csv", index=False)
+    pp = out / "predictions.parquet"; npred = [p for _, p in res if p is not None]
+    if pp.exists() and npred: pd.concat([pd.read_parquet(pp)] + npred, ignore_index=True).to_parquet(pp, index=False)
+    return new

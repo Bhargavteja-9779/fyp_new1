@@ -4,7 +4,8 @@ import numpy as np, scipy.sparse as sp
 from . import learners as L
 
 SPECS = {
-    "R1": dict(kind="rule1"), "R2": dict(kind="rule2"),
+    "R1": dict(kind="rule1"), "R2": dict(kind="rule2"), "R1b": dict(kind="rule1b"),  # R1b: post-hoc, see DEVIATIONS.md D3.2
+   
     "LR-A": dict(kind="lr", blocks="A"), "RF-A": dict(kind="rf", blocks="A"), "GBT-A": dict(kind="gbt", blocks="A"),
     "MLP-A": dict(kind="mlp", blocks="A"), "LR-H": dict(kind="lr", blocks="HK"), "GBT-MR": dict(kind="gbt", blocks="AHK"),
     "Proposed": dict(kind="masked_lr", blocks="AHK", p=0.3, K=5),
@@ -24,7 +25,7 @@ def is_stochastic(name):
 def blocks_of(name):
     return SPECS[name].get("blocks", "")
 
-def fit_predict(name, X_tr, y_tr, X_te, is_allele, seed=0, rule_pred=None, kcols=None):
+def fit_predict(name, X_tr, y_tr, X_te, is_allele, seed=0, rule_pred=None, kcols=None, rcols=None):
     """Return (prob_or_None, pred, fit_seconds, predict_seconds, n_params). Rule models use `rule_pred`/`kcols` instead of X."""
     spec = SPECS[name]; kind = spec["kind"]
     warnings.filterwarnings("ignore")
@@ -38,6 +39,16 @@ def fit_predict(name, X_tr, y_tr, X_te, is_allele, seed=0, rule_pred=None, kcols
         keep = np.where((support >= 5) & (ppv >= 0.5))[0]
         t1 = time.perf_counter()
         pred = (np.asarray(Xk_te[:, keep].sum(1)).ravel() > 0).astype(int) if len(keep) else np.zeros(Xk_te.shape[0], int)
+        return None, pred, t1 - t0, time.perf_counter() - t1, len(keep)
+    if kind == "rule1b":
+        # R1 restricted by training evidence: a-priori mechanism-eligible allele columns are kept when unseen in training
+        # (class-level prior) or when their training PPV >= 0.5; intrinsic / non-predictive elements are thereby ignored.
+        Xr_tr, Xr_te, ytr = rcols
+        support = np.asarray(Xr_tr.sum(0)).ravel(); pos = np.asarray(Xr_tr.T @ ytr).ravel()
+        ppv = np.divide(pos, support, out=np.zeros_like(pos, dtype=float), where=support > 0)
+        keep = np.where((support == 0) | (ppv >= 0.5))[0]
+        t1 = time.perf_counter()
+        pred = (np.asarray(Xr_te[:, keep].sum(1)).ravel() > 0).astype(int) if len(keep) else np.zeros(Xr_te.shape[0], int)
         return None, pred, t1 - t0, time.perf_counter() - t1, len(keep)
     if kind == "lr":
         m = L.make_lr().fit(X_tr, y_tr); n_par = X_tr.shape[1] + 1

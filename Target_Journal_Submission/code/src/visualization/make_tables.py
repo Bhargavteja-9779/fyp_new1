@@ -2,7 +2,7 @@
 import json, pathlib
 import numpy as np, pandas as pd
 
-MODEL_ORDER = ["R1", "R2", "LR-A", "RF-A", "GBT-A", "MLP-A", "LR-H", "GBT-MR", "Proposed"]
+MODEL_ORDER = ["R1", "R1b", "R2", "LR-A", "RF-A", "GBT-A", "MLP-A", "LR-H", "GBT-MR", "Proposed"]
 SPLIT_ORDER = ["RAND", "GROUP", "TEMPORAL", "NOVEL"]
 
 def _md(df, floatfmt="{:.3f}"):

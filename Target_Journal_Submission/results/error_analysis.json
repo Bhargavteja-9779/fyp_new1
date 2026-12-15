@@ -1,0 +1,508 @@
+{
+ "error_rate_by_flag": [
+  {
+   "split": "TEMPORAL",
+   "model": "Proposed",
+   "flagged_error": 0.11046624105242793,
+   "unflagged_error": 0.03143249742356578,
+   "n_flagged": 10338,
+   "n_unflagged": 87330
+  },
+  {
+   "split": "TEMPORAL",
+   "model": "LR-A",
+   "flagged_error": 0.14586960727413426,
+   "unflagged_error": 0.03624184129165235,
+   "n_flagged": 10338,
+   "n_unflagged": 87330
+  },
+  {
+   "split": "TEMPORAL",
+   "model": "GBT-A",
+   "flagged_error": 0.142774230992455,
+   "unflagged_error": 0.03507385778083133,
+   "n_flagged": 10338,
+   "n_unflagged": 87330
+  },
+  {
+   "split": "TEMPORAL",
+   "model": "R1",
+   "flagged_error": 0.16840781582511125,
+   "unflagged_error": 0.08229703423794801,
+   "n_flagged": 10338,
+   "n_unflagged": 87330
+  },
+  {
+   "split": "TEMPORAL",
+   "model": "R1b",
+   "flagged_error": 0.1408396208164055,
+   "unflagged_error": 0.033986030001145084,
+   "n_flagged": 10338,
+   "n_unflagged": 87330
+  },
+  {
+   "split": "NOVEL",
+   "model": "Proposed",
+   "flagged_error": 0.11809726315265913,
+   "unflagged_error": 0.02910915398478887,
+   "n_flagged": 160842,
+   "n_unflagged": 421139
+  },
+  {
+   "split": "NOVEL",
+   "model": "LR-A",
+   "flagged_error": 0.3409495032392037,
+   "unflagged_error": 0.030367645836647757,
+   "n_flagged": 160842,
+   "n_unflagged": 421139
+  },
+  {
+   "split": "NOVEL",
+   "model": "GBT-A",
+   "flagged_error": 0.3520038298454384,
+   "unflagged_error": 0.027762805154592663,
+   "n_flagged": 160842,
+   "n_unflagged": 421139
+  },
+  {
+   "split": "NOVEL",
+   "model": "R1",
+   "flagged_error": 0.18862610512179653,
+   "unflagged_error": 0.06044322658314713,
+   "n_flagged": 160842,
+   "n_unflagged": 421139
+  },
+  {
+   "split": "NOVEL",
+   "model": "R1b",
+   "flagged_error": 0.18539933599432984,
+   "unflagged_error": 0.03479611244743422,
+   "n_flagged": 160842,
+   "n_unflagged": 421139
+  }
+ ],
+ "triage_pooled": [
+  {
+   "n": 97668,
+   "errors": 3887,
+   "flagged": 10338,
+   "errors_flagged": 1142,
+   "workload": 0.10584838432239833,
+   "capture": 0.2937998456393105,
+   "precision": 0.11046624105242793,
+   "lift": 2.7756667947282048,
+   "split": "TEMPORAL",
+   "model": "Proposed",
+   "level": "pooled",
+   "org": NaN,
+   "drug": NaN
+  },
+  {
+   "n": 97668,
+   "errors": 4673,
+   "flagged": 10338,
+   "errors_flagged": 1508,
+   "workload": 0.10584838432239833,
+   "capture": 0.3227049004921892,
+   "precision": 0.14586960727413426,
+   "lift": 3.048746587470607,
+   "split": "TEMPORAL",
+   "model": "LR-A",
+   "level": "pooled",
+   "org": NaN,
+   "drug": NaN
+  },
+  {
+   "n": 97668,
+   "errors": 4539,
+   "flagged": 10338,
+   "errors_flagged": 1476,
+   "workload": 0.10584838432239833,
+   "capture": 0.325181758096497,
+   "precision": 0.142774230992455,
+   "lift": 3.0721466385924425,
+   "split": "TEMPORAL",
+   "model": "GBT-A",
+   "level": "pooled",
+   "org": NaN,
+   "drug": NaN
+  },
+  {
+   "n": 581981,
+   "errors": 31254,
+   "flagged": 160842,
+   "errors_flagged": 18995,
+   "workload": 0.2763698471255934,
+   "capture": 0.607762206437576,
+   "precision": 0.11809726315265913,
+   "lift": 2.199090142280915,
+   "split": "NOVEL",
+   "model": "Proposed",
+   "level": "pooled",
+   "org": NaN,
+   "drug": NaN
+  },
+  {
+   "n": 581981,
+   "errors": 67628,
+   "flagged": 160842,
+   "errors_flagged": 54839,
+   "workload": 0.2763698471255934,
+   "capture": 0.8108919382504288,
+   "precision": 0.3409495032392037,
+   "lift": 2.934082522692598,
+   "split": "NOVEL",
+   "model": "LR-A",
+   "level": "pooled",
+   "org": NaN,
+   "drug": NaN
+  },
+  {
+   "n": 581981,
+   "errors": 68309,
+   "flagged": 160842,
+   "errors_flagged": 56617,
+   "workload": 0.2763698471255934,
+   "capture": 0.8288366101099416,
+   "precision": 0.3520038298454384,
+   "lift": 2.9990124419516913,
+   "split": "NOVEL",
+   "model": "GBT-A",
+   "level": "pooled",
+   "org": NaN,
+   "drug": NaN
+  }
+ ],
+ "triage_pair_summary": {
+  "NOVEL": {
+   "n_pairs": 93,
+   "median_workload": 0.3525678015002885,
+   "median_capture": 0.6015625,
+   "median_lift": 1.4808184143222507,
+   "frac_pairs_lift_gt1": 0.8494623655913979
+  },
+  "TEMPORAL": {
+   "n_pairs": 101,
+   "median_workload": 0.18973214285714285,
+   "median_capture": 0.26666666666666666,
+   "median_lift": 1.4134078212290504,
+   "frac_pairs_lift_gt1": 0.7029702970297029
+  }
+ },
+ "gain_by_class": {
+  "GROUP": [
+   {
+    "drug_class": "aminoglycoside",
+    "mean": 0.0138,
+    "count": 18
+   },
+   {
+    "drug_class": "carbapenem",
+    "mean": 0.0248,
+    "count": 11
+   },
+   {
+    "drug_class": "cephalosporin",
+    "mean": 0.0135,
+    "count": 21
+   },
+   {
+    "drug_class": "folate_pathway",
+    "mean": 0.0118,
+    "count": 10
+   },
+   {
+    "drug_class": "lincosamide",
+    "mean": 0.0039,
+    "count": 2
+   },
+   {
+    "drug_class": "macrolide",
+    "mean": 0.0041,
+    "count": 6
+   },
+   {
+    "drug_class": "monobactam",
+    "mean": 0.0272,
+    "count": 2
+   },
+   {
+    "drug_class": "penicillin_betalactam",
+    "mean": 0.0101,
+    "count": 13
+   },
+   {
+    "drug_class": "phenicol",
+    "mean": 0.0064,
+    "count": 2
+   },
+   {
+    "drug_class": "polymyxin",
+    "mean": 0.0231,
+    "count": 1
+   },
+   {
+    "drug_class": "quinolone",
+    "mean": 0.0055,
+    "count": 15
+   },
+   {
+    "drug_class": "tetracycline",
+    "mean": 0.0191,
+    "count": 7
+   }
+  ],
+  "NOVEL": [
+   {
+    "drug_class": "aminoglycoside",
+    "mean": 0.0678,
+    "count": 15
+   },
+   {
+    "drug_class": "carbapenem",
+    "mean": 0.0322,
+    "count": 11
+   },
+   {
+    "drug_class": "cephalosporin",
+    "mean": 0.0517,
+    "count": 20
+   },
+   {
+    "drug_class": "folate_pathway",
+    "mean": 0.0896,
+    "count": 7
+   },
+   {
+    "drug_class": "lincosamide",
+    "mean": 0.2337,
+    "count": 1
+   },
+   {
+    "drug_class": "macrolide",
+    "mean": 0.1994,
+    "count": 2
+   },
+   {
+    "drug_class": "monobactam",
+    "mean": 0.0656,
+    "count": 2
+   },
+   {
+    "drug_class": "penicillin_betalactam",
+    "mean": 0.0573,
+    "count": 13
+   },
+   {
+    "drug_class": "phenicol",
+    "mean": 0.1951,
+    "count": 2
+   },
+   {
+    "drug_class": "polymyxin",
+    "mean": 0.0353,
+    "count": 1
+   },
+   {
+    "drug_class": "quinolone",
+    "mean": 0.0325,
+    "count": 15
+   },
+   {
+    "drug_class": "tetracycline",
+    "mean": 0.0386,
+    "count": 4
+   }
+  ],
+  "TEMPORAL": [
+   {
+    "drug_class": "aminoglycoside",
+    "mean": 0.0081,
+    "count": 17
+   },
+   {
+    "drug_class": "carbapenem",
+    "mean": 0.0178,
+    "count": 10
+   },
+   {
+    "drug_class": "cephalosporin",
+    "mean": 0.0451,
+    "count": 21
+   },
+   {
+    "drug_class": "folate_pathway",
+    "mean": 0.0116,
+    "count": 9
+   },
+   {
+    "drug_class": "lincosamide",
+    "mean": 0.0135,
+    "count": 2
+   },
+   {
+    "drug_class": "macrolide",
+    "mean": 0.0111,
+    "count": 4
+   },
+   {
+    "drug_class": "monobactam",
+    "mean": 0.0096,
+    "count": 2
+   },
+   {
+    "drug_class": "penicillin_betalactam",
+    "mean": 0.0221,
+    "count": 11
+   },
+   {
+    "drug_class": "phenicol",
+    "mean": 0.0039,
+    "count": 2
+   },
+   {
+    "drug_class": "polymyxin",
+    "mean": -0.0201,
+    "count": 1
+   },
+   {
+    "drug_class": "quinolone",
+    "mean": 0.0069,
+    "count": 15
+   },
+   {
+    "drug_class": "tetracycline",
+    "mean": 0.0272,
+    "count": 7
+   }
+  ]
+ },
+ "gain_by_species": {
+  "GROUP": [
+   {
+    "org": "Acinetobacter",
+    "mean": 0.0205,
+    "count": 12
+   },
+   {
+    "org": "Campylobacter",
+    "mean": 0.0034,
+    "count": 7
+   },
+   {
+    "org": "Escherichia_coli_Shigella",
+    "mean": 0.0084,
+    "count": 30
+   },
+   {
+    "org": "Klebsiella",
+    "mean": 0.0154,
+    "count": 22
+   },
+   {
+    "org": "Neisseria_gonorrhoeae",
+    "mean": 0.0045,
+    "count": 3
+   },
+   {
+    "org": "Pseudomonas_aeruginosa",
+    "mean": 0.0385,
+    "count": 10
+   },
+   {
+    "org": "Salmonella",
+    "mean": 0.007,
+    "count": 15
+   },
+   {
+    "org": "Staphylococcus_aureus",
+    "mean": 0.0031,
+    "count": 9
+   }
+  ],
+  "NOVEL": [
+   {
+    "org": "Acinetobacter",
+    "mean": 0.0164,
+    "count": 10
+   },
+   {
+    "org": "Campylobacter",
+    "mean": 0.0204,
+    "count": 2
+   },
+   {
+    "org": "Escherichia_coli_Shigella",
+    "mean": 0.0806,
+    "count": 28
+   },
+   {
+    "org": "Klebsiella",
+    "mean": 0.0254,
+    "count": 22
+   },
+   {
+    "org": "Neisseria_gonorrhoeae",
+    "mean": 0.0005,
+    "count": 1
+   },
+   {
+    "org": "Pseudomonas_aeruginosa",
+    "mean": 0.0245,
+    "count": 10
+   },
+   {
+    "org": "Salmonella",
+    "mean": 0.14,
+    "count": 12
+   },
+   {
+    "org": "Staphylococcus_aureus",
+    "mean": 0.0826,
+    "count": 8
+   }
+  ],
+  "TEMPORAL": [
+   {
+    "org": "Acinetobacter",
+    "mean": 0.0123,
+    "count": 12
+   },
+   {
+    "org": "Campylobacter",
+    "mean": 0.0076,
+    "count": 6
+   },
+   {
+    "org": "Escherichia_coli_Shigella",
+    "mean": 0.0245,
+    "count": 28
+   },
+   {
+    "org": "Klebsiella",
+    "mean": 0.0322,
+    "count": 21
+   },
+   {
+    "org": "Neisseria_gonorrhoeae",
+    "mean": -0.0315,
+    "count": 2
+   },
+   {
+    "org": "Pseudomonas_aeruginosa",
+    "mean": 0.0449,
+    "count": 10
+   },
+   {
+    "org": "Salmonella",
+    "mean": 0.0007,
+    "count": 14
+   },
+   {
+    "org": "Staphylococcus_aureus",
+    "mean": 0.0039,
+    "count": 8
+   }
+  ]
+ }
+}

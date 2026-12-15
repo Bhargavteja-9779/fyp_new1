@@ -1,0 +1,8 @@
+{
+ "organism": "Neisseria_gonorrhoeae",
+ "source_url": "https://ftp.ncbi.nlm.nih.gov/pathogen/Results/Neisseria_gonorrhoeae/latest_snps/AMR/PDG000000032.731.amr.metadata.tsv",
+ "retrieved_utc": "2026-12-15T07:45:55.751573Z",
+ "rows_total": 73388,
+ "rows_with_sir": 794,
+ "curl_exit": 0
+}

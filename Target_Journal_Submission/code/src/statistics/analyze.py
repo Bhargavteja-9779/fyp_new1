@@ -44,7 +44,7 @@ def rank_biserial(d):
     r = stats.rankdata(np.abs(d)); wp, wm = r[d > 0].sum(), r[d < 0].sum()
     return float((wp - wm) / (wp + wm))
 
-def paired_compare(a, b, species, label=""):
+def paired_compare(a, b, species, label="", n_boot=N_BOOT):
     """a, b: Series indexed by pair. Returns dict with n, medians, wilcoxon p, rank-biserial, HL (+CI), win/tie/loss."""
     m = pd.concat([a, b], axis=1, keys=["a", "b"]).dropna()
     d = (m.a - m.b).values; sp = np.array([species[i] for i in m.index])
@@ -53,7 +53,7 @@ def paired_compare(a, b, species, label=""):
     if len(d) >= 5 and (d != 0).any():
         w = stats.wilcoxon(d, zero_method="wilcox", alternative="two-sided", method="auto")
         out.update(wilcoxon_p=float(w.pvalue), rank_biserial=rank_biserial(d))
-        hl, lo, hi = hodges_lehmann_ci(d, sp)
+        hl, lo, hi = hodges_lehmann_ci(d, sp, n_boot=n_boot)
         out.update(hl=hl, hl_lo=lo, hl_hi=hi)
         # unclustered percentile bootstrap of the mean difference as a robustness companion
         rng = np.random.default_rng(RNG_SEED + 1)
@@ -200,7 +200,8 @@ def run_statistics(cfg, out_dir, log=print):
         h5[split] = dict(best_allele_learner=best,
                          vs_best=paired_compare(pt["Proposed"], pt[best], species_of, label=f"Proposed vs best allele-level ({best})"),
                          vs_R1=paired_compare(pt["Proposed"], pt["R1"], species_of, label="Proposed vs R1") if "R1" in pt.columns else None,
-                         vs_R2=paired_compare(pt["Proposed"], pt["R2"], species_of, label="Proposed vs R2") if "R2" in pt.columns else None)
+                         vs_R2=paired_compare(pt["Proposed"], pt["R2"], species_of, label="Proposed vs R2") if "R2" in pt.columns else None,
+                         vs_R1b=paired_compare(pt["Proposed"], pt["R1b"], species_of, label="Proposed vs R1b (post hoc)") if "R1b" in pt.columns else None)
     S["H5_descriptive"] = h5
 
     # --- exploratory: all main models vs LR-A in every split (unadjusted -> BH within split)
@@ -210,7 +211,7 @@ def run_statistics(cfg, out_dir, log=print):
         rows = []
         for model in pt.columns:
             if model == "LR-A": continue
-            r = paired_compare(pt[model], pt["LR-A"], species_of, label=f"{model} vs LR-A [{split}]"); r.update(split=split, model=model); rows.append(r)
+            r = paired_compare(pt[model], pt["LR-A"], species_of, label=f"{model} vs LR-A [{split}]", n_boot=2000); r.update(split=split, model=model); rows.append(r)
         ps = [r["wilcoxon_p"] for r in rows]
         if rows and not np.all(np.isnan(ps)):
             for r, a in zip(rows, bh(np.nan_to_num(ps, nan=1.0))): r["wilcoxon_p_bh"] = float(a)
@@ -263,10 +264,10 @@ def run_statistics(cfg, out_dir, log=print):
     for split in ["GROUP", "TEMPORAL", "NOVEL"]:
         pt = pair_table(df, split, "ba")
         for m in pt.columns:
-            if m not in abl_models + ["GBT-MR", "R1"]: continue
+            if m not in abl_models + ["GBT-MR", "R1", "R1b"]: continue
             for ref in ["LR-A", "Proposed"]:
                 if m == ref: continue
-                r = paired_compare(pt[m], pt[ref], species_of, label=f"{m} vs {ref} [{split}]"); r.update(split=split, model=m, ref=ref); abl.append(r)
+                r = paired_compare(pt[m], pt[ref], species_of, label=f"{m} vs {ref} [{split}]", n_boot=2000); r.update(split=split, model=m, ref=ref); abl.append(r)
     for split in ["GROUP", "TEMPORAL", "NOVEL"]:
         sel = [r for r in abl if r["split"] == split]
         ps = np.nan_to_num([r["wilcoxon_p"] for r in sel], nan=1.0)

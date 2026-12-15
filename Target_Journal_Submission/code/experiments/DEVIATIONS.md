@@ -24,3 +24,12 @@ The a-priori rule table `config/drug_rules.yaml` omitted the single-agent drug `
 run finished and before any output was read. The entry `trimethoprim: [TRIMETHOPRIM]` was added. The running main job had already
 loaded the old table, so the affected pair(s) (rule baseline R1 and the NOVEL split need the tokens) are re-run after the main job
 and their rows replace the earlier rows (`run_all.py --stages main_fix`). No other row is touched.
+
+### D3.2 (post-hoc, after the main run was inspected) - added rule baseline R1b
+After the full main run, the pre-registered catalogue rule R1 was found to have a high major-error rate (mean ME 0.21-0.26) because
+it treats intrinsic / near-ubiquitous catalogue elements (e.g. chromosomal beta-lactamases in *Acinetobacter* and *P. aeruginosa*, efflux
+elements in *Klebsiella*) as resistance determinants. A reviewer could reasonably call R1 a straw man. We therefore added **R1b**, a
+stronger rule baseline that uses the *same a-priori drug-to-mechanism table* as R1 but keeps an eligible allele only if it is unseen in
+the training fold (class-level prior) or has training PPV >= 0.5. R1b is **post hoc**, is NOT part of the confirmatory family, and was
+defined after seeing R1's results. R1 results are reported exactly as pre-registered; R1b is reported alongside as an exploratory baseline
+(`run_all.py --stages extra`; splits are identical to the main run).
