@@ -1,0 +1,390 @@
+"""Manuscript text.  {{key}} -> number from the machine-generated result files (see collect_numbers.py);
+[[ref1,ref2]] -> numbered citation.  Nothing numeric is typed by hand except protocol constants that are fixed in
+config/default.yaml and experiments/PROTOCOL.md (K=5, p=0.3, C=1, margins, seeds)."""
+
+TITLE = ("Mechanism-hierarchy features improve the robustness of genome-based antibiotic susceptibility "
+         "prediction to unseen resistance alleles and temporal drift")
+
+RUNNING_TITLE = "Robust genotype-to-phenotype AST prediction"
+
+KEYWORDS = ("antimicrobial resistance; antibiotic susceptibility testing; whole-genome sequencing; AMRFinderPlus; "
+            "machine learning; distribution shift; surveillance")
+
+ABSTRACT = (
+    "Genome-based prediction of antimicrobial susceptibility is usually validated by random cross-validation, yet deployed "
+    "models meet later isolates, unseen lineages and resistance alleles that were absent from training. We assembled a "
+    "leakage-audited benchmark of {{n_isolates}} isolates and {{n_pairs}} species–drug pairs from eight bacterial groups "
+    "(NCBI Pathogen Detection; AMRFinderPlus genotypes) and compared random, SNP-cluster-disjoint, temporal and controlled "
+    "unseen-allele hold-outs. Allele-level logistic regression lost accuracy under shift: balanced accuracy was {{ba_LR-A_RAND}} "
+    "for random splits, {{ba_LR-A_TEMPORAL}} for temporal and {{ba_LR-A_NOVEL}} for unseen-allele hold-out, mainly through "
+    "missed resistance (very major error rate {{vme_LR-A_NOVEL}}). Annotating each detected element with its position in the "
+    "AMRFinderPlus mechanism hierarchy (allele, gene family, drug class), and masking allele-level features during training, "
+    "raised balanced accuracy to {{ba_Proposed_TEMPORAL}} (temporal) and {{ba_Proposed_NOVEL}} (unseen alleles). Both "
+    "pre-specified tests remained significant after Holm correction (paired Hodges–Lehmann difference {{conf_TEMPORAL_LR-A_hl}} "
+    "temporal and {{conf_NOVEL_LR-A_hl}} unseen alleles), but the temporal gain was small and its one-pair-per-class sensitivity interval reached "
+    "zero. Accuracy was equivalent within ±0.02 under random and cluster-disjoint splits. A model that used only the "
+    "hierarchy features matched the full model under shift, so the benefit comes from the mechanism-level encoding rather than "
+    "from masking. A catalogue-rule baseline recovered more unseen-allele carriers but made many more major errors. In the "
+    "temporal split, isolates carrying elements unseen in training had a {{h4_Proposed_errflag}}% error rate, against "
+    "{{h4_Proposed_errunfl}}% for other isolates, and can be flagged at prediction time. These results argue for "
+    "shift-aware validation of resistance-prediction tools."
+)
+
+IMPORTANCE = (
+    "Sequencing is increasingly used to predict whether a bacterial isolate will resist an antibiotic, but new resistance gene "
+    "variants keep being described, and isolates collected next year will not look exactly like those used for training. We show "
+    "that conventional machine-learning predictors, which treat every resistance allele as an unrelated feature, miss resistance "
+    "more often when the allele is new, and that accuracy from random cross-validation overstates what can be expected in "
+    "surveillance. Telling the model that an allele belongs to a known gene family and drug class reduces missed resistance "
+    "under these conditions without loss of accuracy on familiar data. A simple flag for isolates that carry unrecognised "
+    "elements identifies a subset in which errors are several-fold more frequent, which could direct confirmatory phenotypic "
+    "testing. The data are retrospective public surveillance records, so the results are not a clinical validation."
+)
+
+# ---------------------------------------------------------------------------------------------------------------
+BODY = [
+("h1", "INTRODUCTION"),
+("p", "Whole-genome sequencing is now routine in public-health surveillance, and catalogues of resistance determinants such as "
+      "the NCBI AMRFinderPlus database allow a genome to be translated into a list of resistance elements [[feldgarden2019,feldgarden2021]]. "
+      "For several pathogens this list agrees well with phenotypic susceptibility testing [[mcdermott2016,feldgarden2019,ellington2017]], "
+      "and national programmes already collect paired genome and susceptibility data at scale [[karp2017]]. Machine-learning "
+      "models trained on such pairs promise to go beyond the catalogue by learning which elements matter for which drug and by "
+      "capturing interactions between them [[nguyen2018,nguyen2019,moradigaravand2018,her2018,aytanaktug2020,ren2021,dillon2024]]; "
+      "recent reviews summarise the field and its open problems [[kim2022]]."),
+("p", "Reported accuracies of such models are high, but they are usually estimated by random cross-validation. Bacterial "
+      "genomes are not independent samples. Closely related isolates occur on both sides of a random split, sampling is "
+      "biased towards particular lineages and sources, and resistance can be confounded with phylogeny [[yu2025,hicks2019,luftinger2021]]. "
+      "Cross-validation designs that respect structure are well established in ecology [[roberts2017]] and have begun to be used "
+      "for resistance prediction [[luftinger2021]], and a recent benchmark found that rule-based and machine-learning predictors rank "
+      "differently depending on how closely related the training and test genomes are [[hu2024]]. A related but distinct "
+      "problem has received less attention. A deployed model is applied to isolates collected <i>after</i> it was trained and "
+      "will meet resistance alleles that were not in its training data, because new alleles are added to resistance catalogues "
+      "with every release. Pesesky et al. noted that rules fail on novel variants of known resistance factors, and machine-learning "
+      "models fail on rare genes [[pesesky2016]]. In the literature we reviewed we did not find a study that measures, across "
+      "many species and drugs, how much accuracy is lost when the test set contains alleles never seen in training, or when it "
+      "post-dates the training data, nor one that asks whether the way detected elements are encoded changes that loss. A model trained for "
+      "Salmonella MIC prediction was reported to be stable over time [[nguyen2019]], but that analysis addressed one species and "
+      "one model family."),
+("p", "Biologically, an unseen allele is rarely unrelated to the training data. A new <i>bla</i><sub>CTX-M</sub> variant belongs to a known "
+      "family of extended-spectrum β-lactamases [[bush2010]], and a new substitution at a known <i>gyrA</i> codon acts on the same "
+      "target as the substitutions already seen [[hooper2015]]. A model that treats every allele as an independent indicator "
+      "cannot use this relationship: an allele with no training occurrences simply has no learned weight. The AMRFinderPlus "
+      "reference gene hierarchy and its class and subclass annotations encode exactly the missing information. Pan-genome and "
+      "ortholog-based features have been used before [[kim2020vampr,li2020parmap,her2018]], but, to our knowledge, not as a deliberate "
+      "defence against unseen alleles, and not evaluated under controlled unseen-allele and temporal hold-outs."),
+("p", "We therefore asked three questions. First, how much do standard allele-level predictors lose under temporal, "
+      "cluster-disjoint and unseen-allele evaluation compared with random splits? Second, does adding hierarchy and "
+      "class features, together with allele-masking augmentation that forces the model to rely on them, reduce that loss without harming "
+      "performance on familiar data? Third, which component is responsible, and can the isolates for which the model is least "
+      "reliable be identified at prediction time? We answer these on a public data set of {{n_isolates}} isolates and {{n_pairs}} "
+      "species–drug pairs, with the hypotheses, splits and statistics fixed in a protocol that was committed before any model was "
+      "evaluated."),
+
+("h1", "RESULTS"),
+("h2", "A leakage-audited benchmark of {{n_pairs}} species–drug pairs"),
+("p", "The benchmark comprises {{n_isolates}} isolates from eight bacterial groups, with {{n_calls}} resistant or susceptible "
+      "phenotype calls (resistant fraction {{res_frac_overall}}; collection years {{year_min}}–{{year_max}}) distributed over {{n_pairs}} species–drug pairs that met "
+      "the pre-set inclusion rule (Table 1). Genotypes are the AMRFinderPlus element lists deposited with the isolates; phenotypes are "
+      "the laboratory-reported calls, and no phenotype information entered any feature. Each element was mapped into the "
+      "AMRFinderPlus catalogue ({{pct_tokens_resolved}}% of token occurrences resolved) and represented at three levels "
+      "(Fig. 1): the exact allele (A; {{n_allele_features}} features), its ancestors in the gene hierarchy, or the residue "
+      "site and gene for point mutations (H; {{n_hier_features}} features), and its catalogue class and subclass (K; {{n_class_features}} features)."),
+("table", "table1"),
+("fig", "fig1_method_schematic.png", "Fig. 1",
+ "Study design. (A) Each detected element is represented at three resolutions: the exact allele (A), its ancestors in the "
+ "AMRFinderPlus hierarchy (H) and its class and subclass (K). During training the allele-level entries are randomly zeroed in "
+ "replicated copies of the training set (allele masking), which forces the classifier to use H and K features. (B) Four "
+ "hold-out regimes: random, SNP-cluster-disjoint, temporal, and controlled unseen-allele hold-out."),
+("p", "We compared four evaluation regimes (Methods). RAND is five-fold stratified cross-validation ({{nsplits_RAND}} splits). "
+      "GROUP keeps every Pathogen Detection SNP cluster entirely within one fold ({{nsplits_GROUP}} splits). TEMPORAL trains on isolates "
+      "collected up to a pair-specific cutoff year and tests on later ones ({{npairs_TEMPORAL}} pairs). NOVEL is a controlled "
+      "unseen-allele hold-out: for each pair, a subset of alleles that confer the drug's expected mechanism are withheld from "
+      "training, and every isolate that carries one of them is placed in the test set ({{npairs_NOVEL}} pairs, {{nsplits_NOVEL}} draws). "
+      "A leakage audit over {{leak_nsplits}} splits (Supplementary Table S7) confirmed that no cluster was shared between training and test under GROUP, "
+      "whereas {{leak_RAND_cluster}}% (RAND), {{leak_TEMPORAL_cluster}}% (TEMPORAL) and {{leak_NOVEL_cluster}}% (NOVEL) of test isolates had a "
+      "same-cluster isolate in the training set. Between {{leak_NOVEL_twin}}% and {{leak_RAND_twin}}% of test isolates had an "
+      "isolate with an identical allele-level genotype in the training set, and the phenotypes of such genotype twins agreed in "
+      "{{leak_TEMPORAL_agree}}–{{leak_RAND_agree}}% of cases. About 3–5% of calls therefore cannot be predicted from the detected genotype "
+      "alone, which sets a ceiling on accuracy that holds for every model."),
+
+("h2", "Allele-level models lose accuracy under temporal and unseen-allele shift"),
+("p", "Logistic regression on allele-level features (LR-A) reached a mean balanced accuracy of {{ba_LR-A_RAND_ci}} under random "
+      "splits, but {{ba_LR-A_GROUP_ci}} with cluster-disjoint splits, {{ba_LR-A_TEMPORAL_ci}} with temporal hold-out and "
+      "{{ba_LR-A_NOVEL_ci}} with unseen-allele hold-out (Table 3, Fig. 2; values are means over species–drug pairs with "
+      "species-clustered bootstrap intervals). Gradient-boosted trees (GBT-A), random forests (RF-A) and a one-hidden-layer network (MLP-A) "
+      "were no better than LR-A in any regime, so the loss is not specific to the learner (secondary metrics are in Supplementary Table S1). Under unseen-allele "
+      "hold-out the loss was mostly missed resistance: the very major error rate of LR-A rose from {{vme_LR-A_RAND}} (random) to "
+      "{{vme_LR-A_NOVEL}}, whereas its major error rate stayed at {{me_LR-A_NOVEL}}."),
+("fig", "fig2_balanced_accuracy_by_regime.png", "Fig. 2",
+ "Balanced accuracy by evaluation regime. Points are means over species–drug pairs; bars are 95% species-clustered bootstrap "
+ "intervals. R1 is the pre-specified AMRFinderPlus catalogue rule; LR-H uses hierarchy and class features without any allele-level feature."),
+("table", "table3"),
+
+("h2", "Hierarchy and class features improve accuracy under shift (pre-specified tests)"),
+("p", "Adding hierarchy (H) and class (K) features to the allele-level indicators, and training with allele masking (the "
+      "“Proposed” model), raised balanced accuracy under temporal hold-out to {{ba_Proposed_TEMPORAL_ci}} and under "
+      "unseen-allele hold-out to {{ba_Proposed_NOVEL_ci}} (Table 3). Both pre-specified hypotheses were supported against all three "
+      "comparators after Holm correction (Table 4, Fig. 3). Under unseen-allele hold-out the Hodges–Lehmann median paired "
+      "difference against LR-A was {{conf_NOVEL_LR-A_hlci}} (Proposed better in {{conf_NOVEL_LR-A_wins}} of {{conf_NOVEL_LR-A_n}} pairs). "
+      "Under temporal hold-out it was {{conf_TEMPORAL_LR-A_hlci}} ({{conf_TEMPORAL_LR-A_wins}} of {{conf_TEMPORAL_LR-A_n}} pairs), a "
+      "significant but small gain. Against gradient-boosted trees the differences were {{conf_NOVEL_GBT-A_hlci}} (unseen alleles) and "
+      "{{conf_TEMPORAL_GBT-A_hlci}} (temporal), and against the catalogue rule R1 they were {{conf_NOVEL_R1_hlci}} and "
+      "{{conf_TEMPORAL_R1_hlci}}. Discrimination and calibration under unseen-allele hold-out followed the same pattern (AUROC {{auroc_Proposed_NOVEL}} for Proposed and "
+      "{{auroc_LR-A_NOVEL}} for LR-A; Brier score {{brier_Proposed_NOVEL}} and {{brier_LR-A_NOVEL}}; expected calibration error {{ece_Proposed_NOVEL}} and {{ece_LR-A_NOVEL}})."),
+("table", "table4"),
+("fig", "fig3_paired_differences.png", "Fig. 3",
+ "Paired differences in balanced accuracy (Proposed minus comparator) for each species–drug pair, grouped by species, under the "
+ "unseen-allele (left) and temporal (right) hold-outs."),
+("p", "Species–drug pairs within a species share isolates, so pair-level Wilcoxon p-values are anti-conservative and we do not "
+      "rely on them. Three analyses address this. First, the confidence intervals in Table 4 come from a two-stage bootstrap that "
+      "resamples species and then pairs within species. Second, a mixed-effects model with a species random intercept gave "
+      "{{mixed_NOVEL_LR-A}} (unseen alleles) and {{mixed_TEMPORAL_LR-A}} (temporal) against LR-A, with all six intervals excluding zero. "
+      "Third, a sensitivity analysis that keeps one pair per species and drug class (Supplementary Table S2) gave Hodges–Lehmann differences against LR-A of "
+      "{{sens_NOVEL_LR-A_hl}} (unseen alleles; interval {{sens_NOVEL_LR-A_hl_lo}} to {{sens_NOVEL_LR-A_hl_hi}}; {{sens_NOVEL_LR-A_n}} pairs) and "
+      "{{sens_TEMPORAL_LR-A_hl}} (temporal; interval {{sens_TEMPORAL_LR-A_hl_lo}} to {{sens_TEMPORAL_LR-A_hl_hi}}; "
+      "{{sens_TEMPORAL_LR-A_n}} pairs). The interval for the temporal comparison against LR-A therefore reaches zero when only independent "
+      "pairs are retained (Holm-adjusted p = {{sens_TEMPORAL_LR-A_holm}}), and the comparison against R1 under unseen-allele hold-out "
+      "does as well (interval {{sens_NOVEL_R1_hl_lo}} to {{sens_NOVEL_R1_hl_hi}}). We regard the unseen-allele gain over LR-A and GBT-A as "
+      "robust, and the temporal gain over LR-A as real but small."),
+("p", "Per-pair McNemar tests on the pooled predictions agreed in direction. After Benjamini–Hochberg adjustment, Proposed was "
+      "significantly better than LR-A in {{mcn_NOVEL_LR-A_better}} of {{mcn_NOVEL_LR-A_n}} pairs under unseen-allele hold-out and worse in "
+      "{{mcn_NOVEL_LR-A_worse}}, and better in {{mcn_TEMPORAL_LR-A_better}} and worse in {{mcn_TEMPORAL_LR-A_worse}} of "
+      "{{mcn_TEMPORAL_LR-A_n}} pairs under temporal hold-out. The gain was positive for every species under unseen-allele hold-out "
+      "(zero for <i>N. gonorrhoeae</i>) and for {{nspecies_pos_TEMPORAL}} of {{nspecies_TEMPORAL}} species under temporal hold-out; the exception, "
+      "<i>N. gonorrhoeae</i> ({{spgain_TEMPORAL_Neisseria_gonorrhoeae}}), rests on {{pairs_Neisseria_gonorrhoeae}} pairs."),
+
+("h2", "No cost on familiar data"),
+("p", "Under random and cluster-disjoint splits the Proposed model had balanced accuracy of {{ba_Proposed_RAND_ci}} and "
+      "{{ba_Proposed_GROUP_ci}}. Proposed was equivalent to LR-A within ±0.02 balanced accuracy in both regimes (two one-sided tests, "
+      "p {{h3_RAND_p}} and {{h3_GROUP_p}}; Hodges–Lehmann differences {{h3_RAND_hlci}} and {{h3_GROUP_hlci}}; Supplementary Table S3A), and nominally slightly better. "
+      "The in-distribution accuracy of every model is therefore a poor guide to its behaviour under shift: the ranking of the "
+      "allele-level learners, and their gap to the hierarchy-aware models, widens from random to unseen-allele hold-out."),
+
+("h2", "The gain comes from the mechanism hierarchy, not from masking"),
+("p", "We removed each component in turn (Table 5, Fig. 4; paired statistics in Supplementary Table S4A). Models that used no allele-level information at all (LR-H) "
+      "were as accurate under shift as the full model ({{ba_LR-H_NOVEL}} versus {{ba_Proposed_NOVEL}} under unseen-allele hold-out "
+      "and {{ba_LR-H_TEMPORAL}} versus {{ba_Proposed_TEMPORAL}} under temporal hold-out) and slightly less accurate under random "
+      "and cluster-disjoint splits ({{ba_LR-H_RAND}} versus {{ba_Proposed_RAND}} and {{ba_LR-H_GROUP}} versus {{ba_Proposed_GROUP}}). "
+      "Removing the hierarchy level from the Proposed model reduced balanced accuracy most under unseen-allele hold-out (difference "
+      "{{abl_NOVEL_Proposed-noH_hlci}}; Benjamini–Hochberg p = {{abl_NOVEL_Proposed-noH_pbh}}), more than removing the class level "
+      "({{abl_NOVEL_Proposed-noK_hlci}}; p = {{abl_NOVEL_Proposed-noK_pbh}}). Allele masking added a small, consistent gain over "
+      "the same features without masking (LR-MR; difference {{abl_NOVEL_LR-MR_hlci}} under unseen-allele hold-out, p = "
+      "{{abl_NOVEL_LR-MR_pbh}}; {{abl_TEMPORAL_LR-MR_hlci}} under temporal hold-out, p = {{abl_TEMPORAL_LR-MR_pbh}}). Masking probabilities between 0.1 and "
+      "0.7 gave indistinguishable results (Table 5), and the same representation also improved gradient-boosted trees "
+      "(GBT-MR; {{ba_GBT-MR_NOVEL}} versus {{ba_GBT-A_NOVEL}} for GBT-A under unseen-allele hold-out), so the effect is not specific to logistic regression."),
+("table", "table5"),
+("fig", "fig4_ablation.png", "Fig. 4",
+ "Ablation. Median paired difference in balanced accuracy of each variant relative to the Proposed model (Hodges–Lehmann "
+ "estimates with species-clustered 95% bootstrap intervals). Negative values mean the variant is worse than Proposed."),
+("p", "Because the headline model used a fixed regularisation strength (C = 1) without tuning, we asked whether a better-tuned allele-level baseline "
+      "would close the gap (exploratory, defined after the main results were seen). Re-running LR-A, LR-H and Proposed with C between 0.1 and 10 "
+      "left the ordering unchanged (Supplementary Table S4B). Under unseen-allele hold-out Proposed exceeded LR-A at every C (differences {{csens_NOVEL_Proposed_vs_LR-A_0.1_diff}} "
+      "at C = 0.1 to {{csens_NOVEL_Proposed_vs_LR-A_10_diff}} at C = 10). Under temporal hold-out the advantage shrank with weaker regularisation, from "
+      "{{csens_TEMPORAL_Proposed_vs_LR-A_0.1_diff}} at C = 0.1 to {{csens_TEMPORAL_Proposed_vs_LR-A_10_diff}} at C = 10. Compared with the "
+      "best-performing LR-A setting (C = 3 for temporal, C = 0.3 for unseen-allele hold-out), the Hodges–Lehmann differences of Proposed with "
+      "C = 1 were {{csens_TEMPORAL_Proposed_C1_vs_bestC_LR-A_3_hlci}} and {{csens_NOVEL_Proposed_C1_vs_bestC_LR-A_0.3_hlci}}. The temporal advantage over a tuned "
+      "allele-level model is thus about one percentage point."),
+
+("h2", "Isolates that carry unseen elements are less reliably classified and can be flagged"),
+("p", "Any test isolate carrying an allele-level element absent from the training set was flagged as novel. Under temporal "
+      "hold-out, {{triage_TEMPORAL_Proposed_workload}}% of test calls were flagged (n = {{h4_Proposed_nflag}} versus {{h4_Proposed_nunfl}} unflagged). "
+      "The Proposed model's error rate was {{h4_Proposed_errflag}}% for flagged isolates and {{h4_Proposed_errunfl}}% for unflagged ones "
+      "(Cochran–Mantel–Haenszel pooled odds ratio {{h4_Proposed_or}} stratified over {{h4_Proposed_strata}} pairs; the odds ratio was "
+      "heterogeneous across pairs, so we interpret it as an association and not as a constant effect; Supplementary Table S3B). For LR-A the corresponding error rates were "
+      "{{h4_LR-A_errflag}}% and {{h4_LR-A_errunfl}}%. Reviewing only the flagged isolates would cover {{triage_TEMPORAL_Proposed_workload}}% of calls "
+      "and contain {{triage_TEMPORAL_Proposed_capture}}% of the Proposed model's errors (a {{triage_TEMPORAL_Proposed_lift}}-fold enrichment). "
+      "Under unseen-allele hold-out the flag marked {{triage_NOVEL_Proposed_workload}}% of calls and {{triage_NOVEL_Proposed_capture}}% of the errors "
+      "({{triage_NOVEL_Proposed_lift}}-fold enrichment; Supplementary Table S8B)."),
+("p", "The flag also localises the benefit of the proposed encoding. Among unflagged isolates the Proposed model and LR-A made the same "
+      "errors at the same rate under unseen-allele hold-out ({{flagerr_NOVEL_Proposed_un}}% and {{flagerr_NOVEL_LR-A_un}}%), whereas among flagged isolates "
+      "the error rate was {{flagerr_NOVEL_Proposed_fl}}% for Proposed and {{flagerr_NOVEL_LR-A_fl}}% for LR-A. Sensitivity for carriers of withheld alleles "
+      "was {{carrier_recall_Proposed}} for Proposed, {{carrier_recall_LR-A}} for LR-A and {{carrier_recall_GBT-A}} for GBT-A. Classifying the errors of "
+      "the Proposed model (Fig. 5) (Supplementary Table S8A) shows that, under unseen-allele hold-out, {{taxfull_NOVEL_VME_carries_an_unseen_element}}% of errors were "
+      "missed resistance in isolates carrying an unseen element and {{taxfull_NOVEL_ME_carries_an_unseen_element}}% were false resistance calls in such isolates. Under "
+      "temporal hold-out the largest class ({{taxfull_TEMPORAL_ME_mechanism_present,_isolate_S}}%) was an isolate that carried a catalogue "
+      "mechanism for the drug yet tested susceptible, a genotype–phenotype discordance that no genotype-only model can resolve."),
+("fig", "fig6_novelty_flag_and_error_taxonomy.png", "Fig. 5",
+ "Unseen-element flag and error taxonomy. (A) Error rate of each model for isolates carrying an element unseen in training (flagged) "
+ "and other isolates, under temporal and unseen-allele hold-outs. (B) Composition of the Proposed model's errors. Errors are "
+ "pooled over all test isolates of the first model seed."),
+
+("h2", "Catalogue rules are more sensitive to unseen alleles but far less specific"),
+("p", "The pre-specified catalogue rule (R1: call resistant if the isolate carries any core AMRFinderPlus element annotated "
+      "for the drug) had a very major error rate of {{vme_R1_NOVEL}} under unseen-allele hold-out, lower than that of any learned model "
+      "(Proposed {{vme_Proposed_NOVEL}}), and recalled all carriers of withheld alleles by construction. This sensitivity came at a major error "
+      "rate of {{me_R1_NOVEL}} (Proposed {{me_Proposed_NOVEL}}). R1 flags intrinsic or near-ubiquitous elements, such as chromosomal "
+      "β-lactamases in <i>Acinetobacter</i> and <i>Pseudomonas</i> and efflux elements in <i>Klebsiella</i>, as resistance determinants. "
+      "A stronger rule baseline added after the main results were seen (R1b, which drops eligible alleles with low training positive "
+      "predictive value) narrowed but did not close the gap ({{ba_R1b_NOVEL}} balanced accuracy under unseen-allele hold-out "
+      "against {{ba_Proposed_NOVEL}}). Proposed exceeded R1b by {{h5_NOVEL_vs_R1b_hlci}} (unseen alleles; the lower limit is barely above zero) and "
+      "{{h5_TEMPORAL_vs_R1b_hlci}} (temporal). A rule calibrated on training data (R2) was much weaker ({{ba_R2_NOVEL}})."),
+
+("h2", "Where the gain concentrates"),
+("p", "The gain over LR-A was not uniform (Fig. 6). Under unseen-allele hold-out it was largest for <i>Salmonella</i> "
+      "({{spgain_NOVEL_Salmonella}}), <i>S. aureus</i> ({{spgain_NOVEL_Staphylococcus_aureus}}) and <i>E. coli</i>/<i>Shigella</i> "
+      "({{spgain_NOVEL_Escherichia_coli_Shigella}}), and smaller for <i>Acinetobacter</i> ({{spgain_NOVEL_Acinetobacter}}), <i>Klebsiella</i> "
+      "({{spgain_NOVEL_Klebsiella}}) and <i>P. aeruginosa</i> ({{spgain_NOVEL_Pseudomonas_aeruginosa}}; Supplementary Table S9). We did not test why; "
+      "intrinsic and chromosomal mechanisms, for which a gene hierarchy carries little information, may contribute more in the latter species. By drug class the mean gain was {{gainclass_NOVEL_aminoglycoside}} for aminoglycosides "
+      "({{gainclass_n_NOVEL_aminoglycoside}} pairs), {{gainclass_NOVEL_cephalosporin}} for cephalosporins ({{gainclass_n_NOVEL_cephalosporin}}), "
+      "{{gainclass_NOVEL_penicillin_betalactam}} for penicillins ({{gainclass_n_NOVEL_penicillin_betalactam}}), {{gainclass_NOVEL_folate_pathway}} for folate-pathway "
+      "inhibitors ({{gainclass_n_NOVEL_folate_pathway}}), {{gainclass_NOVEL_carbapenem}} for carbapenems ({{gainclass_n_NOVEL_carbapenem}}) "
+      "and {{gainclass_NOVEL_quinolone}} for quinolones ({{gainclass_n_NOVEL_quinolone}}). The larger values for macrolides, lincosamides "
+      "and phenicols rest on one or two pairs each and should not be over-interpreted."),
+("fig", "fig8_gain_by_species_and_drug_class.png", "Fig. 6",
+ "Gain in balanced accuracy of the Proposed model over LR-A by species and drug class, under unseen-allele (left) and temporal "
+ "(right) hold-out. Cells show the mean over species–drug pairs; numbers give the number of pairs."),
+
+("h2", "Robustness, cross-species and cross-programme transfer"),
+("p", "Perturbation experiments (Supplementary Table S5, Fig. S1) showed Proposed to be at least as accurate as LR-A in every "
+      "setting. Randomly removing 30% of the detected elements at test time, to simulate missed detections, cost all learned models about 0.10 balanced accuracy "
+      "(Proposed {{rob_element_dropout_GROUP_0.3_Proposed}} and LR-A {{rob_element_dropout_GROUP_0.3_LR-A}} under cluster-disjoint splits). With 10% of the "
+      "training data, Proposed retained {{rob_train_size_GROUP_0.1_Proposed}} (GROUP) and {{rob_train_size_TEMPORAL_0.1_Proposed}} (TEMPORAL) against "
+      "{{rob_train_size_GROUP_0.1_LR-A}} and {{rob_train_size_TEMPORAL_0.1_LR-A}} for LR-A. Flipping 10% of the training labels reduced temporal balanced accuracy to "
+      "{{rob_label_noise_TEMPORAL_0.1_Proposed}} (Proposed) and {{rob_label_noise_TEMPORAL_0.1_LR-A}} (LR-A)."),
+("p", "Two exploratory shifts (Fig. S2) went beyond what the hierarchy features were designed for. Holding out one surveillance bioproject at a time "
+      "({{rob_bioproject_BIOPROJECT_all_n}} pairs) gave {{rob_bioproject_BIOPROJECT_all_Proposed}} for Proposed against "
+      "{{rob_bioproject_BIOPROJECT_all_LR-A}} for LR-A and {{rob_bioproject_BIOPROJECT_all_R1}} for R1. Training on other species and testing "
+      "on a held-out species (leave-one-species-out; {{rob_loso_LOSO_all_n}} species–drug units) gave {{rob_loso_LOSO_all_Proposed}} for "
+      "Proposed, {{rob_loso_LOSO_all_LR-A}} for LR-A and {{rob_loso_LOSO_all_R1}} for the catalogue rule R1. Proposed thus improved on LR-A "
+      "(difference {{rob_loso_LOSO_all_diffLRA}}) but did not exceed R1 ({{rob_loso_LOSO_all_diffR1}}; adjusted p = {{rob_loso_LOSO_all_pbhR1}}), "
+      "consistent with an earlier benchmark in which a rule-based tool handled divergent genomes better than machine-learning methods [[hu2024]]."),
+("p", "Fitting Proposed ({{eff_Proposed_params}} parameters) took {{eff_Proposed_fit}} s on one CPU thread and "
+      "{{eff_Proposed_mem}} MB of additional memory (single 80/20 split of the <i>E. coli</i>–ampicillin pair), against {{eff_LR-A_fit}} s for LR-A, "
+      "{{eff_GBT-A_fit}} s for GBT-A, {{eff_RF-A_fit}} s for RF-A and {{eff_MLP-A_fit}} s for MLP-A (Supplementary Table S6)."),
+
+("h1", "DISCUSSION"),
+("p", "Random cross-validation hides the main weakness of allele-level resistance predictors. In our benchmark, logistic regression, "
+      "gradient-boosted trees, random forests and a small neural network all lost accuracy when tested on later isolates, and lost the most "
+      "when the test isolates carried alleles absent from training, mostly as missed resistance. Encoding each element together with its place in the "
+      "AMRFinderPlus hierarchy and its drug class let a linear model use what it had learned about the gene family and class, and reduced the loss, "
+      "most clearly under unseen-allele hold-out. Because the ablation shows that a model with no allele-level features performs as well under "
+      "shift, we conclude that the information in the hierarchy and class annotations, not the allele masking designed to promote its use, "
+      "is the main source of benefit. Masking contributed a small and consistent increment and is cheap, but it is not essential."),
+("p", "This is the mechanism one would expect. A new variant inherits the family-level and class-level evidence that the training data hold for its relatives, "
+      "whereas an allele-level indicator for it has no training signal. The size of the gain is consistent with this explanation: it was concentrated in "
+      "isolates carrying unseen elements and absent among the others, it was largest in <i>Salmonella</i>, <i>S. aureus</i> and <i>E. coli</i>/<i>Shigella</i> and smallest in <i>Acinetobacter</i>, <i>Klebsiella</i> and "
+      "<i>P. aeruginosa</i>. These patterns are descriptive and we did not test the mechanism directly. In particular, hierarchy features can only help for elements that are in the catalogue; a resistance gene that AMRFinderPlus "
+      "does not know cannot be encoded, and the catalogue annotations themselves encode curators' decisions."),
+("p", "Our results complement, and do not replace, catalogue-based and rule-based prediction. The rule R1 had the lowest "
+      "very major error rate for unseen alleles and the best cross-species transfer, but it paid for this with many false resistance calls. The hierarchy "
+      "model sits between the two: it retains most of the recall of the rule for carriers of unseen alleles ({{carrier_recall_Proposed}} versus 1.00 "
+      "by construction) at a major error rate ({{me_Proposed_NOVEL}}) close to that of LR-A. We caution that this recall was measured for "
+      "alleles that match the drug's a-priori mechanism, by design the hardest case for an allele-level model and the one in which hierarchy "
+      "features should help most. The unseen-allele gain should therefore be read as an upper-range estimate for catalogue-matched alleles, and the "
+      "temporal gain over a tuned allele-level model, about one percentage point, as the more typical effect in routine surveillance."),
+("p", "The unseen-element flag is a practical by-product. It needs no extra model, and error rates were several-fold higher in "
+      "flagged isolates, which could direct confirmatory phenotypic testing. It is not a calibrated uncertainty estimate, and we did not compare it with "
+      "conformal or other confidence-based approaches [[indadiaz2026]]. The flagged subset is large under temporal shift ({{triage_TEMPORAL_Proposed_workload}}% of calls), and "
+      "the flag captured only {{triage_TEMPORAL_Proposed_capture}}% of errors, because many errors involve known mechanisms and phenotype–genotype discordance."),
+("h2", "Limitations"),
+("p", "(i) Collection year is confounded with surveillance programme and sequencing practice, so the temporal split measures a mixture of "
+      "temporal and programme shift; a leave-one-bioproject-out analysis is reported but is exploratory. (ii) Phenotypes are laboratory-reported "
+      "calls obtained with heterogeneous methods and breakpoints, and the AMRFinderPlus versions that produced the genotypes differ between isolates. (iii) Unseen alleles were "
+      "simulated by withholding catalogue-matched alleles, not by sequencing a new cohort; the sampling of candidate alleles (carried by 5–10% of "
+      "isolates) is a design choice, and the results may not carry over to very rare or entirely novel genes. (iv) Pairs sharing a species are not "
+      "independent; we therefore report clustered intervals and mixed-model and one-pair-per-class sensitivity analyses, and the temporal comparison "
+      "with LR-A is not robust to the latter. (v) Hyper-parameters were fixed in advance and not tuned; a tuned model or a different learner could narrow the gaps, as the "
+      "sensitivity to C suggests for temporal hold-out. (vi) Several analyses (R1b, regularisation sensitivity, mixed model, error analysis, "
+      "robustness) were added after inspecting the main results and are labelled exploratory. (vii) The analysis is retrospective and binary, with "
+      "intermediate categories excluded, and uses public surveillance data from eight bacterial groups. It is not a clinical validation, and no "
+      "independent external data set was available beyond the held-out bioprojects. (viii) About 3–5% of calls are irreducibly ambiguous given the "
+      "detected genotype alone (Results), so absolute accuracy has a ceiling that depends on the data set."),
+("h2", "Conclusion"),
+("p", "Genome-based resistance predictors should be evaluated under the shifts they will meet, namely time, lineage and new alleles, and not only under random "
+      "splits. A hierarchy-aware encoding of resistance elements is a simple, cheap and interpretable way to reduce the loss under these shifts, with no cost on familiar "
+      "data, and the isolates at greatest risk of misclassification can be identified from the genotype alone. Catalogue rules remain a "
+      "useful complement when sensitivity to new alleles or transfer to a new species is the priority."),
+
+("h1", "MATERIALS AND METHODS"),
+("h2", "Study design and pre-specification"),
+("p", "The hypotheses, data inclusion rule, splits, models, metrics and statistical tests were written into a protocol "
+      "(experiments/PROTOCOL.md in the code package) and committed before any model was evaluated. Every later change, "
+      "including debugging runs whose output was seen and analyses added after the main results, is recorded in a "
+      "deviations log (experiments/DEVIATIONS.md). The confirmatory family comprises two hypotheses (H1, unseen-allele hold-out; H2, temporal "
+      "hold-out), each tested for Proposed against LR-A, GBT-A and R1 (six tests, Holm-corrected). Equivalence on familiar data (H3), the "
+      "association between the novelty flag and error (H4), the comparison with catalogue rules (H5), the ablation and the robustness experiments are "
+      "exploratory."),
+("h2", "Data"),
+("p", "We downloaded the NCBI Pathogen Detection AMR metadata files (latest_snps; retrieved 2026-12-15) for <i>Escherichia coli</i>/<i>Shigella</i>, "
+      "<i>Salmonella</i>, <i>Klebsiella</i>, <i>Campylobacter</i>, <i>Staphylococcus aureus</i>, <i>Pseudomonas aeruginosa</i>, <i>Acinetobacter</i> and "
+      "<i>Neisseria gonorrhoeae</i> together with the AMRFinderPlus database release 2026-10-29.1 reference files. Genotype tokens come from "
+      "the AMR_genotypes field and phenotypes from the AST_phenotypes field. Resistant calls were coded 1 and susceptible calls 0; intermediate, "
+      "susceptible-dose-dependent and non-categorical calls were excluded, and drugs with conflicting repeated calls for an isolate were dropped. "
+      "Duplicate assemblies and BioSamples were collapsed to one record. A species–drug pair was eligible if it had at least 400 labelled isolates "
+      "and at least 50 in the minority class; this rule was fixed before any model was run and yielded {{n_pairs}} pairs. The Pathogen Detection "
+      "SNP cluster of each isolate defined its leakage group; isolates without a cluster were singleton groups. A compressed snapshot of the "
+      "raw extracts is part of the code package so that all results can be re-derived from identical input."),
+("h2", "Multi-resolution features"),
+("p", "Each token in the genotype list is an AMRFinderPlus element (acquired gene, point mutation, partial or internal-stop hit). For each token "
+      "we generated features at three levels. The allele level (A) is the exact token with its status. The hierarchy level (H) contains the ancestors of "
+      "the element in the AMRFinderPlus reference gene hierarchy (for example CTX-M-15, CTX-M, class A β-lactamase) and, for point mutations, the "
+      "residue site (such as <i>gyrA</i> codon 83) and the gene. The attribute level (K) contains the class and subclass annotations of the "
+      "catalogue (for example CEPHALOSPORIN and BETA-LACTAM). Partial hits use separate namespaces at levels H and K, so that a truncated element is "
+      "not confounded with an intact one. Feature vocabularies were fit on the training fold only. Elements absent from training were dropped at test time, "
+      "which mimics a deployed model."),
+("h2", "Models"),
+("p", "The proposed model is a logistic regression (L2, C = 1, balanced class weights) on A + H + K features trained with allele masking. "
+      "The training set is replicated five times (one clean copy and four copies), each non-zero allele-level entry of a copy is zeroed with probability p = 0.3, "
+      "hierarchy and class entries are kept, and each copy receives a sample weight of 1/5 so that the effective regularisation matches LR-A. "
+      "The aim is to force the classifier to place weight on the shared H and K features instead of on single alleles; the construction follows the "
+      "logic of dropout [[srivastava2014]] applied to the input features. Comparators were: R1, a catalogue rule with an a-priori drug-to-mechanism table "
+      "(an isolate is resistant if it carries a core AMRFinderPlus element annotated with a subclass mapped to the drug); R2, a rule whose "
+      "tokens are kept if their training positive predictive value is ≥0.5 and support ≥5; LR-A (logistic regression on A); random forest "
+      "(RF-A; 200 trees); LightGBM [[ke2017]] (GBT-A; 200 trees, 15 leaves, learning rate 0.05); a one-hidden-layer network (MLP-A; 64 units, dropout 0.2, 40 epochs; PyTorch [[paszke2019]]); LR-H (H + K only); and GBT-MR (LightGBM on A + H + K). "
+      "Logistic regression used scikit-learn [[pedregosa2011]]. Table 2 lists all models and feature sets. The decision threshold was 0.5 for every probabilistic "
+      "model. Ablation variants and the exploratory baseline R1b are defined in the Supplement."),
+("table", "table2"),
+("h2", "Evaluation regimes"),
+("p", "RAND is five-fold stratified cross-validation. GROUP is five-fold stratified group cross-validation with SNP-cluster groups, repeated twice with different "
+      "seeds, so that no cluster appears in both training and test. TEMPORAL trains on isolates collected up to a cutoff year and tests on later isolates; the "
+      "cutoff is the year at which the cumulative share of the pair's isolates is closest to 0.70, and a pair is retained if the test set holds at least 30 isolates, "
+      "with at least 10 in the minority class. NOVEL is a controlled unseen-allele hold-out. For each pair, candidate alleles are core elements whose catalogue subclass "
+      "matches the drug's a-priori mechanism table and that are carried by 5–10% of the pair's isolates; 30% of the candidates (at least two) are withheld, and all isolates "
+      "that carry a withheld allele are assigned to the test set together with 20% of the remaining isolates, so that the training set holds no withheld allele. "
+      "Eight seeds were drawn for each pair, and draws with fewer than 10 minority isolates in the test set were skipped. In the exploratory BIOPROJECT "
+      "regime, bioprojects holding at least 10% of a species' labelled isolates were held out one at a time. In the exploratory leave-one-species-out (LOSO) "
+      "regime, for drugs with qualifying pairs in at least three species, one species was held out and the others pooled, with species indicators removed. Test isolates "
+      "that carry at least one allele-level element absent from the training fold were flagged as novel."),
+("h2", "Metrics"),
+("p", "The primary metric is balanced accuracy, the mean of sensitivity and specificity [[brodersen2010]], with resistance as the positive class. Secondary metrics were the Matthews "
+      "correlation coefficient [[chicco2020]], macro-F1, area under the ROC and precision–recall curves, the Brier score, and the 10-bin expected calibration "
+      "error [[guo2017]]. Following the usual convention for susceptibility testing, the very major error rate (VME) is the share of resistant isolates predicted susceptible and "
+      "the major error rate (ME) is the share of susceptible isolates predicted resistant. The unit of analysis is the species–drug pair, with metrics "
+      "averaged over seeds and splits. Reported intervals for means are 95% intervals from a two-stage bootstrap that resamples species and then pairs within species "
+      "[[cameron2008]]."),
+("h2", "Statistical analysis"),
+("p", "Paired comparisons used the two-sided Wilcoxon signed-rank test [[wilcoxon1945]], the matched-pairs rank-biserial correlation as effect size [[kerby2014]], and the Hodges–Lehmann median "
+      "difference [[hodges1963]] with a 10,000-resample species-clustered bootstrap interval. The six confirmatory p-values were Holm-adjusted [[holm1979]]; exploratory p-values were adjusted by "
+      "the Benjamini–Hochberg procedure [[benjamini1995]] within each family. Sensitivity analyses retained one pair per species and drug class (classes defined a priori in "
+      "config/drug_classes.yaml) and fitted a linear mixed model with a species random intercept. Equivalence on familiar data (H3) used two one-sided tests [[schuirmann1987]] with a margin of ±0.02 balanced "
+      "accuracy. The association between the novelty flag and error (H4) was assessed with the Cochran–Mantel–Haenszel test [[mantel1959]] stratified by pair, with a Breslow–Day test for heterogeneity. "
+      "Individual pairs were compared with the exact McNemar test [[mcnemar1947]] on pooled out-of-fold predictions. Error classes were assigned in a fixed priority order: flagged "
+      "isolates first, then isolates for which the catalogue rule R1 predicts resistance, then the rest."),
+("h2", "Robustness, efficiency and leakage audit"),
+("p", "Robustness experiments, under GROUP and TEMPORAL splits, randomly flipped 5% or 10% of training labels, removed 10% or 30% of the detected elements at test time, trained on 10%, 25% or 50% of the training data, "
+      "or down-sampled the minority class to 50% or 20%. They covered R1, LR-A, GBT-A and Proposed. The leakage audit counted, for each regime, the share of test "
+      "isolates with a same-cluster isolate in the training set and the share with an identical allele-level genotype vector, and the agreement in phenotype between "
+      "such pairs. Fit times and memory were measured on one thread for one pair (<i>E. coli</i>, ampicillin)."),
+("h2", "Software and reproducibility"),
+("p", "All results were produced by a single entry point (run_all.py, with quick and full modes) on a 4-core CPU with Python 3.13 (package versions are "
+      "pinned in requirements.txt). Random seeds are fixed in the configuration. Every number reported in this paper is read from a machine-generated result file, "
+      "and a claim-to-source map is part of the supplement."),
+("h1", "DATA AND CODE AVAILABILITY"),
+("p", "The input data are public NCBI Pathogen Detection and AMRFinderPlus files; the compressed snapshot used here, all source code, configuration, protocol and "
+      "deviations log, unit tests, raw per-split results, statistics and figures are provided in the submission package. A public repository with a persistent identifier "
+      "will be created before publication [authors to complete]."),
+("h1", "ETHICS, FUNDING AND COMPETING INTERESTS"),
+("p", "This study used only publicly available, de-identified surveillance metadata. [Funding, competing-interest and author-contribution statements to be completed by the authors.]"),
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+TABLE_CAPTIONS = {
+    "table1": "Data set. Species groups, isolates, species–drug pairs satisfying the inclusion rule, and labelled phenotype calls.",
+    "table2": "Models compared and the feature levels they use (A, allele; H, hierarchy; K, class and subclass).",
+    "table3": "Balanced accuracy by evaluation regime (mean over species–drug pairs; 95% species-clustered bootstrap interval). "
+              "Bold marks the best model in each regime.",
+    "table4": "Pre-specified confirmatory comparisons of the Proposed model against each comparator (Holm adjustment within the family of six; "
+              "HL, Hodges–Lehmann median paired difference in balanced accuracy with 95% species-clustered bootstrap interval; W/T/L, pairs in which Proposed "
+              "was better, tied or worse).",
+    "table5": "Ablation. Mean balanced accuracy over pairs (95% species-clustered interval) for each variant.",
+}

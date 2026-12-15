@@ -6,7 +6,13 @@ CODE = pathlib.Path(__file__).resolve().parents[2] / "code"; RES = CODE.parent /
 sys.path.insert(0, str(CODE))
 V, SRC = {}, {}
 
+def s3(x):
+    """Signed 3-decimal format; switches to 4 decimals when a non-zero value would print as +0.000 / -0.000."""
+    t = f"{x:+.3f}"
+    return f"{x:+.4f}" if t in ("+0.000", "-0.000") and x != 0 else t
+
 def put(k, val, src, fmt="{:.3f}"):
+    if fmt == "{:+.3f}" and isinstance(val, (float, np.floating)): V[k] = s3(float(val)); SRC[k] = src; return
     V[k] = fmt.format(val) if isinstance(val, (float, np.floating, int, np.integer)) and fmt else str(val); SRC[k] = src
 
 def ci(lo, hi, nd=3): return f"{lo:.{nd}f} to {hi:.{nd}f}"
@@ -62,7 +68,7 @@ def build():
                        ("wins", "{}"), ("ties", "{}"), ("losses", "{}"), ("rank_biserial", "{:.2f}")]:
             put(f"{k}_{f_}", r[f_], "results/statistics.json:confirmatory", fm)
         V[f"{k}_p"] = p_fmt(r["wilcoxon_p"]); V[f"{k}_holm"] = p_fmt(r["wilcoxon_p_holm"]); SRC[f"{k}_p"] = SRC[f"{k}_holm"] = "results/statistics.json:confirmatory"
-        V[f"{k}_hlci"] = f"{r['hl']:+.3f}, 95% CI {r['hl_lo']:+.3f} to {r['hl_hi']:+.3f}"; SRC[f"{k}_hlci"] = "statistics.json:confirmatory"
+        V[f"{k}_hlci"] = f"{s3(r['hl'])}, 95% CI {s3(r['hl_lo'])} to {s3(r['hl_hi'])}"; SRC[f"{k}_hlci"] = "statistics.json:confirmatory"
     for r in S["confirmatory_one_pair_per_class"]:
         k = f"sens_{r['split']}_{r['comparator']}"
         for f_, fm in [("n", "{}"), ("mean_diff", "{:+.3f}"), ("hl", "{:+.3f}"), ("hl_lo", "{:+.3f}"), ("hl_hi", "{:+.3f}")]:
@@ -70,7 +76,7 @@ def build():
         V[f"{k}_holm"] = p_fmt(r["wilcoxon_p_holm"]); SRC[f"{k}_holm"] = "statistics.json:confirmatory_one_pair_per_class"
     for r in S["mixed_effects_sensitivity"]:
         k = f"mixed_{r['split']}_{r['comparator']}"
-        V[k] = f"{r['estimate']:+.3f} (95% CI {r['lo']:+.3f} to {r['hi']:+.3f})"; SRC[k] = "statistics.json:mixed_effects_sensitivity"
+        V[k] = f"{s3(r['estimate'])} (95% CI {s3(r['lo'])} to {s3(r['hi'])})"; SRC[k] = "statistics.json:mixed_effects_sensitivity"
     for r in S["H3_equivalence"]:
         k = f"h3_{r['split']}"
         put(k + "_diff", r["mean_diff"], "statistics.json:H3_equivalence", "{:+.4f}"); V[k + "_hlci"] = f"{r['hl']:+.4f}, 95% CI {r['hl_lo']:+.4f} to {r['hl_hi']:+.4f}"; SRC[k + "_hlci"] = "statistics.json:H3_equivalence"
@@ -108,7 +114,7 @@ def build():
     # ---- C sensitivity
     for r in S["C_sensitivity"]:
         k = f"csens_{r['split']}_{r['kind']}_{r['C']:g}"
-        put(k + "_diff", r["mean_diff"], "statistics.json:C_sensitivity", "{:+.3f}"); V[k + "_hlci"] = f"{r['hl']:+.3f} (95% CI {r['hl_lo']:+.3f} to {r['hl_hi']:+.3f})"; SRC[k + "_hlci"] = "statistics.json:C_sensitivity"
+        put(k + "_diff", r["mean_diff"], "statistics.json:C_sensitivity", "{:+.3f}"); V[k + "_hlci"] = f"{s3(r['hl'])} (95% CI {s3(r['hl_lo'])} to {s3(r['hl_hi'])})"; SRC[k + "_hlci"] = "statistics.json:C_sensitivity"
     # ---- per species
     ps = pd.DataFrame(S["per_species_gain_vs_LR-A"])
     for s_ in ["NOVEL", "TEMPORAL"]:
@@ -123,7 +129,7 @@ def build():
         for kk in ["vs_R1", "vs_R1b", "vs_R2", "vs_best"]:
             r = v.get(kk)
             if r:
-                V[f"h5_{sp_}_{kk}"] = f"{r['mean_diff']:+.3f}"; V[f"h5_{sp_}_{kk}_hlci"] = f"{r['hl']:+.3f} (95% CI {r['hl_lo']:+.3f} to {r['hl_hi']:+.3f})"; V[f"h5_{sp_}_{kk}_wtl"] = f"{r['wins']}/{r['ties']}/{r['losses']}"
+                V[f"h5_{sp_}_{kk}"] = f"{s3(r['mean_diff'])}"; V[f"h5_{sp_}_{kk}_hlci"] = f"{s3(r['hl'])} (95% CI {s3(r['hl_lo'])} to {s3(r['hl_hi'])})"; V[f"h5_{sp_}_{kk}_wtl"] = f"{r['wins']}/{r['ties']}/{r['losses']}"
                 SRC[f"h5_{sp_}_{kk}"] = SRC[f"h5_{sp_}_{kk}_hlci"] = SRC[f"h5_{sp_}_{kk}_wtl"] = "statistics.json:H5_descriptive"
     for r in S["mcnemar_summary"]:
         k = f"mcn_{r['split']}_{r['comparator']}"

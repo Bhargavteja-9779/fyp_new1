@@ -14,8 +14,8 @@ STYLE = {
     "R1": ("#666666", "D"), "R1b": ("#4d4d4d", "d"), "R2": ("#9a9a9a", "v"), "RF-A": ("#b5b5b5", "P"), "MLP-A": ("#8c8c8c", "X"),
     "LR-H": ("#6aa7ea", "h"), "GBT-MR": ("#5fd0b8", "<"),
 }
-LABEL = {"R1": "R1 catalogue rule", "R1b": "R1b rule + training filter (post hoc)", "R2": "R2 learned rule", "LR-A": "LR-A (alleles)", "RF-A": "RF-A", "GBT-A": "GBT-A (alleles)",
-         "MLP-A": "MLP-A", "LR-H": "LR-H (no alleles)", "GBT-MR": "GBT multi-resolution", "Proposed": "Proposed"}
+LABEL = {"R1": "R1 catalogue rule", "R1b": "R1b catalogue rule (post hoc)", "R2": "R2 calibrated rule", "LR-A": "LR-A (alleles)", "RF-A": "RF-A", "GBT-A": "GBT-A (alleles)",
+         "MLP-A": "MLP-A", "LR-H": "LR-H (no alleles)", "GBT-MR": "GBT-MR (A+H+K)", "Proposed": "Proposed"}
 ORDER = ["R1", "R1b", "R2", "LR-A", "RF-A", "GBT-A", "MLP-A", "LR-H", "GBT-MR", "Proposed"]
 SPECIES_NAME = {"Escherichia_coli_Shigella": "E. coli/Shigella", "Salmonella": "Salmonella", "Klebsiella": "Klebsiella", "Campylobacter": "Campylobacter",
                 "Staphylococcus_aureus": "S. aureus", "Pseudomonas_aeruginosa": "P. aeruginosa", "Acinetobacter": "Acinetobacter", "Neisseria_gonorrhoeae": "N. gonorrhoeae"}
@@ -71,7 +71,8 @@ def fig_main(summ, fdir):
             r = d.loc[m]; c, mk = STYLE[m]
             ax.errorbar(r["mean"], yi, xerr=[[r["mean"] - r.lo], [r.hi - r["mean"]]], fmt=mk, color=c, ms=5 if m != "Proposed" else 6.5, mec="white", mew=0.8,
                         elinewidth=1.4, capsize=0, zorder=3 if m == "Proposed" else 2)
-        ax.set_title("abcd"[SPLITS.index(s)] + "  " + SPLIT_NAME[s].replace(" ", "\n", 1), fontsize=8, color=INK, loc="left", fontweight="bold"); ax.grid(axis="x"); ax.set_xlabel("Balanced accuracy")
+        ax.set_title("abcd"[SPLITS.index(s)] + "  " + {"RAND": "Random\n5-fold", "GROUP": "Cluster-\ndisjoint", "TEMPORAL": "Temporal\nhold-out", "NOVEL": "Unseen-allele\nhold-out"}[s],
+                     fontsize=8, color=INK, loc="left", fontweight="bold"); ax.grid(axis="x"); ax.set_xlabel("Balanced accuracy")
         lo = np.nanmin(d.lo) if len(d) else 0.7; ax.set_xlim(max(0.5, np.floor(lo * 50) / 50 - 0.02), 1.0)
     axes[0].set_yticks(range(len(models))); axes[0].set_yticklabels([LABEL[m] for m in models]); axes[0].invert_yaxis()
     fig.suptitle("Mean over species-drug pairs, 95% species-clustered bootstrap CI", fontsize=7.5, color=INK2, y=0.02, va="top")
@@ -80,7 +81,7 @@ def fig_main(summ, fdir):
 # ------------------------------------------------------------------------------------------------ Fig 3
 def fig_paired(df, S, fdir):
     from ..statistics.analyze import pair_table
-    comps = [("LR-A", "LR-A (alleles)"), ("R1", "R1 catalogue rule")]
+    comps = [("LR-A", "LR-A"), ("R1", "R1")]
     fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.0), sharey="row")
     for ri, (comp, cname) in enumerate(comps):
         for ci, s in enumerate(["NOVEL", "TEMPORAL"]):
@@ -96,8 +97,8 @@ def fig_paired(df, S, fdir):
             rec = [r for r in S["confirmatory"] if r["split"] == s and r["comparator"] == comp]
             sub = ""
             if rec:
-                r = rec[0]; sub = f"\nn = {r['n']} pairs; Hodges–Lehmann Δ = {r['hl']:+.3f} (95% CI {r['hl_lo']:+.3f} to {r['hl_hi']:+.3f})" if r.get("hl") is not None else f"\nn = {r['n']} pairs"
-            ax.set_title(f"{SPLIT_NAME[s]}: Proposed − {cname}" + sub, fontsize=7.5)
+                r = rec[0]; sub = f"\nn = {r['n']} pairs; HL {r['hl']:+.3f} ({r['hl_lo']:+.3f} to {r['hl_hi']:+.3f})" if r.get("hl") is not None else f"\nn = {r['n']} pairs"
+            ax.set_title(f"{'Unseen-allele' if s == 'NOVEL' else 'Temporal'}: Proposed − {comp}" + sub, fontsize=7, loc="right")
             if ci == 0: ax.set_ylabel("Δ balanced accuracy (per pair)")
             _panel_letter(ax, "abcd"[ri * 2 + ci])
     fig.tight_layout(); _save(fig, fdir, "fig3_paired_differences")

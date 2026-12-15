@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""Build Final_Manuscript.docx (+ claim_evidence_map.csv) and Supplementary_Material.docx from the result files.
+
+Every {{key}} in manuscript_text.py is resolved from collect_numbers.build(); an unknown key aborts the build.
+Run:  python manuscript/build/build_manuscript.py
+"""
+import csv, json, math, pathlib, re, sys
+HERE = pathlib.Path(__file__).resolve().parent
+TJS = HERE.parents[1]
+sys.path.insert(0, str(HERE)); sys.path.insert(0, str(TJS / "supplementary" / "citations"))
+import pandas as pd
+from collect_numbers import build
+from docx_render import Doc, add_runs
+import manuscript_text as MT
+import build_refs
+
+FIG, TAB, RES = TJS / "figures", TJS / "tables", TJS / "results"
+V, SRC = build()
+REFJ = json.load(open(TJS / "supplementary/citations/references_verified.json"))
+CLAIMS, MISSING = [], set()
+CITE_ORDER = []
+
+# ---------------------------------------------------------------- templating
+def fill(text, where):
+    def sub(m):
+        k = m.group(1)
+        if k not in V:
+            MISSING.add(k); return "??" + k + "??"
+        CLAIMS.append(dict(section=where, context=text[:70].replace("\n", " "), key=k, value=V[k], source=SRC.get(k, "")))
+        return re.sub(r"(?<![\w.])-(?=\d)", "−", V[k])
+    return re.sub(r"\{\{([^}]+)\}\}", sub, text)
+
+def cite_key_text(k):
+    return k
+
+def number_cites(text):
+    """[[a,b]] -> (n1, n2) in order of first appearance (ASM-style numbered parentheses)."""
+    def sub(m):
+        keys = [x.strip() for x in m.group(1).split(",")]
+        nums = []
+        for k in keys:
+            if k not in REFJ["doi"] and k not in REFJ["no_doi_openalex_confirmed"]:
+                MISSING.add("REF:" + k); nums.append(0); continue
+            if k not in CITE_ORDER: CITE_ORDER.append(k)
+            nums.append(CITE_ORDER.index(k) + 1)
+        nums = sorted(set(nums)); out = []; i = 0
+        while i < len(nums):
+            j = i
+            while j + 1 < len(nums) and nums[j + 1] == nums[j] + 1: j += 1
+            out.append(f"{nums[i]}–{nums[j]}" if j - i >= 2 else ", ".join(str(n) for n in nums[i:j + 1])); i = j + 1
+        return "(" + ", ".join(out) + ")"
+    return re.sub(r"\[\[([^\]]+)\]\]", sub, text)
+
+def prep(text, where):
+    return number_cites(fill(text, where))
+
+def words(t):
+    return len(re.sub(r"<[^>]+>", "", t).split())
+
+# ---------------------------------------------------------------- tables
+DISPLAY = {"R1": "R1 catalogue rule", "R1b": "R1b catalogue rule (post hoc)", "R2": "R2 calibrated rule", "LR-A": "LR-A", "RF-A": "RF-A", "GBT-A": "GBT-A",
+           "MLP-A": "MLP-A", "LR-H": "LR-H", "GBT-MR": "GBT-MR", "Proposed": "Proposed"}
+
+def pnum(x):
+    x = float(x)
+    if x < 1e-4: return "<0.0001"
+    return f"{x:.4f}" if x < 0.01 else f"{x:.3f}"
+
+def table1():
+    d = pd.read_csv(TAB / "table1_dataset.csv")
+    rows = []
+    for _, r in d.iterrows():
+        if r["Species"] == "Total":
+            rows.append(["Total", f"{int(r['Isolates']):,}", f"{int(r['Pairs'])}", f"{int(r['Labelled_calls']):,}", "", "", ""]); continue
+        sp = r["Species"].replace("Escherichia coli Shigella", "<i>E. coli</i>/<i>Shigella</i>").replace("Pseudomonas aeruginosa", "<i>P. aeruginosa</i>") \
+            .replace("Staphylococcus aureus", "<i>S. aureus</i>").replace("Neisseria gonorrhoeae", "<i>N. gonorrhoeae</i>")
+        if sp in ("Klebsiella", "Salmonella", "Acinetobacter", "Campylobacter"): sp = f"<i>{sp}</i>"
+        rows.append([sp, f"{int(r['Isolates']):,}", f"{int(r['Pairs'])}", f"{int(r['Labelled_calls']):,}", f"{r['Resistant_fraction']:.3f}",
+                     f"{int(r['Year_median'])} ({int(r['Year_min'])}–{int(r['Year_max'])})", f"{r['Frac_in_SNP_cluster']:.2f}"])
+    return ["Species group", "Isolates", "Pairs", "Labelled calls", "Resistant fraction", "Median year (range)", "In SNP cluster"], rows, [1.45, 0.75, 0.5, 0.85, 0.85, 1.25, 0.85], \
+        ["l", "r", "r", "r", "r", "c", "r"]
+
+def table2():
+    hdr = ["Model", "Type", "Features", "Settings"]
+    rows = [["R1", "Catalogue rule", "Core elements", "A-priori drug-to-mechanism table; no training"],
+            ["R1b (post hoc)", "Catalogue rule", "Core elements", "R1 plus removal of eligible alleles with training PPV < 0.5"],
+            ["R2", "Calibrated rule", "Class tokens", "Tokens kept if training PPV ≥ 0.5 and support ≥ 5"],
+            ["LR-A", "Logistic regression", "A", "L2, C = 1, balanced weights"],
+            ["RF-A", "Random forest", "A", "200 trees, balanced subsample"],
+            ["GBT-A", "LightGBM", "A", "200 trees, 15 leaves, learning rate 0.05"],
+            ["MLP-A", "Neural network", "A", "64 hidden units, dropout 0.2, 40 epochs"],
+            ["LR-H", "Logistic regression", "H + K", "As LR-A, no allele-level feature"],
+            ["GBT-MR", "LightGBM", "A + H + K", "As GBT-A"],
+            ["Proposed", "Logistic regression with allele masking", "A + H + K", "5 copies of training set, p = 0.3, weight 1/5, C = 1"]]
+    return hdr, rows, [1.05, 1.6, 0.85, 3.0], ["l", "l", "l", "l"]
+
+def table3():
+    d = pd.read_csv(TAB / "table2_main_balanced_accuracy.csv")
+    cols = [c for c in d.columns if c.startswith("BA ")]
+    best = {c: max(range(len(d)), key=lambda i: float(d[c].iloc[i].split()[0])) for c in cols}
+    rows = []
+    for i, r in d.iterrows():
+        row = [DISPLAY.get(r["Model"], r["Model"])]
+        for c in cols:
+            v = r[c].replace("-", "–"); row.append(f"<b>{v}</b>" if best[c] == i else v)
+        rows.append(row)
+    return ["Model", "Random", "Cluster-disjoint", "Temporal", "Unseen allele"], rows, [1.7, 1.2, 1.2, 1.2, 1.2], ["l", "c", "c", "c", "c"]
+
+def table4():
+    d = pd.read_csv(TAB / "table3_confirmatory.csv")
+    rows = []
+    for _, r in d.iterrows():
+        comp = r["Comparison"].replace("Proposed vs ", "")
+        rows.append([r["Hypothesis"], r["Regime"].title() if r["Regime"] != "NOVEL" else "Unseen allele", comp, str(int(r["Pairs"])), f"{r['Mean BA (Proposed)']:.3f}",
+                     f"{r['Mean BA (comparator)']:.3f}", f"{r['HL diff']:+.3f}", r["HL 95% CI"].replace(" to ", " to ").replace("-", "−"), r["Wins/Ties/Losses"], pnum(r["p (Holm)"])])
+    return ["Hyp.", "Regime", "Comparator", "Pairs", "BA Proposed", "BA comp.", "HL diff.", "HL 95% CI", "W/T/L", "p (Holm)"], rows, \
+        [0.4, 0.8, 0.75, 0.45, 0.65, 0.6, 0.6, 0.95, 0.7, 0.6], ["l", "l", "l", "r", "r", "r", "r", "c", "c", "r"]
+
+def table5():
+    d = pd.read_csv(TAB / "table4_ablation.csv")
+    rows = [[r["Variant"]] + [str(r[c]).replace("-", "–") for c in ("BA GROUP", "BA TEMPORAL", "BA NOVEL")] for _, r in d.iterrows()]
+    return ["Variant", "Cluster-disjoint", "Temporal", "Unseen allele"], rows, [2.3, 1.4, 1.4, 1.4], ["l", "c", "c", "c"]
+
+TABLES = {"table1": table1, "table2": table2, "table3": table3, "table4": table4, "table5": table5}
+TABLE_LABEL = {"table1": "Table 1", "table2": "Table 2", "table3": "Table 3", "table4": "Table 4", "table5": "Table 5"}
+
+# ---------------------------------------------------------------- references
+def ref_string(k):
+    if k in REFJ["doi"]:
+        return build_refs.fmt(k)
+    return REFJ["no_doi_openalex_confirmed"][k]
+
+# ---------------------------------------------------------------- main document
+def build_main(out):
+    d = Doc(line_numbers=True, body_size=11, line_spacing=1.3)
+    d.title(MT.TITLE)
+    d.para("[Author names, affiliations and corresponding-author details to be completed by the submitting author]", italic=True, size=10)
+    d.para("<b>Running title:</b> " + MT.RUNNING_TITLE, size=10, space_after=2)
+    d.para("<b>Keywords:</b> " + MT.KEYWORDS, size=10)
+    ab = prep(MT.ABSTRACT, "Abstract"); im = prep(MT.IMPORTANCE, "Importance")
+    wc_ab, wc_im = words(ab), words(im)
+    d.h1("ABSTRACT"); d.para(ab, align="justify")
+    d.h1("IMPORTANCE"); d.para(im, align="justify")
+    sec = "Introduction"; fig_seen, tab_seen = [], []
+    for blk in MT.BODY:
+        kind = blk[0]
+        if kind == "h1":
+            sec = blk[1]; d.h1(fill(blk[1], sec))
+        elif kind == "h2":
+            sec = sec.split(" / ")[0] + " / " + blk[1]; d.h2(fill(blk[1], sec))
+        elif kind == "p":
+            d.para(prep(blk[1], sec), align="justify")
+        elif kind == "fig":
+            _, fn, label, cap = blk
+            d.figure(FIG / fn, prep(cap, sec), label=label); fig_seen.append(label)
+        elif kind == "table":
+            hdr, rows, w, al = TABLES[blk[1]]()
+            d.table(hdr, rows, caption=prep(MT.TABLE_CAPTIONS[blk[1]], sec), label=TABLE_LABEL[blk[1]], col_widths=w, align=al,
+                    font_size=8 if blk[1] == "table4" else 8.5, bold_last_row=(blk[1] == "table1")); tab_seen.append(blk[1])
+    d.h1("REFERENCES")
+    for i, k in enumerate(CITE_ORDER, 1):
+        p = d.para(f"{i}. " + ref_string(k), size=9.5, space_after=2)
+        p.paragraph_format.left_indent = __import__("docx").shared.Inches(0.3); p.paragraph_format.first_line_indent = -__import__("docx").shared.Inches(0.3)
+    d.save(out)
+    return wc_ab, wc_im
+
+# ---------------------------------------------------------------- supplementary document
+def fmt_cell(col, v):
+    if isinstance(v, bool): return "yes" if v else "no"
+    if isinstance(v, (int,)) or (isinstance(v, float) and float(v).is_integer() and abs(v) > 20): return f"{int(v):,}"
+    if isinstance(v, float):
+        if math.isnan(v): return "n/a"
+        if col.lower().startswith(("p ", "p_", "wilcoxon_p", "cmh_p", "breslow", "tost")) or col in ("p", "p_lower", "p_upper"): return pnum(v)
+        return f"{v:.3f}" if abs(v) >= 0.01 or v == 0 else f"{v:.4f}"
+    return str(v).replace("-", "–") if re.match(r"^[-\d. ()]+$", str(v)) else str(v).replace("_", " ")
+
+SHORT = {"wilcoxon_p": "p", "wilcoxon_p_bh": "p (BH)", "losses": "L", "wins": "W", "ties": "T", "mean_diff": "mean diff", "hl_lo": "HL lo", "hl_hi": "HL hi",
+         "mean BA (Proposed)": "BA Prop.", "mean BA (LR-A)": "BA LR-A", "Hypothesis": "Hyp.", "equivalent": "equiv.", "ci_within_margin": "CI in margin",
+         "cluster_mate_share_mean": "same-cluster share", "identical_genotype_share_mean": "identical-genotype share", "twin_label_agreement_mean": "twin phenotype agreement"}
+
+def csv_table(doc, path, caption, label, widths=None, size=7.5, cols=None, rename=None, drop_rows=None, landscape=False):
+    d = pd.read_csv(path)
+    if cols: d = d[cols]
+    if drop_rows is not None: d = d[drop_rows(d)]
+    rn = {**SHORT, **(rename or {})}
+    hdr = [rn.get(c, c.replace("_", " ")) for c in d.columns]
+    rows = [[fmt_cell(c, v) for c, v in zip(d.columns, r)] for r in d.itertuples(index=False, name=None)]
+    maxw = 9.4 if landscape else 6.5
+    if widths is None or len(widths) != len(hdr): widths = [maxw / len(hdr)] * len(hdr)
+    if sum(widths) > maxw or landscape: widths = [w * maxw / sum(widths) for w in widths]
+    doc.table(hdr, rows, caption=caption, label=label, col_widths=widths, font_size=size, align=["l"] + ["c"] * (len(hdr) - 1))
+
+SUPP_METHODS = [
+ ("Ablation variants", "Feature levels: A, exact allele; H, hierarchy ancestors (for point mutations, residue site and gene); K, class and subclass. "
+  "LR-AH, LR-AK and LR-MR are logistic regressions on A + H, A + K and A + H + K without masking. LR-H is H + K only and LR-Honly is H only. "
+  "Proposed-noH and Proposed-noK drop the H or K block from the masked model. Proposed-K1 uses a single, unmasked copy (K = 1) and is therefore "
+  "algebraically identical to LR-MR; the two rows serve as an implementation check. Proposed-p0.1, -p0.5 and -p0.7 change the masking probability. GBT-MR is LightGBM on A + H + K."),
+ ("Post-hoc baseline R1b", "R1b uses the same a-priori drug-to-mechanism table as R1 but keeps an eligible allele only if it is unseen in the training fold "
+  "(class-level prior) or has a training positive predictive value ≥ 0.5. It was defined after the main results were inspected (deviation D3.2), is not part of the "
+  "confirmatory family, and R1 results are reported exactly as pre-specified."),
+ ("Regularisation sensitivity", "LR-A, LR-H and Proposed were re-run with C in {0.1, 0.3, 3, 10} on the splits of the main run (deviation D3.3). The headline configuration (C = 1) was not changed."),
+ ("Mixed-effects model", "Pair-level differences in balanced accuracy were modelled with a species random intercept (statsmodels MixedLM); the interval is the 95% Wald interval for the intercept (deviation D3.4)."),
+ ("Reproducing the results", "Run <i>python run_all.py --mode full</i> in the code package (restore the data snapshot first with <i>python scripts/restore_snapshot.py</i>); "
+  "<i>--mode quick</i> runs a reduced configuration in about ten minutes. All table and figure files are regenerated by the same entry point."),
+]
+
+def build_supp(out):
+    d = Doc(line_numbers=False, body_size=10.5, line_spacing=1.15)
+    d.title("Supplementary material: " + MT.TITLE)
+    d.h1("SUPPLEMENTARY METHODS")
+    for h, t in SUPP_METHODS:
+        d.h2(h); d.para(t, align="justify")
+    d.h1("SUPPLEMENTARY TABLES")
+    S = lambda n, f: TAB / f
+    csv_table(d, TAB / "tableS_main_vme.csv", "Very major error rate (resistant isolates predicted susceptible; mean over pairs with species-clustered 95% interval).", "Table S1A", [1.3, 1.3, 1.3, 1.3, 1.3], size=8)
+    csv_table(d, TAB / "tableS_main_me.csv", "Major error rate (susceptible isolates predicted resistant).", "Table S1B", [1.3, 1.3, 1.3, 1.3, 1.3], size=8)
+    for f, nm, lab in (("mcc", "Matthews correlation coefficient", "S1C"), ("auroc", "Area under the ROC curve", "S1D"), ("auprc", "Area under the precision–recall curve", "S1E"),
+                       ("f1_macro", "Macro-F1", "S1F"), ("brier", "Brier score", "S1G"), ("ece", "Expected calibration error (10 bins)", "S1H")):
+        csv_table(d, TAB / f"tableS_main_{f}.csv", nm + " by regime.", "Table " + lab, [1.3, 1.3, 1.3, 1.3, 1.3], size=8)
+    d.landscape_section()
+    csv_table(d, TAB / "tableS_confirmatory_one_pair_per_class.csv", "Confirmatory comparisons restricted to one species–drug pair per species and drug class (sensitivity analysis).",
+              "Table S2", [0.6, 1.2, 0.5, 0.7, 0.7, 1.0, 0.9, 0.9], size=8, landscape=True,
+              rename={"Mean diff": "Mean diff.", "HL diff": "HL diff."})
+    csv_table(d, TAB / "tableS_H3_equivalence.csv", "Equivalence of Proposed and LR-A on familiar data (two one-sided tests, margin ±0.02 balanced accuracy).", "Table S3A",
+              [0.6, 0.4, 0.6, 0.6, 0.6, 0.6, 0.65, 0.65, 0.65, 0.55], size=7.5, landscape=True)
+    csv_table(d, TAB / "tableS_H4_novelty_flag.csv", "Association between the unseen-element flag and error under temporal hold-out (Cochran–Mantel–Haenszel, stratified by pair).", "Table S3B",
+              [0.65, 0.45, 0.55, 0.6, 0.55, 0.55, 0.5, 0.4, 0.4, 0.5, 0.4, 0.5], size=7, landscape=True)
+    csv_table(d, TAB / "tableS_ablation_paired_vs_proposed.csv", "Paired comparison of each ablation variant with Proposed (difference = variant minus Proposed; BH-adjusted p).", "Table S4A",
+              [0.7, 1.05, 0.35, 0.55, 0.55, 0.55, 0.55, 0.4, 0.4, 0.45, 0.6, 0.6][:12], size=7, landscape=True)
+    csv_table(d, TAB / "tableS_C_sensitivity.csv", "Regularisation-strength sensitivity (exploratory).", "Table S4B",
+              [0.55, 1.0, 0.35, 0.35, 0.5, 0.5, 0.5, 0.45, 0.45, 0.45, 0.35, 0.35, 0.35, 0.55][:14], size=6.5, landscape=True)
+    csv_table(d, TAB / "table5_robustness.csv", "Robustness: mean balanced accuracy under perturbation (last column: unperturbed reference over the same pairs).", "Table S5",
+              [1.1, 0.5, 0.9, 0.8, 0.5, 0.7, 0.7, 0.9], size=7.5, landscape=True,
+              rename={"ba_mean": "BA mean", "ba_median": "BA median", "ba_unperturbed_all_pairs": "BA unperturbed", "n_pairs": "Pairs"})
+    eb = json.load(open(RES / "efficiency_benchmark.json"))["models"]
+    rows = [[m, f"{v['n_features']:,}", f"{v['n_params']:,}", f"{v['fit_s']:.3f}", f"{v['predict_ms_per_isolate']:.4f}", f"{v['extra_peak_mb']:.1f}"]
+            for m, v in eb.items() if m != "LOAD"]
+    d.table(["Model", "Features", "Parameters", "Fit time (s)", "Predict (ms/isolate)", "Extra peak memory (MB)"], rows,
+            caption=f"Computational cost on one thread for a single 80/20 split of the E. coli–ampicillin pair ({eb['LR-A']['n_train']:,} training and {eb['LR-A']['n_test']:,} test isolates).",
+            label="Table S6", col_widths=[1.2, 0.9, 1.0, 1.0, 1.2, 1.2], font_size=8.5)
+    csv_table(d, TAB / "tableS_leakage_audit.csv", "Leakage audit over all splits of each regime.", "Table S7", [1.0, 0.9, 1.5, 1.6, 1.5], size=8, landscape=True)
+    csv_table(d, TAB / "tableS_error_taxonomy.csv", "Error taxonomy (mutually exclusive classes; shares of all errors and of all predictions).", "Table S8A", [0.8, 0.8, 2.6, 0.7, 0.8, 0.8], size=7.5, landscape=True)
+    csv_table(d, TAB / "tableS_flag_triage.csv", "Use of the unseen-element flag for triage (workload = flagged share of calls; capture = share of errors that are flagged; lift = precision/base error rate).", "Table S8B",
+              [0.5, 0.5, 0.55, 0.6, 0.55, 0.5, 0.55, 0.45, 0.65, 0.55, 0.5][:11], size=7, landscape=True, drop_rows=lambda x: x["level"] == "pooled")
+    csv_table(d, TAB / "tableS_per_species_gain.csv", "Gain of Proposed over LR-A by species (balanced accuracy).", "Table S9", [1.1, 1.8, 0.7, 0.8, 0.8, 0.7, 0.7][:7], size=8, landscape=True)
+    d.portrait_section()
+    d.h1("SUPPLEMENTARY FIGURES")
+    d.figure(FIG / "fig5_robustness.png", "Robustness of balanced accuracy to label noise, element dropout, training-set size and minority down-sampling under cluster-disjoint and temporal splits.", label="Fig. S1")
+    d.figure(FIG / "fig7_bioproject_and_cross_species.png", "Exploratory shifts: leave-one-bioproject-out and leave-one-species-out.", label="Fig. S2")
+    d.para("The full per-pair results (all models and regimes), robustness results in long format and the raw per-split results are provided as CSV files in the tables/ and results/ folders of the submission package.", size=10)
+    d.save(out)
+
+def main():
+    out = TJS / "manuscript"; out.mkdir(exist_ok=True)
+    wc_ab, wc_im = build_main(out / "Final_Manuscript.docx")
+    build_supp(TJS / "supplementary" / "Supplementary_Material.docx")
+    pd.DataFrame(CLAIMS).to_csv(out / "claim_evidence_map.csv", index=False)
+    json.dump({"abstract_words": wc_ab, "importance_words": wc_im, "n_citations": len(CITE_ORDER), "cite_order": CITE_ORDER, "n_numeric_claims": len(CLAIMS),
+               "unused_verified_refs": sorted((set(REFJ["doi"]) | set(REFJ["no_doi_openalex_confirmed"])) - set(CITE_ORDER))},
+              open(out / "build_report.json", "w"), indent=1)
+    print("abstract words", wc_ab, "| importance words", wc_im, "| citations", len(CITE_ORDER), "| numeric claims", len(CLAIMS))
+    if MISSING:
+        print("MISSING KEYS:", sorted(MISSING)); sys.exit(1)
+
+if __name__ == "__main__":
+    main()
