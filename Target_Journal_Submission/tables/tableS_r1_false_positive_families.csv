@@ -1,0 +1,41 @@
+org,family,pairs,carrier_calls,susceptible,ppv_pct,share_of_susceptible_calls_pct
+Acinetobacter,blaOXA,5,5863,1920,67.0,68.0
+Acinetobacter,blaADC,3,2681,789,71.0,28.0
+Acinetobacter,gyrA,2,1508,48,97.0,2.0
+Acinetobacter,aph(3')-VI,1,364,21,94.0,1.0
+Acinetobacter,aac(6'),2,36,6,83.0,0.0
+Campylobacter,rplV,3,3088,3008,3.0,98.0
+Campylobacter,23S,3,246,22,91.0,1.0
+Campylobacter,lnu_CDP,1,19,9,53.0,0.0
+Campylobacter,gyrA,2,1917,9,100.0,0.0
+Campylobacter,tet(M-W-O-S),1,2164,8,100.0,0.0
+Escherichia coli Shigella,blaCTX-M,12,8912,2952,67.0,28.0
+Escherichia coli Shigella,marR,5,2597,2050,21.0,19.0
+Escherichia coli Shigella,parE,3,3022,914,70.0,9.0
+Escherichia coli Shigella,gyrA,3,5836,643,89.0,6.0
+Escherichia coli Shigella,blaOXA,15,2581,607,76.0,6.0
+Klebsiella,blaCTX-M,10,5045,623,88.0,14.0
+Klebsiella,RND-peri,2,1819,549,70.0,12.0
+Klebsiella,ompK35,14,5525,491,91.0,11.0
+Klebsiella,aac(6')-Ib-cr,4,1295,408,68.0,9.0
+Klebsiella,blaOXA,14,4272,406,90.0,9.0
+Neisseria gonorrhoeae,mtrR,2,992,581,41.0,68.0
+Neisseria gonorrhoeae,porB1b,2,205,112,45.0,13.0
+Neisseria gonorrhoeae,rpsJ,1,419,56,87.0,7.0
+Neisseria gonorrhoeae,mtrD,1,139,51,63.0,6.0
+Neisseria gonorrhoeae,rplD,1,25,25,0.0,3.0
+Pseudomonas aeruginosa,blaPDC,3,1614,704,56.0,32.0
+Pseudomonas aeruginosa,oprD,5,2077,678,67.0,31.0
+Pseudomonas aeruginosa,nalC,5,1505,546,64.0,25.0
+Pseudomonas aeruginosa,ftsI,5,265,53,80.0,2.0
+Pseudomonas aeruginosa,ampD,3,162,39,76.0,2.0
+Salmonella,blaCTX-M,5,1442,698,52.0,42.0
+Salmonella,ant(3'')-Ia,1,1432,233,84.0,14.0
+Salmonella,aph(6)-I,1,2267,137,94.0,8.0
+Salmonella,aph(3''),1,2349,100,96.0,6.0
+Salmonella,aac(3)_IV_fam,1,229,80,65.0,5.0
+Staphylococcus aureus,mec_gen,3,1835,60,97.0,17.0
+Staphylococcus aureus,blaI_gen,3,1370,37,97.0,11.0
+Staphylococcus aureus,dfrB,1,37,32,14.0,9.0
+Staphylococcus aureus,dfrC,1,41,31,24.0,9.0
+Staphylococcus aureus,erm-23S_rRNA,2,1247,27,98.0,8.0

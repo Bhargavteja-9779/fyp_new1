@@ -156,3 +156,29 @@ def run_family_recall(cfg, out_dir, proc_dir="data/processed", ref_dir="data/ref
     tab = tab.sort_values("n_resistant_carrier_draws", ascending=False)
     tab.to_csv(out / "family_recall.csv"); log(f"family recall: {len(car)} resistant-carrier draws, {len(tab)} families")
     return tab
+
+# ------------------------------------------------------------------ 4. which elements drive the false resistance calls of the catalogue rule R1?
+def _r1fp_pair(org, drug, cfg, proc_dir, ref_dir, rules):
+    store = get_store(org, proc_dir, ref_dir); idx, y = store.pair(drug); toks = set(rules.get(drug, []))
+    if not toks: return []
+    tm = _token_map(store, org, ref_dir); XA = store.blocks["A"][idx].tocsc()
+    rule_cols_A = [j for j, (c, sb) in enumerate(zip(store.a_meta["core"], store.a_meta["sub"])) if c and (set(sb) & toks)]
+    rows = []
+    for j in rule_cols_A:
+        r = XA[:, j].nonzero()[0]
+        if len(r) == 0: continue
+        rows.append(dict(org=org, drug=drug, family=tm[j]["family"], allele=store.names["A"][j][2:], n_carrier=len(r), n_resistant=int(y[r].sum()),
+                         n_susceptible=int((1 - y[r]).sum())))
+    return rows
+
+def run_r1_false_positive_elements(cfg, out_dir, proc_dir="data/processed", ref_dir="data/reference", rules_path="config/drug_rules.yaml", log=print):
+    """Descriptive, full-data (no split): for every allele that satisfies the R1 rule for a drug, how many carriers are susceptible?  Aggregated to gene family."""
+    out = pathlib.Path(out_dir); rules = yaml.safe_load(open(rules_path))
+    df = pd.read_csv(out / "raw_results.csv", usecols=["org", "drug"])
+    tasks = sorted(df.drop_duplicates().itertuples(index=False, name=None))
+    res = Parallel(n_jobs=cfg["n_jobs"])(delayed(_r1fp_pair)(o, d, cfg, proc_dir, ref_dir, rules) for o, d in tasks)
+    al = pd.DataFrame([r for rr in res for r in rr]); al.to_csv(out / "r1_rule_elements_by_allele.csv", index=False)
+    fam = al.groupby(["org", "family"]).agg(n_pairs=("drug", "nunique"), carrier_calls=("n_carrier", "sum"), resistant=("n_resistant", "sum"), susceptible=("n_susceptible", "sum")).reset_index()
+    fam["ppv"] = fam.resistant / fam.carrier_calls
+    fam.to_csv(out / "r1_rule_elements_by_family.csv", index=False)
+    log(f"r1 false-positive elements: {len(al)} alleles, {len(fam)} org-family rows"); return fam

@@ -147,6 +147,24 @@ def build():
         put(k + "_n", int(r.n_resistant_carrier_draws), "family_recall.csv", "{:,}"); put(k + "_pairs", int(r.n_pairs), "family_recall.csv", "{}")
         for m in ("Proposed", "LR-A", "GBT-A", "R1"): put(f"{k}_{m}", 100 * r[f"recall_{m}"], "family_recall.csv", "{:.0f}")
     put("fam_n_families", len(fam), "family_recall.csv", "{}"); put("fam_total_draws", int(fam.n_resistant_carrier_draws.sum()), "family_recall.csv", "{:,}")
+    # ---- composition of species groups and groups excluded by the inclusion rule (from the data snapshot)
+    import gzip, json as _json
+    SNAP = RES.parent / "code" / "data" / "snapshot"
+    for grp, pref in [("Klebsiella", "Klebsiella pneumoniae"), ("Acinetobacter", "Acinetobacter baumannii"), ("Escherichia_coli_Shigella", "Escherichia coli")]:
+        a_ = pd.read_csv(SNAP / f"{grp}.ast.tsv.gz", sep="\t", usecols=["target_acc", "scientific_name"]).drop_duplicates("target_acc")
+        put(f"comp_{grp}_{pref.split()[0]}_share", 100 * a_.scientific_name.str.startswith(pref).mean(), f"snapshot/{grp}.ast.tsv.gz", "{:.0f}")
+    for grp in ("Enterococcus_faecium", "Streptococcus_pneumoniae"):
+        pv = _json.load(open(SNAP / f"{grp}.provenance.json")); put(f"excl_{grp}_sir", pv["rows_with_sir"], f"snapshot/{grp}.provenance.json", "{}")
+    # ---- which element families carry the R1 rule's false resistance calls (descriptive, full data; results/r1_rule_elements_by_family.csv)
+    rf = pd.read_csv(RES / "r1_rule_elements_by_family.csv")
+    for org_, g in rf.groupby("org"):
+        tot = g.susceptible.sum()
+        for _, r in g.iterrows():
+            put(f"r1fp_{org_}_{r.family}_share", 100 * r.susceptible / tot, "r1_rule_elements_by_family.csv", "{:.0f}")
+            put(f"r1fp_{org_}_{r.family}_ppv", 100 * r.ppv, "r1_rule_elements_by_family.csv", "{:.0f}")
+        top = g.sort_values("susceptible", ascending=False)
+        put(f"r1fp_{org_}_top2_share", 100 * top.susceptible.head(2).sum() / tot, "r1_rule_elements_by_family.csv", "{:.0f}")
+        put(f"r1fp_{org_}_top3_share", 100 * top.susceptible.head(3).sum() / tot, "r1_rule_elements_by_family.csv", "{:.0f}")
     # ---- H5, McNemar
     for sp_, v in S["H5_descriptive"].items():
         put(f"h5_{sp_}_best", v["best_allele_learner"], "statistics.json:H5_descriptive", "{}")

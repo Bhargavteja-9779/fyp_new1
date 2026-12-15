@@ -17,8 +17,8 @@
   "dillon2024",
   "kim2022",
   "yu2025",
-  "hicks2019",
   "luftinger2021",
+  "hicks2019",
   "roberts2017",
   "hu2024",
   "pesesky2016",
@@ -47,7 +47,7 @@
   "mantel1959",
   "mcnemar1947"
  ],
- "n_numeric_claims": 231,
+ "n_numeric_claims": 244,
  "unused_verified_refs": [
   "koh2021"
  ]

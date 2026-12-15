@@ -174,6 +174,12 @@ RESULTS / Catalogue rules are more sensitive to unseen alleles but far less spec
 RESULTS / Catalogue rules are more sensitive to unseen alleles but far less specific,The pre-specified catalogue rule (R1: call resistant if the isolate ca,vme_Proposed_NOVEL,0.094,results/summary_by_split_model.csv
 RESULTS / Catalogue rules are more sensitive to unseen alleles but far less specific,The pre-specified catalogue rule (R1: call resistant if the isolate ca,me_R1_NOVEL,0.264,results/summary_by_split_model.csv
 RESULTS / Catalogue rules are more sensitive to unseen alleles but far less specific,The pre-specified catalogue rule (R1: call resistant if the isolate ca,me_Proposed_NOVEL,0.087,results/summary_by_split_model.csv
+RESULTS / Catalogue rules are more sensitive to unseen alleles but far less specific,The pre-specified catalogue rule (R1: call resistant if the isolate ca,r1fp_Acinetobacter_top2_share,96,r1_rule_elements_by_family.csv
+RESULTS / Catalogue rules are more sensitive to unseen alleles but far less specific,The pre-specified catalogue rule (R1: call resistant if the isolate ca,r1fp_Pseudomonas_aeruginosa_top3_share,87,r1_rule_elements_by_family.csv
+RESULTS / Catalogue rules are more sensitive to unseen alleles but far less specific,The pre-specified catalogue rule (R1: call resistant if the isolate ca,r1fp_Campylobacter_rplV_share,98,r1_rule_elements_by_family.csv
+RESULTS / Catalogue rules are more sensitive to unseen alleles but far less specific,The pre-specified catalogue rule (R1: call resistant if the isolate ca,r1fp_Campylobacter_rplV_ppv,3,r1_rule_elements_by_family.csv
+RESULTS / Catalogue rules are more sensitive to unseen alleles but far less specific,The pre-specified catalogue rule (R1: call resistant if the isolate ca,r1fp_Neisseria_gonorrhoeae_mtrR_share,68,r1_rule_elements_by_family.csv
+RESULTS / Catalogue rules are more sensitive to unseen alleles but far less specific,The pre-specified catalogue rule (R1: call resistant if the isolate ca,r1fp_Neisseria_gonorrhoeae_mtrR_ppv,41,r1_rule_elements_by_family.csv
 RESULTS / Catalogue rules are more sensitive to unseen alleles but far less specific,The pre-specified catalogue rule (R1: call resistant if the isolate ca,ba_R1b_NOVEL,0.858,results/summary_by_split_model.csv
 RESULTS / Catalogue rules are more sensitive to unseen alleles but far less specific,The pre-specified catalogue rule (R1: call resistant if the isolate ca,ba_Proposed_NOVEL,0.910,results/summary_by_split_model.csv
 RESULTS / Catalogue rules are more sensitive to unseen alleles but far less specific,The pre-specified catalogue rule (R1: call resistant if the isolate ca,h5_NOVEL_vs_R1b_hlci,+0.036 (95% CI +0.0005 to +0.105),statistics.json:H5_descriptive
@@ -227,6 +233,13 @@ DISCUSSION,"Our results complement, and do not replace, catalogue-based and rule
 DISCUSSION,"Our results complement, and do not replace, catalogue-based and rule-b",me_Proposed_NOVEL,0.087,results/summary_by_split_model.csv
 DISCUSSION,The unseen-element flag is a practical by-product. It needs no extra m,triage_TEMPORAL_Proposed_workload,10.6,error_analysis.json
 DISCUSSION,The unseen-element flag is a practical by-product. It needs no extra m,triage_TEMPORAL_Proposed_capture,29.4,error_analysis.json
+DISCUSSION,The models are research tools for studying robustness and are not a di,vme_Proposed_NOVEL,0.094,results/summary_by_split_model.csv
+DISCUSSION,The models are research tools for studying robustness and are not a di,vme_Proposed_TEMPORAL,0.111,results/summary_by_split_model.csv
 DISCUSSION / Limitations,(i) Collection year is confounded with surveillance programme and sequ,leak_RAND_err,2.7,leakage_audit.json
 DISCUSSION / Limitations,(i) Collection year is confounded with surveillance programme and sequ,leak_TEMPORAL_err,5.4,leakage_audit.json
+MATERIALS AND METHODS / Data,We downloaded the NCBI Pathogen Detection AMR metadata files (latest_s,comp_Acinetobacter_Acinetobacter_share,100,snapshot/Acinetobacter.ast.tsv.gz
+MATERIALS AND METHODS / Data,We downloaded the NCBI Pathogen Detection AMR metadata files (latest_s,comp_Klebsiella_Klebsiella_share,92,snapshot/Klebsiella.ast.tsv.gz
+MATERIALS AND METHODS / Data,We downloaded the NCBI Pathogen Detection AMR metadata files (latest_s,comp_Escherichia_coli_Shigella_Escherichia_share,99,snapshot/Escherichia_coli_Shigella.ast.tsv.gz
+MATERIALS AND METHODS / Data,We downloaded the NCBI Pathogen Detection AMR metadata files (latest_s,excl_Enterococcus_faecium_sir,63,snapshot/Enterococcus_faecium.provenance.json
+MATERIALS AND METHODS / Data,We downloaded the NCBI Pathogen Detection AMR metadata files (latest_s,excl_Streptococcus_pneumoniae_sir,378,snapshot/Streptococcus_pneumoniae.provenance.json
 MATERIALS AND METHODS / Data,We downloaded the NCBI Pathogen Detection AMR metadata files (latest_s,n_pairs,108,tables/table1_dataset.csv

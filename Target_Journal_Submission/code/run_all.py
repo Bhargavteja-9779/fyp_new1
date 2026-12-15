@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 """Single entry point.  python run_all.py --mode quick|full [--stages main,robust,stats,figures,tables] [--out DIR]
 
+Stage "data" restores the pinned raw-data snapshot (data/snapshot -> data/raw) and builds data/processed when missing.
 quick : two species, <=3 pairs each, reduced replication (minutes; smoke test only, never used for reported numbers)
 full  : the pre-registered protocol (config/default.yaml) on all eligible species-drug pairs.
 Stages are idempotent: a stage is skipped when its output already exists unless --force is given.
@@ -12,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["quick", "full"], default="quick")
-    ap.add_argument("--stages", default="main,robust,stats,error,figures,tables")
+    ap.add_argument("--stages", default="data,main,robust,stats,error,figures,tables")
     ap.add_argument("--out", default=None)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--n_jobs", type=int, default=None)
@@ -29,6 +30,15 @@ def main():
     log("mode", a.mode, "| python", platform.python_version(), "| hardware:", describe_hardware())
     stages = a.stages.split(",")
     import os; os.chdir(ROOT)
+    if "data" in stages:
+        import subprocess
+        from src.data.build_dataset import build as build_dataset
+        raw, proc = ROOT / "data" / "raw", ROOT / "data" / "processed"
+        if not any(raw.glob("*.ast.tsv")):
+            log("restoring raw-data snapshot"); subprocess.run([sys.executable, str(ROOT / "scripts" / "restore_snapshot.py")], check=True)
+        for org in cfg["organisms"]:
+            if a.force or not (proc / f"{org}.isolates.pkl.gz").exists():
+                log("building processed data:", json.dumps(build_dataset(org, str(raw), str(proc))))
     if "main" in stages and (a.force or not (out / "raw_results.csv").exists()):
         run_all(cfg, out, log=log)
     if "main_fix" in stages:
@@ -51,9 +61,9 @@ def main():
         from src.evaluation.efficiency import run as run_eff
         run_eff(out_path=out / "efficiency_benchmark.json", log=log)
     if "review" in stages:
-        from src.evaluation.review_checks import run_negative_control, run_coverage, run_family_recall
+        from src.evaluation.review_checks import run_negative_control, run_coverage, run_family_recall, run_r1_false_positive_elements
         if a.force or not (out / "raw_negctl.csv").exists(): run_negative_control(cfg, out, log=log)
-        run_coverage(cfg, out, log=log); run_family_recall(cfg, out, log=log)
+        run_coverage(cfg, out, log=log); run_family_recall(cfg, out, log=log); run_r1_false_positive_elements(cfg, out, log=log)
     if "review_stats" in stages:
         from src.statistics.review_stats import run_review_stats
         run_review_stats(out, log=log)

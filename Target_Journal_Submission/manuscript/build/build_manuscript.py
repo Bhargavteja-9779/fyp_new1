@@ -276,6 +276,16 @@ def build_supp(out):
     wt = pd.DataFrame(RC["isolate_weighted"]); wt.to_csv(TAB / "tableS_isolate_weighted.csv", index=False)
     csv_table(d, TAB / "tableS_isolate_weighted.csv", "Isolate-weighted sensitivity: mean paired difference in balanced accuracy (Proposed minus LR-A) weighted by test-set size, with species-clustered 95% bootstrap interval.", "Table S13",
               [0.8, 0.7, 1.0, 0.8, 0.8, 1.0], size=8, landscape=True, rename={"lo": "95% lo", "hi": "95% hi"})
+    rf = pd.read_csv(RES / "r1_rule_elements_by_family.csv")
+    rows = []
+    for org_, g in rf.groupby("org"):
+        tot = g.susceptible.sum(); g = g.sort_values("susceptible", ascending=False).head(5)
+        for _, r in g.iterrows():
+            rows.append(dict(org=org_.replace("_", " "), family=r.family, pairs=int(r.n_pairs), carrier_calls=int(r.carrier_calls), susceptible=int(r.susceptible),
+                             ppv_pct=round(100 * r.ppv, 0), share_of_susceptible_calls_pct=round(100 * r.susceptible / tot, 0)))
+    pd.DataFrame(rows).to_csv(TAB / "tableS_r1_false_positive_families.csv", index=False)
+    csv_table(d, TAB / "tableS_r1_false_positive_families.csv", "Gene families behind the false resistance calls of the catalogue rule R1 (all isolates, no hold-out; top five families per species group). Carrier calls are isolate-drug calls in which the isolate carries an allele that satisfies the rule; ppv, share of carrier calls that were resistant; share, share of the susceptible carrier calls of the species group.", "Table S14",
+              [1.5, 1.2, 0.6, 0.9, 0.9, 0.6, 1.2], size=8, landscape=True, rename={"ppv_pct": "ppv %", "share_of_susceptible_calls_pct": "share of susceptible calls %", "carrier_calls": "carrier calls"})
     d.portrait_section()
     d.h1("SUPPLEMENTARY FIGURES")
     d.figure(FIG / "fig5_robustness.png", "Robustness of balanced accuracy to label noise, element dropout, training-set size and minority down-sampling under cluster-disjoint and temporal splits.", label="Fig. S1")
