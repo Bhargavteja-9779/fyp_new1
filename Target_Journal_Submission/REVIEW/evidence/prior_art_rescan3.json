@@ -1,0 +1,607 @@
+[
+ {
+  "query": "(\"antimicrobial resistance\"[tiab] OR \"antibiotic resistance\"[tiab] OR \"antimicrobial susceptibility\"[tiab] OR \"AMR\"[tiab]) AND (genom*[tiab] OR genotype*[tiab] OR \"whole-genome\"[tiab] OR \"resistance genes\"[tiab] OR \"k-mer\"[tiab]) AND (\"conformal prediction\"[tiab] OR \"conformal\"[tiab])",
+  "count": "0",
+  "hits": []
+ },
+ {
+  "query": "(\"antimicrobial resistance\"[tiab] OR \"antibiotic resistance\"[tiab] OR \"antimicrobial susceptibility\"[tiab] OR \"AMR\"[tiab]) AND (genom*[tiab] OR genotype*[tiab] OR \"whole-genome\"[tiab] OR \"resistance genes\"[tiab] OR \"k-mer\"[tiab]) AND (\"selective prediction\"[tiab] OR \"reject option\"[tiab] OR \"abstention\"[tiab] OR \"abstain\"[tiab] OR \"rejection\"[tiab] OR \"deferral\"[tiab])",
+  "count": "47",
+  "hits": [
+   {
+    "pmid": "31279253",
+    "year": "2019",
+    "journal": "J Hazard Mater",
+    "title": "Fate of pharmaceuticals and antibiotic resistance genes in a full-scale on-farm livestock waste treatment plant."
+   },
+   {
+    "pmid": "28864337",
+    "year": "2018",
+    "journal": "J Heart Lung Transplant",
+    "title": "Complement genomics and antibody-mediated rejection in heart recipients."
+   },
+   {
+    "pmid": "36292740",
+    "year": "2022",
+    "journal": "Genes (Basel)",
+    "title": "Posttransplant Complications and Genetic Loci Involved in Telomere Maintenance in Heart Transplant Patients."
+   },
+   {
+    "pmid": "34283811",
+    "year": "2021",
+    "journal": "JCI Insight",
+    "title": "TNFRSF13B genotypes control immune-mediated pathology by regulating the functions of innate B cells."
+   },
+   {
+    "pmid": "36259361",
+    "year": "2022",
+    "journal": "Brief Bioinform",
+    "title": "A rapid bacterial pathogen and antimicrobial resistance diagnosis workflow using Oxford nanopore adaptive sequencing method."
+   },
+   {
+    "pmid": "29500138",
+    "year": "2018",
+    "journal": "J Heart Lung Transplant",
+    "title": "Late manifestation of alloantibody-associated injury and clinical pulmonary antibody-mediated rejection: Evidence from cell-free DNA analysis."
+   },
+   {
+    "pmid": "35968995",
+    "year": "2022",
+    "journal": "Transplantation",
+    "title": "Assessing the Relationship Between Molecular Rejection and Parenchymal Injury in Heart Transplant Biopsies."
+   },
+   {
+    "pmid": "33196628",
+    "year": "2021",
+    "journal": "Transplantation",
+    "title": "The Problem of Subclinical Antibody-mediated Rejection in Kidney Transplantation."
+   },
+   {
+    "pmid": "31929557",
+    "year": "2020",
+    "journal": "PLoS One",
+    "title": "Cell-free DNA donor fraction analysis in pediatric and adult heart transplant patients by multiplexed allele-specific quantitative PCR: Validation of a rapid and highly sensitive clinical test for stratification of rejection probability."
+   },
+   {
+    "pmid": "40585156",
+    "year": "2025",
+    "journal": "medRxiv",
+    "title": "Unanticipated Global Emergence of Multiple Pneumocystis jirovecii Mutants Selected by Mycophenolic Acid Driving Increasing Outbreaks in Solid Organ Transplant Recipients."
+   },
+   {
+    "pmid": "32580896",
+    "year": "2020",
+    "journal": "J Heart Lung Transplant",
+    "title": "Pediatric lung transplantation: Dynamics of the microbiome and bronchiolitis obliterans in cystic fibrosis."
+   },
+   {
+    "pmid": "35935272",
+    "year": "2022",
+    "journal": "Transpl Int",
+    "title": "The Role of Fc Gamma Receptors in Antibody-Mediated Rejection of Kidney Transplants."
+   },
+   {
+    "pmid": "41026502",
+    "year": "2025",
+    "journal": "Microb Genom",
+    "title": "Phenotypic and genomic analysis of the emerging poultry pathogen Enterococcus cecorum in UK isolates."
+   },
+   {
+    "pmid": "37760879",
+    "year": "2023",
+    "journal": "Biomedicines",
+    "title": "Biomarkers for Kidney-Transplant Rejection: A Short Review Study."
+   },
+   {
+    "pmid": "34241984",
+    "year": "2022",
+    "journal": "Transplantation",
+    "title": "Development of De Novo Donor-specific HLA Antibodies and AMR in Renal Transplant Patients Depends on CYP3A5 Genotype."
+   },
+   {
+    "pmid": "30235615",
+    "year": "2019",
+    "journal": "Sci Total Environ",
+    "title": "Selective effect and elimination of antibiotics in membrane bioreactor of urban wastewater treatment plant."
+   },
+   {
+    "pmid": "36816626",
+    "year": "2023",
+    "journal": "World J Gastroenterol",
+    "title": "Importance of human leukocyte antigen antibodies and leukocyte antigen/killer-cell immunoglobulin-like receptor genes in liver transplantation."
+   },
+   {
+    "pmid": "36190186",
+    "year": "2023",
+    "journal": "Transplantation",
+    "title": "Antibody-mediated Rejection Without Detectable Donor-specific Antibody Releases Donor-derived Cell-free DNA: Results From the Trifecta Study."
+   },
+   {
+    "pmid": "28199379",
+    "year": "2017",
+    "journal": "PLoS One",
+    "title": "The effects of amoxicillin treatment of newborn piglets on the prevalence of hernias and abscesses, growth and ampicillin resistance of intestinal coliform bacteria in weaned pigs."
+   },
+   {
+    "pmid": "39630098",
+    "year": "2025",
+    "journal": "Transplantation",
+    "title": "Proteomics in Acute Heart Transplant Rejection, on Behalf of the GRAfT Investigators."
+   },
+   {
+    "pmid": "35943931",
+    "year": "2022",
+    "journal": "J Am Vet Med Assoc",
+    "title": "Streptococcus canis sequence type 43 may be associated with treatment failure in dogs with corneal ulceration."
+   },
+   {
+    "pmid": "37864769",
+    "year": "2023",
+    "journal": "Curr Microbiol",
+    "title": "Aptitude of Uropathogenic Escherichia coli in Renal Transplant Recipients: A Comprehensive Review on Characteristic Features, and Production of Extended Spectrum \u03b2-Lactamase."
+   },
+   {
+    "pmid": "39050190",
+    "year": "2024",
+    "journal": "Transpl Int",
+    "title": "Antibody Mediated Rejection and T-cell Mediated Rejection Molecular Signatures Using Next-Generation Sequencing in Kidney Transplant Biopsies."
+   },
+   {
+    "pmid": "42841624",
+    "year": "2026",
+    "journal": "Nephrol Dial Transplant",
+    "title": "NK cell missing self in microvascular inflammation with and without donor-specific antibodies."
+   },
+   {
+    "pmid": "30825348",
+    "year": "2019",
+    "journal": "Xenotransplantation",
+    "title": "The desirable donor pig to eliminate all xenoreactive antigens."
+   }
+  ]
+ },
+ {
+  "query": "(\"antimicrobial resistance\"[tiab] OR \"antibiotic resistance\"[tiab] OR \"antimicrobial susceptibility\"[tiab] OR \"AMR\"[tiab]) AND (genom*[tiab] OR genotype*[tiab] OR \"whole-genome\"[tiab] OR \"resistance genes\"[tiab] OR \"k-mer\"[tiab]) AND (predict*[tiab]) AND (\"uncertainty\"[tiab] OR \"calibration\"[tiab] OR \"calibrated\"[tiab] OR \"out-of-distribution\"[tiab] OR \"confidence\"[tiab]) AND (\"machine learning\"[tiab] OR \"deep learning\"[tiab])",
+  "count": "26",
+  "hits": [
+   {
+    "pmid": "30333126",
+    "year": "2019",
+    "journal": "J Clin Microbiol",
+    "title": "Using Machine Learning To Predict Antimicrobial MICs and Associated Genomic Features for Nontyphoidal Salmonella."
+   },
+   {
+    "pmid": "33381838",
+    "year": "2020",
+    "journal": "Bioinformatics",
+    "title": "Supervised learning on phylogenetically distributed data."
+   },
+   {
+    "pmid": "29391044",
+    "year": "2018",
+    "journal": "Microbiome",
+    "title": "DeepARG: a deep learning approach for predicting antibiotic resistance genes from metagenomic data."
+   },
+   {
+    "pmid": "35487919",
+    "year": "2022",
+    "journal": "Nat Commun",
+    "title": "Knowledge integration and decision support for accelerated discovery of antibiotic resistance genes."
+   },
+   {
+    "pmid": "41463765",
+    "year": "2025",
+    "journal": "Antibiotics (Basel)",
+    "title": "Harnessing Machine Learning Approaches for the Identification, Characterization, and Optimization of Novel Antimicrobial Peptides."
+   },
+   {
+    "pmid": "41437386",
+    "year": "2025",
+    "journal": "Microbiome",
+    "title": "Genome-resolved surveillance and predictive ecological risk modeling of urban microbiomes."
+   },
+   {
+    "pmid": "30463894",
+    "year": "2019",
+    "journal": "J Clin Microbiol",
+    "title": "Predicting Antimicrobial Resistance and Associated Genomic Features from Whole-Genome Sequencing."
+   },
+   {
+    "pmid": "39639222",
+    "year": "2024",
+    "journal": "BMC Infect Dis",
+    "title": "Machine learning-based prediction of antibiotic resistance in Mycobacterium tuberculosis clinical isolates from Uganda."
+   },
+   {
+    "pmid": "41546830",
+    "year": "2026",
+    "journal": "Funct Integr Genomics",
+    "title": "Whole-genome sequencing and comparative genomics reveal antimicrobial potential and adaptive traits of Bacillus velezensis AM12."
+   },
+   {
+    "pmid": "40825968",
+    "year": "2025",
+    "journal": "Sci Rep",
+    "title": "ProtAlign-ARG: antibiotic resistance gene characterization integrating protein language models and alignment-based scoring."
+   },
+   {
+    "pmid": "41957589",
+    "year": "2026",
+    "journal": "BMC Microbiol",
+    "title": "Machine learning prediction of antibiotic resistance in Gram-negative pneumonia: a clinical-genomic integrated model."
+   },
+   {
+    "pmid": "42326372",
+    "year": "2026",
+    "journal": "Bioinform Biol Insights",
+    "title": "Hidden in the Pangenome? Machine Learning-Driven Discovery of Antimicrobial Potential in Corynebacterium glutamicum."
+   },
+   {
+    "pmid": "40839215",
+    "year": "2025",
+    "journal": "Bioinformatics",
+    "title": "PDP-Miner: an AI/ML tool to detect prophage tail proteins with depolymerase domains across thousands of bacterial genomes."
+   },
+   {
+    "pmid": "42419011",
+    "year": "2027",
+    "journal": "Talanta",
+    "title": "Machine learning-enabled label-free SERS for microbial sensing: Toward robust, generalizable, and deployable workflows."
+   },
+   {
+    "pmid": "38308076",
+    "year": "2024",
+    "journal": "J Basic Microbiol",
+    "title": "Emerging strategies and therapeutic innovations for combating drug resistance in Staphylococcus aureus strains: A comprehensive review."
+   },
+   {
+    "pmid": "41391586",
+    "year": "2026",
+    "journal": "J Glob Antimicrob Resist",
+    "title": "Integrative machine learning approaches with genomic data for predicting antitubercular drug resistance: A systematic review and meta-analysis."
+   },
+   {
+    "pmid": "42558575",
+    "year": "2026",
+    "journal": "Front Microbiol",
+    "title": "Whole-genome sequencing reveals lineage-associated drug resistance and enables machine learning-based prediction in Mycobacterium tuberculosis clinical isolates."
+   },
+   {
+    "pmid": "42108632",
+    "year": "2026",
+    "journal": "Brief Bioinform",
+    "title": "Computational paradigms for antimicrobial resistance prediction: integrating multi-omics, structural modeling, and foundation artificial intelligence systems."
+   },
+   {
+    "pmid": "42823942",
+    "year": "2026",
+    "journal": "Wellcome Open Res",
+    "title": "Surveillance-Driven Machine Learning for Prediction of Antimicrobial Susceptibility: An Explainable Modeling Framework using the Pfizer ATLAS Dataset (2004 - 2023)."
+   },
+   {
+    "pmid": "43160386",
+    "year": "2026",
+    "journal": "J Microbiol Methods",
+    "title": "Beyond the black box: A calibrated, gene-centric pipeline for high-precision ciprofloxacin resistance prediction in Salmonella enterica."
+   },
+   {
+    "pmid": "42917106",
+    "year": "2026",
+    "journal": "ACS Infect Dis",
+    "title": "Artificial Intelligence-Integrated Proteome-Wide Target Prioritization for Drug Discovery against Multidrug-Resistant Neisseria gonorrhoeae."
+   },
+   {
+    "pmid": "42731110",
+    "year": "2026",
+    "journal": "Curr Opin Infect Dis",
+    "title": "Machine learning to differentiate colonization from infection in multidrug-resistant Gram-negative bacteria: implications for further research."
+   },
+   {
+    "pmid": "42824150",
+    "year": "2026",
+    "journal": "Front Public Health",
+    "title": "From surveillance to intelligence: a scoping review of machine learning for antimicrobial resistance surveillance intelligence across One Health."
+   },
+   {
+    "pmid": "42966285",
+    "year": "2027",
+    "journal": "Diagn Microbiol Infect Dis",
+    "title": "Artificial intelligence-assisted spectral microbiology for rapid microbial identification and antimicrobial resistance prediction: advances, challenges, and future perspectives."
+   },
+   {
+    "pmid": "42780523",
+    "year": "2026",
+    "journal": "Comput Struct Biotechnol J",
+    "title": "Probiogenomics as a Computational Biotechnology Framework: Safety-Gated Genome Analytics for Candidate Probiotic Prioritization and Validation."
+   }
+  ]
+ },
+ {
+  "query": "(\"antimicrobial resistance\"[tiab] OR \"antibiotic resistance\"[tiab] OR \"antimicrobial susceptibility\"[tiab] OR \"AMR\"[tiab]) AND (genom*[tiab] OR genotype*[tiab] OR \"whole-genome\"[tiab] OR \"resistance genes\"[tiab] OR \"k-mer\"[tiab]) AND (\"novel allele\"[tiab] OR \"novel alleles\"[tiab] OR \"new allele\"[tiab] OR \"previously unseen\"[tiab] OR \"unseen\"[tiab] OR \"novel variant\"[tiab]) AND (predict*[tiab] OR classif*[tiab])",
+  "count": "19",
+  "hits": [
+   {
+    "pmid": "26517443",
+    "year": "2015",
+    "journal": "Future Microbiol",
+    "title": "Natural products as a source of drug leads to overcome drug resistance."
+   },
+   {
+    "pmid": "35631436",
+    "year": "2022",
+    "journal": "Pharmaceuticals (Basel)",
+    "title": "Bacterial Community and Genomic Analysis of Carbapenem-Resistant Acinetobacter baumannii Isolates from the Environment of a Health Care Facility in the Western Region of Saudi Arabia."
+   },
+   {
+    "pmid": "36495825",
+    "year": "2023",
+    "journal": "J Environ Manage",
+    "title": "Prediction and interpretation of antibiotic-resistance genes occurrence at recreational beaches using machine learning models."
+   },
+   {
+    "pmid": "32612373",
+    "year": "2020",
+    "journal": "Infect Drug Resist",
+    "title": "Molecular Epidemiology of Myroides odoratimimus in Nosocomial Catheter-Related Infection at a General Hospital in China."
+   },
+   {
+    "pmid": "35172112",
+    "year": "2022",
+    "journal": "Microb Drug Resist",
+    "title": "Genomic Analysis of Multidrug-Resistant Enterococcus faecium Harboring vanA Gene from Wastewater Treatment Plants."
+   },
+   {
+    "pmid": "31540993",
+    "year": "2019",
+    "journal": "Appl Environ Microbiol",
+    "title": "SeqSero2: Rapid and Improved Salmonella Serotype Determination Using Whole-Genome Sequencing Data."
+   },
+   {
+    "pmid": "39720806",
+    "year": "2024",
+    "journal": "Front Public Health",
+    "title": "Antibiotic susceptibility testing and molecular characterization based on whole-genome sequencing of Streptococcus pneumoniae isolates from pediatric infections at the National Regional Medical Center of Southwest China during the COVID-19 pandemic."
+   },
+   {
+    "pmid": "36129295",
+    "year": "2022",
+    "journal": "Antimicrob Agents Chemother",
+    "title": "Functional and Structural Characterization of OXA-935, a Novel OXA-10-Family \u03b2-Lactamase from Pseudomonas aeruginosa."
+   },
+   {
+    "pmid": "29307840",
+    "year": "2018",
+    "journal": "Cell Chem Biol",
+    "title": "Robust Prediction of Resistance to Trimethoprim in Staphylococcus aureus."
+   },
+   {
+    "pmid": "41312677",
+    "year": "2025",
+    "journal": "Microbiologyopen",
+    "title": "Phenotypical and Genomic Characterization of the Mollusk Pathogen Francisella halioticida."
+   },
+   {
+    "pmid": "38946894",
+    "year": "2024",
+    "journal": "Front Microbiol",
+    "title": "Molecular epidemiology, genetic diversity, antibiotic resistance and pathogenicity of Stenotrophomonas maltophilia complex from bacteremia patients in a tertiary hospital in China for nine years."
+   },
+   {
+    "pmid": "41301555",
+    "year": "2025",
+    "journal": "Antibiotics (Basel)",
+    "title": "Genomic Characterization and Antimicrobial Resistance Profile of Streptococcus uberis Strains Isolated from Cows with Mastitis from Northwestern Spain."
+   },
+   {
+    "pmid": "42977193",
+    "year": "2026",
+    "journal": "J Microbiol Methods",
+    "title": "A sequence-informed hybrid framework for predicting antibiotic minimum inhibitory concentrations in previously unseen Escherichia coli pathogens."
+   },
+   {
+    "pmid": "42354807",
+    "year": "2026",
+    "journal": "Microorganisms",
+    "title": "Persistence and Environmental Dissemination of a Novel mcr-10.6 Allele in Enterobacter vonholyi Across a Poultry Wastewater Treatment System."
+   },
+   {
+    "pmid": "41402414",
+    "year": "2025",
+    "journal": "NPJ Antimicrob Resist",
+    "title": "Gene copy-number features generalize better than SNPs for antimicrobial resistance prediction in Staphylococcus aureus."
+   },
+   {
+    "pmid": "41732361",
+    "year": "2026",
+    "journal": "Data Brief",
+    "title": "Whole genome sequencing data analysis identified a cefotaxime-resistant Empedobacter brevis GBW-1 isolate from ground beef encoding a novel metallo-beta-lactamase variant, blaEBR-6."
+   },
+   {
+    "pmid": "42992836",
+    "year": "2026",
+    "journal": "mSphere",
+    "title": "Bridging generalizability and reproducibility in machine learning-based antimicrobial resistance prediction."
+   },
+   {
+    "pmid": "42868916",
+    "year": "2026",
+    "journal": "Vet Microbiol",
+    "title": "Reclassification of the type B CAT family and identification of the novel chloramphenicol acetyltransferase CatB14 in Riemerella anatipestifer."
+   },
+   {
+    "pmid": "42818393",
+    "year": "2026",
+    "journal": "bioRxiv",
+    "title": "Predictors Recover Most of the Metagenomic Signal for Antibiotic Resistance Gene Occurrence: A Cross-City Test of Geographic Transferability in Urban Wastewater."
+   }
+  ]
+ },
+ {
+  "query": "(\"antimicrobial resistance\"[tiab] OR \"antibiotic resistance\"[tiab] OR \"antimicrobial susceptibility\"[tiab] OR \"AMR\"[tiab]) AND (\"learning curve\"[tiab] OR \"sample size\"[tiab] OR \"few-shot\"[tiab] OR \"active learning\"[tiab] OR \"continual learning\"[tiab] OR \"online learning\"[tiab] OR \"retrain*\"[tiab]) AND (genom*[tiab] OR genotype*[tiab] OR \"whole-genome\"[tiab] OR \"resistance genes\"[tiab] OR \"k-mer\"[tiab]) AND (predict*[tiab])",
+  "count": "19",
+  "hits": [
+   {
+    "pmid": "31563955",
+    "year": "2019",
+    "journal": "J Anim Sci",
+    "title": "Investigation of tylosin in feed of feedlot cattle and effects on liver abscess prevalence, and fecal and soil microbiomes and resistomes1."
+   },
+   {
+    "pmid": "37961111",
+    "year": "2024",
+    "journal": "bioRxiv",
+    "title": "JointPRS: A Data-Adaptive Framework for Multi-Population Genetic Risk Prediction Incorporating Genetic Correlation."
+   },
+   {
+    "pmid": "34427505",
+    "year": "2021",
+    "journal": "mSystems",
+    "title": "Machine Learning Prediction of Resistance to Subinhibitory Antimicrobial Concentrations from Escherichia coli Genomes."
+   },
+   {
+    "pmid": "36259361",
+    "year": "2022",
+    "journal": "Brief Bioinform",
+    "title": "A rapid bacterial pathogen and antimicrobial resistance diagnosis workflow using Oxford nanopore adaptive sequencing method."
+   },
+   {
+    "pmid": "41463765",
+    "year": "2025",
+    "journal": "Antibiotics (Basel)",
+    "title": "Harnessing Machine Learning Approaches for the Identification, Characterization, and Optimization of Novel Antimicrobial Peptides."
+   },
+   {
+    "pmid": "37905924",
+    "year": "2023",
+    "journal": "Microbiol Spectr",
+    "title": "Machine learning to predict ceftriaxone resistance using single nucleotide polymorphisms within a global database of Neisseria gonorrhoeae genomes."
+   },
+   {
+    "pmid": "43054425",
+    "year": "2026",
+    "journal": "Front Microbiol",
+    "title": "Machine learning-driven prediction of antimicrobial resistance in Staphylococcus aureus using genomic and allelic signatures."
+   },
+   {
+    "pmid": "38197661",
+    "year": "2024",
+    "journal": "Microbiol Spectr",
+    "title": "Nosocomial surveillance of multidrug-resistant Acinetobacter baumannii: a genomic epidemiological study."
+   },
+   {
+    "pmid": "41401143",
+    "year": "2025",
+    "journal": "PLoS Biol",
+    "title": "Biased sampling driven by bacterial population structure confounds machine learning prediction of antimicrobial resistance."
+   },
+   {
+    "pmid": "40662835",
+    "year": "2025",
+    "journal": "Bioinformatics",
+    "title": "Leveraging large language models to predict antibiotic resistance in Mycobacterium tuberculosis."
+   },
+   {
+    "pmid": "40689182",
+    "year": "2025",
+    "journal": "Vet World",
+    "title": "Genome-wide characterization and comparative phylogenomics of three Salmonella Abortusequi strains isolated from equine abortions in Kazakhstan."
+   },
+   {
+    "pmid": "41355984",
+    "year": "2025",
+    "journal": "Front Cell Infect Microbiol",
+    "title": "Hospital-associated MRSA genotypes causing complicated community-onset skin and musculoskeletal infections."
+   },
+   {
+    "pmid": "42343255",
+    "year": "2026",
+    "journal": "BMC Genomics",
+    "title": "Integrated functional genomics and safety assessment of plant-growth-promoting Caryophanales from post-maize-cultivation soils."
+   },
+   {
+    "pmid": "42103022",
+    "year": "2026",
+    "journal": "Microb Pathog",
+    "title": "Genotypic diversity and zoonotic potential of Salmonella enterica from multiple hosts: implications for One Health."
+   },
+   {
+    "pmid": "43060891",
+    "year": "2026",
+    "journal": "Front Microbiol",
+    "title": "Multi-omics integration for precision tuberculosis medicine: from molecular atlases to clinical translation."
+   },
+   {
+    "pmid": "42754770",
+    "year": "2026",
+    "journal": "Vet Res Commun",
+    "title": "Observational study of the microbiome of perforated abomasal ulcers in unweaned beef calves in Canada."
+   },
+   {
+    "pmid": "43107543",
+    "year": "2026",
+    "journal": "Curr Microbiol",
+    "title": "Genomic and Phenotypic Characterization of Multidrug-resistant Uropathogenic Escherichia coli ST131:H30 isolates from Mexican Patients."
+   },
+   {
+    "pmid": "42395905",
+    "year": "2026",
+    "journal": "Front Microbiol",
+    "title": "Dysbiosis and unsustainable delayed gut microbiota development as non-invasive biomarkers for predicting autism spectrum disorder in Chinese children."
+   },
+   {
+    "pmid": "43079665",
+    "year": "2026",
+    "journal": "Pilot Feasibility Stud",
+    "title": "Pilot evaluation of pathogen isolation using targeted amplicon next-generation sequencing on sonication fluid for the diagnosis of periprosthetic joint infections."
+   }
+  ]
+ },
+ {
+  "query": "(\"conformal prediction\"[tiab]) AND (bacteria*[tiab] OR \"antibiotic\"[tiab] OR \"antimicrobial\"[tiab] OR \"pathogen\"[tiab])",
+  "count": "7",
+  "hits": [
+   {
+    "pmid": "41575464",
+    "year": "2026",
+    "journal": "mBio",
+    "title": "Confidence-based prediction of antibiotic resistance at the patient level."
+   },
+   {
+    "pmid": "41346025",
+    "year": "2026",
+    "journal": "J Comput Biol",
+    "title": "Conformal Prediction with Knowledge Graphs for Reliable Antimicrobial Resistance Detection with MALDI-TOF Mass Spectra."
+   },
+   {
+    "pmid": "41881729",
+    "year": "2026",
+    "journal": "Dent Mater",
+    "title": "Data-driven modeling of dose-dependent chlorhexidine release from glass ionomer cements using gradient boosting models."
+   },
+   {
+    "pmid": "42943754",
+    "year": "2026",
+    "journal": "Molecules",
+    "title": "A Computational Workflow Integrating Explainable AI and Database Mining for the Prioritization of Antimicrobial Natural Products."
+   },
+   {
+    "pmid": "43174351",
+    "year": "2026",
+    "journal": "Diagnostics (Basel)",
+    "title": "SCOPE-PCT: Calibrated, Uncertainty-Aware Prediction of Procalcitonin Positivity for Test Stewardship in Severe Infection."
+   },
+   {
+    "pmid": "42712327",
+    "year": "2026",
+    "journal": "BMJ Digit Health Ai",
+    "title": "Machine learning-based prediction of bacterial infection foci: model development, calibration and uncertainty quantification using conformal prediction methods."
+   },
+   {
+    "pmid": "42996116",
+    "year": "2026",
+    "journal": "medRxiv",
+    "title": "Towards Early Warning Systems for Shigellosis in Africa: Multi-Horizon Forecasting of Incidence in Rural Western Kenya Using Statistical State-Space and Machine Learning Models."
+   }
+  ]
+ }
+]
