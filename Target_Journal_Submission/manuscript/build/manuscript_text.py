@@ -11,35 +11,36 @@ KEYWORDS = ("antimicrobial resistance; antibiotic susceptibility testing; whole-
             "machine learning; distribution shift; surveillance")
 
 ABSTRACT = (
-    "Genome-based prediction of antimicrobial susceptibility is usually validated by random cross-validation, yet deployed "
-    "models meet later isolates, unseen lineages and resistance alleles absent from training. We assembled a "
+    "Genome-based susceptibility prediction is usually validated by random cross-validation, yet deployed "
+    "models meet later isolates, unseen lineages and novel alleles. We assembled a "
     "leakage-audited benchmark of {{n_isolates}} isolates and {{n_pairs}} species–drug pairs from eight bacterial groups "
-    "(NCBI Pathogen Detection) and compared random, SNP-cluster-disjoint, temporal and controlled "
+    "and compared random, SNP-cluster-disjoint, temporal and controlled "
     "unseen-allele hold-outs. Allele-level logistic regression lost accuracy under shift: balanced accuracy was {{ba_LR-A_RAND}} "
-    "for random splits, {{ba_LR-A_TEMPORAL}} for temporal and {{ba_LR-A_NOVEL}} for unseen-allele hold-out, mainly through "
-    "missed resistance (very major error rate {{vme_LR-A_NOVEL}}). Annotating each detected element with its position in the "
-    "AMRFinderPlus hierarchy (allele, gene family, drug class), and masking allele-level features during training, "
+    "for random splits, {{ba_LR-A_TEMPORAL}} for temporal and {{ba_LR-A_NOVEL}} for unseen-allele hold-out, mainly "
+    "through missed resistance (very major error rate {{vme_LR-A_NOVEL}}). Annotating each detected element with its AMRFinderPlus hierarchy position "
+    "(allele, gene family, drug class) and masking allele-level features during training "
     "raised balanced accuracy to {{ba_Proposed_TEMPORAL}} (temporal) and {{ba_Proposed_NOVEL}} (unseen alleles). Both "
-    "pre-specified tests remained significant after Holm correction (paired Hodges–Lehmann difference {{conf_TEMPORAL_LR-A_hl}} "
-    "temporal and {{conf_NOVEL_LR-A_hl}} unseen alleles), also against baselines tuned by cross-validation, but the temporal gain was small and its "
-    "one-pair-per-class interval reached zero. The gain shrank but persisted ({{e2c_NOVELFAM_Proposed_vs_LR-A_hl}}) when whole gene families were withheld. "
+    "pre-specified tests remained significant after Holm correction (Hodges–Lehmann difference {{conf_TEMPORAL_LR-A_hl}} "
+    "temporal, {{conf_NOVEL_LR-A_hl}} unseen alleles), also against tuned baselines, but the temporal gain was small and not robust to "
+    "one-pair-per-class analysis. The gain shrank but persisted ({{e2c_NOVELFAM_Proposed_vs_LR-A_hl}}) when whole gene families were withheld. "
     "Accuracy under random and cluster-disjoint splits was equivalent (±0.02). A hierarchy-only model matched the full model, and "
-    "shuffling the annotations removed the gain, so the benefit appears to reflect mechanism-level information, not masking. "
-    "A catalogue rule recovered every unseen-allele carrier, by construction, but made many more false resistance calls (major errors). "
-    "Under temporal hold-out the error rate was {{h4_Proposed_errflag}}% in isolates carrying elements unseen in training and "
-    "{{h4_Proposed_errunfl}}% in others, so they can be flagged at prediction time. Resistance predictors "
-    "should be validated under shift."
+    "shuffled annotations removed the gain. "
+    "A catalogue rule recovered every carrier by construction but made many more false resistance calls. "
+    "In exploratory safeguard analyses, withholding the 10% least confident calls cut Proposed's balanced error from {{e4m_NOVEL_Proposed_NONE_100_ber}} to "
+    "{{e4m_NOVEL_Proposed_CONF_90_ber}} (unseen alleles), a flag for unseen elements added nothing to confidence, conformal sets covered {{e5m_TEMPORAL_Proposed_RAND_mondrian_cov_R}} of resistant isolates "
+    "under temporal hold-out (nominal 0.90), and ten labelled carriers narrowed the gain over LR-A "
+    "({{e6gain_k0}} to {{e6gain_k10}}) without closing it. Predictors should be validated under shift."
 )
 
 IMPORTANCE = (
     "Sequencing is increasingly used to predict whether a bacterial isolate will resist an antibiotic, but new resistance gene "
-    "variants keep being described, and isolates collected next year will not look exactly like those used for training. We show "
-    "that conventional machine-learning predictors, which treat every resistance allele as an unrelated feature, miss resistance "
-    "more often when the allele is new, and that accuracy from random cross-validation overstates what can be expected in "
+    "variants keep appearing, and isolates collected next year will differ from those used for training. We show "
+    "that conventional predictors, which treat every resistance allele as an unrelated feature, miss resistance "
+    "more often when the allele is new, and that random cross-validation overstates what can be expected in "
     "surveillance. Telling the model that an allele belongs to a known gene family and drug class reduces missed resistance "
-    "under these conditions without loss of accuracy on familiar data. A simple flag for isolates that carry unrecognised "
-    "elements identifies a subset in which errors are several-fold more frequent, which could direct confirmatory phenotypic "
-    "testing. The data are retrospective public surveillance records, so the results are not a clinical validation."
+    "under these conditions without loss of accuracy on familiar data. Withholding the calls the model is least sure about removes "
+    "more error than flagging unrecognised elements, prediction sets promising 90% coverage of resistant isolates fall short under shift, "
+    "and a few newly labelled isolates narrow the remaining gap without closing it. The data are retrospective public surveillance records, not a clinical validation."
 )
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -69,7 +70,7 @@ BODY = [
       "post-dates the training data, nor one that asks whether the way detected elements are encoded changes that loss. A model trained for "
       "Salmonella MIC prediction was reported to be stable over time [[nguyen2019]], but that analysis addressed one species and "
       "one model family."),
-("p", "Richer encodings have been tried. A KEGG-orthology representation outperformed gene presence–absence in <i>Acinetobacter baumannii</i> with validation in an independent cohort [[zheng2026]], and a preprint describes multiscale features (gene clusters, protein domains) analysed by time and location [[ghosh2025]]. Reviews call for prospective temporal and external validation of resistance predictors [[sardar2026]]. As far as their abstracts state, none of these studies withheld alleles from training or compared hierarchy-based encodings of a curated catalogue across species; we read abstracts only, so this statement is limited to what they report there."),
+("p", "Richer encodings have been tried. A KEGG-orthology representation outperformed gene presence–absence in <i>Acinetobacter baumannii</i> with validation in an independent cohort [[zheng2026]], and a preprint describes multiscale features (gene clusters, protein domains) analysed by time and location [[ghosh2025]]. A preprint couples the WHO mutation knowledge graph with a neural genomic model for <i>Mycobacterium tuberculosis</i> and issues laboratory follow-up flags for uncertain predictions [[garg2026kgtrace]]. Reviews call for prospective temporal and external validation of resistance predictors [[sardar2026]]. As far as their abstracts state, none of these studies withheld alleles from training or compared hierarchy-based encodings of a curated catalogue across species; we read abstracts only, so this statement is limited to what they report there."),
 ("p", "Biologically, an unseen allele is rarely unrelated to the training data. A new <i>bla</i><sub>CTX-M</sub> variant belongs to a known "
       "family of extended-spectrum β-lactamases [[bush2010]], and a new substitution at a known <i>gyrA</i> codon acts on the same "
       "target as the substitutions already seen [[hooper2015]]. A model that treats every allele as an independent indicator "
@@ -81,7 +82,9 @@ BODY = [
       "cluster-disjoint and unseen-allele evaluation compared with random splits? Second, does adding hierarchy and "
       "class features, together with allele-masking augmentation that forces the model to rely on them, reduce that loss without harming "
       "performance on familiar data? Third, which component is responsible, and can the isolates for which the model is least "
-      "reliable be identified at prediction time? We answer these on a public data set of {{n_isolates}} isolates and {{n_pairs}} "
+      "reliable be identified at prediction time? A fourth, exploratory question followed: whether a deployed predictor can be made safer under these shifts by "
+      "abstaining on uncertain calls, by conformal prediction sets or by adding a few newly labelled isolates. Conformal prediction has been applied to patient-level resistance prediction from clinical data [[indadiaz2026]]; "
+      "in the literature we searched we did not find it, or abstention, evaluated for genotype-based prediction under unseen-allele and temporal shift. We answer these questions on a public data set of {{n_isolates}} isolates and {{n_pairs}} "
       "species–drug pairs, with the hypotheses, splits and statistics fixed in a protocol that was committed before any model was "
       "evaluated."),
 
@@ -236,7 +239,7 @@ BODY = [
       "{{h4_LR-A_errflag}}% and {{h4_LR-A_errunfl}}%. Reviewing only the flagged isolates would cover {{triage_TEMPORAL_Proposed_workload}}% of calls "
       "and contain {{triage_TEMPORAL_Proposed_capture}}% of the Proposed model's errors (a {{triage_TEMPORAL_Proposed_lift}}-fold enrichment). "
       "Under unseen-allele hold-out the flag marked {{triage_NOVEL_Proposed_workload}}% of calls and {{triage_NOVEL_Proposed_capture}}% of the errors "
-      "({{triage_NOVEL_Proposed_lift}}-fold enrichment; Supplementary Table S8B)."),
+      "({{triage_NOVEL_Proposed_lift}}-fold enrichment; Supplementary Table S8B). Whether the flag adds anything to the model's own confidence is examined in the section on deployment safeguards."),
 ("p", "The flag also localises the benefit of the proposed encoding. Among unflagged isolates the Proposed model and LR-A made the same "
       "errors at the same rate under unseen-allele hold-out ({{flagerr_NOVEL_Proposed_un}}% and {{flagerr_NOVEL_LR-A_un}}%), whereas among flagged isolates "
       "the error rate was {{flagerr_NOVEL_Proposed_fl}}% for Proposed and {{flagerr_NOVEL_LR-A_fl}}% for LR-A. Sensitivity for carriers of withheld alleles "
@@ -282,6 +285,51 @@ BODY = [
  "Gain in balanced accuracy of the Proposed model over LR-A by species and drug class, under unseen-allele (left) and temporal "
  "(right) hold-out. Cells show the mean over species–drug pairs; numbers give the number of pairs."),
 
+("h2", "Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)"),
+("p", "The unseen-element flag is binary and says nothing about how reliable an individual call is. We therefore asked whether three standard safeguards make deployment under shift safer, "
+      "using the same pair-splits: abstaining on uncertain calls (E4), class-conditional conformal prediction (E5) and adapting the model with a few newly labelled isolates (E6). "
+      "The designs, expected outcomes and primary tests were written into the deviation log (D7) and committed before any of the three was run. All three are exploratory; the five primary tests (two, two and one) were "
+      "Holm-adjusted within each family."),
+("p", "<i>Abstention.</i> Each test isolate received a novelty level (0, no allele-level element absent from training; 1, at least one such element whose gene family or residue site was seen in training; 2, "
+      "at least one whose most specific hierarchy node was itself unseen) and a confidence score from the predicted probability. Withholding the 10% of calls with the lowest confidence lowered the balanced error of the calls the "
+      "Proposed model kept from {{e4m_NOVEL_Proposed_NONE_100_ber}} to {{e4m_NOVEL_Proposed_CONF_90_ber}} under unseen-allele hold-out and from {{e4m_TEMPORAL_Proposed_NONE_100_ber}} to {{e4m_TEMPORAL_Proposed_CONF_90_ber}} under temporal hold-out, "
+      "removing {{e4m_NOVEL_Proposed_CONF_90_cap_err}}% and {{e4m_TEMPORAL_Proposed_CONF_90_cap_err}}% of its errors (random withholding removes 10%; Fig. 7a, b; Table 7). Withholding by novelty level alone was less effective "
+      "({{e4m_NOVEL_Proposed_LEVEL_90_ber}} and {{e4m_TEMPORAL_Proposed_LEVEL_90_ber}}; {{e4m_NOVEL_Proposed_LEVEL_90_cap_err}}% and {{e4m_TEMPORAL_Proposed_LEVEL_90_cap_err}}% of errors), and adding the level to the confidence score did not help. "
+      "For the Proposed model, the pre-specified combined rule (confidence + 0.5 × level) left slightly more error than confidence alone: the paired difference was {{e4c_NOVEL_Proposed_COMB_l0p5_vs_CONF_90_hlci}} under unseen-allele hold-out "
+      "(Holm-adjusted p {{e4c_NOVEL_Proposed_COMB_l0p5_vs_CONF_90_pholm}}) and {{e4c_TEMPORAL_Proposed_COMB_l0p5_vs_CONF_90_hlci}} under temporal hold-out (Holm-adjusted p {{e4c_TEMPORAL_Proposed_COMB_l0p5_vs_CONF_90_pholm}}), "
+      "where a positive difference means more error. The differences are about half a percentage point of balanced error, in the same direction in most pairs and unfavourable to the combined rule, so the expectation that the novelty level would add to confidence was not met. "
+      "For LR-A and GBT-A the intervals of the same difference included zero (LR-A {{e4c_NOVEL_LR_A_COMB_l0p5_vs_CONF_90_hlci}} and {{e4c_TEMPORAL_LR_A_COMB_l0p5_vs_CONF_90_hlci}}; GBT-A {{e4c_NOVEL_GBT_A_COMB_l0p5_vs_CONF_90_hlci}} and {{e4c_TEMPORAL_GBT_A_COMB_l0p5_vs_CONF_90_hlci}}; Supplementary Table S18C). "
+      "The model's own confidence was therefore the better abstention signal, and the novelty flag added nothing to it."),
+("p", "Error did not rise steadily with novelty level. For the Proposed model it was {{e4lvl_NOVEL_Proposed_0_err}}%, {{e4lvl_NOVEL_Proposed_1_err}}% and {{e4lvl_NOVEL_Proposed_2_err}}% at levels 0, 1 and 2 under unseen-allele hold-out "
+      "({{e4lvl_TEMPORAL_Proposed_0_err}}%, {{e4lvl_TEMPORAL_Proposed_1_err}}% and {{e4lvl_TEMPORAL_Proposed_2_err}}% under temporal hold-out; Supplementary Table S18A). Level 1 was above level 0 under unseen-allele hold-out (pair-level difference "
+      "{{e4l_NOVEL_level1_vs_level0_hlci}}) and, less clearly, under temporal hold-out ({{e4l_TEMPORAL_level1_vs_level0_hlci}}), but level 2 was not clearly above level 1 ({{e4l_NOVEL_level2_vs_level1_hlci}} and {{e4l_TEMPORAL_level2_vs_level1_hlci}}). "
+      "For the allele-level models the order under unseen-allele hold-out was reversed: error was {{e4lvl_NOVEL_LR_A_1_err}}% (LR-A) and {{e4lvl_NOVEL_GBT_A_1_err}}% (GBT-A) at level 1 and {{e4lvl_NOVEL_LR_A_2_err}}% and {{e4lvl_NOVEL_GBT_A_2_err}}% at level 2. "
+      "We did not investigate this. A possible explanation, untested here, is that level 1 is enriched for the withheld catalogue-matched alleles, which an allele-level model misses, whereas level 2 also contains unseen elements of other genes."),
+("p", "<i>Conformal prediction.</i> Class-conditional split-conformal sets are meant to contain the true class with a stated probability for each class. We calibrated them at a nominal 90% on a random 25% of the training fold and report means over the {{e5m_NOVEL_LR_A_RAND_mondrian_cov_R_n}} pairs ({{e5_matched_NOVEL}} of {{e5_ps_NOVEL}} pair-splits) for which a shift-simulating calibration set could be built, so that all designs are compared on the same pair-splits. Under unseen-allele hold-out the mean coverage of resistant isolates was "
+      "{{e5m_NOVEL_LR_A_RAND_mondrian_cov_R}} for LR-A and {{e5m_NOVEL_Proposed_RAND_mondrian_cov_R}} for Proposed, and {{e5m_NOVEL_LR_A_RAND_mondrian_cov_R_share85}}% and {{e5m_NOVEL_Proposed_RAND_mondrian_cov_R_share85}}% of the pairs reached at least 0.85; "
+      "resistant carriers of the withheld alleles were covered in {{e5m_NOVEL_LR_A_RAND_mondrian_cov_R_car}} and {{e5m_NOVEL_Proposed_RAND_mondrian_cov_R_car}} of cases. Under temporal hold-out, coverage of resistant isolates was {{e5m_TEMPORAL_LR_A_RAND_mondrian_cov_R}} and "
+      "{{e5m_TEMPORAL_Proposed_RAND_mondrian_cov_R}}. A single threshold for both classes (marginal) covered resistant isolates worse ({{e5m_NOVEL_LR_A_RAND_marginal_cov_R}} for LR-A and {{e5m_NOVEL_Proposed_RAND_marginal_cov_R}} for Proposed under unseen-allele hold-out)."),
+("p", "Calibration data that simulate the shift (the unseen-allele procedure applied inside the training fold) raised the coverage of resistant isolates by LR-A to {{e5m_NOVEL_LR_A_SIM_mondrian_cov_R}} (difference from random calibration {{e5c_NOVEL_LR_A_cov_R_SIM_vs_RAND_hlci}}) "
+      "and that of carriers to {{e5m_NOVEL_LR_A_SIM_mondrian_cov_R_car}}, but enlarged the sets (mean size {{e5m_NOVEL_LR_A_SIM_mondrian_size}} against {{e5m_NOVEL_LR_A_RAND_mondrian_size}}) and lowered the accuracy of the underlying model "
+      "({{e5m_NOVEL_LR_A_SIM_mondrian_ba_base}} against {{e5m_NOVEL_LR_A_RAND_mondrian_ba_base}}), because the simulated carriers leave the training set. For Proposed it made no detectable difference "
+      "({{e5c_NOVEL_Proposed_cov_R_SIM_vs_RAND_hlci}}; Holm-adjusted p {{e5c_NOVEL_Proposed_cov_R_SIM_vs_RAND_pholm}}). Under temporal hold-out, calibrating on the most recent 25% of the training fold did not change the coverage of resistant isolates by Proposed "
+      "({{e5c_TEMPORAL_Proposed_cov_R_LAST_vs_RAND_hlci}}; Holm-adjusted p {{e5c_TEMPORAL_Proposed_cov_R_LAST_vs_RAND_pholm}}), and no design for either model brought it to the nominal level (range {{e5_temporal_covR_min}} to {{e5_temporal_covR_max}}). "
+      "Both pre-specified conformal contrasts were therefore null. The shift-simulating calibration is matched to the unseen-allele design by construction and has no counterpart in practice. "
+      "The higher coverage of Proposed than LR-A under random calibration ({{e5cm_NOVEL_RAND_cov_R_hlci}} under unseen-allele hold-out) uses the same procedure for both models and probably reflects the higher accuracy of Proposed under shift, not a better calibration method (we did not test this). "
+      "Empty sets, which act as abstentions, were {{e5m_NOVEL_Proposed_RAND_mondrian_p_empty_pct}}% of Proposed calls under unseen-allele hold-out (Supplementary Table S19A)."),
+("p", "<i>Adaptation.</i> If a surveillance programme can label a few isolates that carry the new alleles, how fast does an allele-level baseline close the gap? In {{e6_n_pairs}} pairs with at least {{e6_min_carriers}} carriers, we reserved ten carriers of the withheld alleles per draw "
+      "({{e6_n_draws}} draws; mean {{e6_mean_carriers}} carriers), added k = 0, 1, 3 or 10 of them to the training set and tested on the remaining isolates (Fig. 7d; Table 7). Balanced accuracy of LR-A rose from {{e6m_LR_A_k0_ba}} to {{e6m_LR_A_k10_ba}}, "
+      "that of GBT-A from {{e6m_GBT_A_k0_ba}} to {{e6m_GBT_A_k10_ba}} and that of Proposed from {{e6m_Proposed_k0_ba}} to {{e6m_Proposed_k10_ba}} (GBT-A changed little until k = 10, which we did not investigate); the catalogue rule R1, which does not learn, stayed at {{e6m_R1_k0_ba}}. "
+      "Recall of resistant carriers rose from {{e6m_LR_A_k0_car_recall_pct}}% to {{e6m_LR_A_k10_car_recall_pct}}% for LR-A, from {{e6m_GBT_A_k0_car_recall_pct}}% to {{e6m_GBT_A_k10_car_recall_pct}}% for GBT-A and from {{e6m_Proposed_k0_car_recall_pct}}% to {{e6m_Proposed_k10_car_recall_pct}}% for Proposed. "
+      "The gain of Proposed over LR-A therefore fell from {{e6gain_k0}} to {{e6gain_k10}}. The pre-specified primary contrast, the gain at k = 0 minus the gain at k = 10, was {{e6_primary_hlci}} "
+      "(Holm-adjusted p {{e6_primary_pholm}}; wins/ties/losses {{e6_primary_wtl}}, a win being a pair with a larger gain at k = 0). The gain at k = 10 remained positive ({{e6c_LR_A_k10_hlci}}), and no tested k brought LR-A within 0.01 balanced accuracy of Proposed "
+      "(Supplementary Table S20). The carriers were drawn at random from all withheld alleles, which is more favourable to the baseline than labelled carriers of a single new allele."),
+("table", "table7"),
+("fig", "fig9_deployment_safeguards.png", "Fig. 7",
+ "Deployment safeguards (exploratory). (a, b) Balanced error of the calls retained after withholding the 10% of calls chosen by each rule, under unseen-allele (a) and temporal (b) hold-out. "
+ "(c) Mean coverage of resistant isolates by class-conditional conformal sets under random, shift-simulating and most-recent calibration; the dashed line is the nominal 0.90. "
+ "(d) Balanced accuracy when k labelled carriers of the withheld alleles are added to the training set. Points are means over species–drug pairs; intervals and tests are in Supplementary Tables S18–S20."),
+
 ("h2", "Robustness, cross-species and cross-programme transfer"),
 ("p", "Perturbation experiments (Supplementary Table S5, Fig. S1) showed Proposed to be at least as accurate as LR-A in every "
       "setting. Randomly removing 30% of the detected elements at test time, to simulate missed detections, cost all learned models about 0.10 balanced accuracy "
@@ -322,10 +370,14 @@ BODY = [
       "alleles that match the drug's a-priori mechanism, by design the hardest case for an allele-level model and the one in which hierarchy "
       "features should help most. The unseen-allele gain should therefore be read as an upper-range estimate for catalogue-matched alleles, and the "
       "temporal gain over a tuned allele-level model, about one percentage point, as a more cautious estimate of what might be expected in routine surveillance."),
-("p", "The unseen-element flag is a practical by-product. It needs no extra model, and error rates were several-fold higher in "
-      "flagged isolates, which could direct confirmatory phenotypic testing. It is not a calibrated uncertainty estimate, and we did not compare it with "
-      "conformal or other confidence-based approaches [[indadiaz2026]]. The flagged subset is large under temporal shift ({{triage_TEMPORAL_Proposed_workload}}% of calls), and "
-      "the flag captured only {{triage_TEMPORAL_Proposed_capture}}% of errors, because many errors involve known mechanisms and phenotype–genotype discordance."),
+("p", "The unseen-element flag is a practical by-product: error rates were several-fold higher in flagged isolates. It is a weaker guide to which calls to distrust than the model's own confidence, however. "
+      "The flagged subset is large under temporal shift ({{triage_TEMPORAL_Proposed_workload}}% of calls) and captured only {{triage_TEMPORAL_Proposed_capture}}% of errors, because many errors involve known mechanisms and phenotype–genotype discordance, "
+      "and in the safeguard analyses abstaining on confidence removed more error than abstaining on novelty level ({{e4m_NOVEL_Proposed_CONF_90_cap_err}}% against {{e4m_NOVEL_Proposed_LEVEL_90_cap_err}}% of errors under unseen-allele hold-out), "
+      "while the combination did not improve on confidence. We therefore recommend confidence-based abstention, with the flag reserved for reporting which isolates carry elements the model has not seen. "
+      "Conformal prediction did not provide the stated coverage under shift for either model, as expected when the test data are not exchangeable with the calibration data; only a calibration set that already contained simulated unseen alleles raised the coverage of an allele-level model, and the Proposed model did not need it under unseen-allele hold-out "
+      "(coverage {{e5m_NOVEL_Proposed_RAND_mondrian_cov_R}} with random calibration), while no tested design repaired the temporal shortfall. A few labelled carriers narrowed the advantage of the hierarchy encoding but left it positive ({{e6c_LR_A_k10_hlci}} at ten carriers), "
+      "so hierarchy features and sample-efficient updating are complementary. Conformal prediction has been used for patient-level resistance prediction [[indadiaz2026]]; to our knowledge this is its first evaluation, together with abstention and adaptation, for genotype-based prediction under unseen-allele and temporal shift, "
+      "and our search for these three safeguards was limited to titles and abstracts in PubMed, OpenAlex and arXiv (queries and hits are in the review evidence of the submission package)."),
 ("p", "The models are research tools for studying robustness and are not a diagnostic or a substitute for phenotypic susceptibility testing. Even the best model made major errors "
       "(very major error rate {{vme_Proposed_NOVEL}} under unseen-allele hold-out, and {{vme_Proposed_TEMPORAL}} under temporal hold-out) that would be unacceptable for stand-alone use in individual patient management, "
       "and the data are retrospective surveillance isolates, not a clinical cohort. The practical use we envisage is at population level, to monitor whether a genotype-based predictor is still reliable, and to choose which isolates to send for confirmatory phenotypic testing."),
@@ -344,11 +396,14 @@ BODY = [
       "independent external data set was available beyond the held-out bioprojects. (viii) For test isolates whose allele-level genotype also occurs in the training set, a majority-phenotype lookup was wrong for {{leak_RAND_err}}–{{leak_TEMPORAL_err}}% "
       "(Results), so part of the error reflects genotype–phenotype discordance or phenotyping noise that no genotype-only model can resolve. (ix) The genotype lists do not record whether an element is plasmid-borne or chromosomal, its copy number or its expression, and "
       "elements are detected in assemblies, so partial or collapsed assemblies can hide or mis-assign them; the hierarchy features encode what the catalogue says about an element, not the genetic context that may modulate its effect. "
-      "(x) The species groups are as defined by Pathogen Detection and are not strictly single species, and the numbers of isolates differ widely between groups (Table 1), so unweighted averages over pairs are not averages over isolates; the isolate-weighted sensitivity analysis addresses this."),
+      "(x) The species groups are as defined by Pathogen Detection and are not strictly single species, and the numbers of isolates differ widely between groups (Table 1), so unweighted averages over pairs are not averages over isolates; the isolate-weighted sensitivity analysis addresses this. "
+      "(xi) The safeguard analyses (E4–E6) are exploratory, were specified before they were run but after the main results were known, and use the first model seed only. The shift-simulating calibration is matched to the unseen-allele design by construction; the novelty levels depend on the AMRFinderPlus hierarchy and ignore the genetic background; "
+      "in E6 the labelled carriers are drawn at random from all withheld alleles and one reserved set is used per draw; and conformal coverage is reported as a mean over pairs and says nothing about any single pair. "),
 ("h2", "Conclusion"),
 ("p", "Genome-based resistance predictors should be evaluated under the shifts they will meet, namely time, lineage and new alleles, and not only under random "
       "splits. A hierarchy-aware encoding of resistance elements is a simple, cheap and interpretable way to reduce the loss under these shifts, with no cost on familiar "
-      "data, and a subset of isolates with several-fold higher error rates can be flagged from the genotype alone, although the flag captures only a minority of errors under temporal shift. Catalogue rules remain a "
+      "data. Abstaining on the model's own confidence is a better safeguard than flagging unseen elements, conformal prediction sets did not deliver their nominal coverage of resistant isolates under shift unless "
+      "the calibration data simulated it, and a few labelled isolates narrow but do not remove the advantage of the hierarchy encoding. Catalogue rules remain a "
       "useful complement when sensitivity to new alleles or transfer to a new species is the priority."),
 
 ("h1", "MATERIALS AND METHODS"),
@@ -359,7 +414,7 @@ BODY = [
       "deviations log (experiments/DEVIATIONS.md). The confirmatory family comprises two hypotheses (H1, unseen-allele hold-out; H2, temporal "
       "hold-out), each tested for Proposed against LR-A, GBT-A and R1 (six tests, Holm-corrected). Equivalence on familiar data (H3), the "
       "association between the unseen-element flag and error (H4), the comparison with catalogue rules (H5), the ablation and the robustness experiments are "
-      "exploratory."),
+      "exploratory, as are the abstention, conformal and adaptation analyses (E4–E6), whose designs and primary tests were committed to the deviation log (D7) before they were run."),
 ("h2", "Data"),
 ("p", "We downloaded the NCBI Pathogen Detection AMR metadata files (latest_snps; retrieved 2026-12-15) for <i>Escherichia coli</i>/<i>Shigella</i>, "
       "<i>Salmonella</i>, <i>Klebsiella</i>, <i>Campylobacter</i>, <i>Staphylococcus aureus</i>, <i>Pseudomonas aeruginosa</i>, <i>Acinetobacter</i> and "
@@ -445,6 +500,18 @@ BODY = [
       "carrier isolates were assigned to the test set together with 20% of the remaining isolates, with eight seeds per pair and the same skip rules as for the allele-level design. "
       "R1, LR-A, GBT-A, LR-H, GBT-MR and Proposed were run without tuning. Dose–response. For each pair, the gain of Proposed over LR-A was related to the share of unseen-element occurrences whose family or site, any hierarchy ancestor or class had been seen in training "
       "by Spearman rank correlation. All three analyses were defined after the main results were seen (deviation log, D5); p-values are unadjusted or Benjamini–Hochberg adjusted within the family and are descriptive."),
+("h2", "Deployment safeguards (exploratory)"),
+("p", "Abstention (E4). The novelty level of a test isolate was 0 if it carried no allele-level element absent from the training fold, 1 if it carried at least one such element whose most specific hierarchy node (gene family or residue site) occurred in training, "
+      "and 2 if at least one such element had an unseen or missing node. The uncertainty score was confidence, 1 − |2p − 1|, with p the predicted probability of resistance; the combined score added λ × level to it (λ = 0.5 pre-specified; 0.25, 1 and 2 as sensitivity analyses). "
+      "In each pair-split the 10% (and 20%) of test calls with the highest score were withheld, with ties broken by a seeded random key, and the balanced error of the retained calls was computed; random withholding is the mean of 20 draws. "
+      "A second level variable counted only unseen core elements with a drug-table subclass (the 'drug-relevant' rules in Supplementary Table S18B). Pairs were the unit of analysis. The primary contrasts compared the combined rule with confidence alone for the Proposed model in each regime (two tests, Holm). "
+      "Conformal prediction (E5). Per pair-split the training fold was divided into a proper training set and a calibration set. The non-conformity score was one minus the predicted probability of the true class, and the threshold was the finite-sample quantile at level ⌈(n + 1)(1 − α)⌉/n, α = 0.10, "
+      "computed separately for each class (class-conditional, or Mondrian) and set to infinity when a class had fewer than nine calibration isolates; a single threshold on all calibration isolates (marginal) was run as an ablation. Calibration sets were a stratified random 25% of the training fold (RAND), "
+      "the withheld-allele procedure of the NOVEL regime applied inside the training fold with seed 0 (SIM; random calibration was used where no such split was feasible, and the comparison is restricted to pair-splits where it was) and, for TEMPORAL only, the most recent 25% (LAST). "
+      "LR-A and Proposed were refitted on the proper training set. The primary contrasts, for Proposed, were the coverage of resistant isolates with SIM minus RAND under unseen-allele hold-out and LAST minus RAND under temporal hold-out (two tests, Holm). "
+      "Adaptation (E6). For pair-draws of the unseen-allele design with at least 15 carriers, ten carriers were reserved by a seeded draw; the test set was the original test set minus the reserved carriers, and k = 0, 1, 3 or 10 of the reserved carriers were added to the training set before LR-A, GBT-A and Proposed were refitted "
+      "(R1 as a fixed reference). The primary contrast was the gain of Proposed over LR-A at k = 0 minus that at k = 10, per pair. All three analyses use the first model seed. Intervals are species-clustered bootstrap intervals; all comparisons are paired over pairs, with Hodges–Lehmann differences as for the main analysis, "
+      "Holm adjustment within the primary family of each experiment and Benjamini–Hochberg adjustment of the remaining comparisons (deviation log, D7). The Wilcoxon p-values ignore the clustering of pairs within species and are anti-conservative, so the clustered intervals are the more cautious summary."),
 ("h2", "Robustness, efficiency and leakage audit"),
 ("p", "Robustness experiments, under GROUP and TEMPORAL splits, randomly flipped 5% or 10% of training labels, removed 10% or 30% of the detected elements at test time, trained on 10%, 25% or 50% of the training data, "
       "or down-sampled the minority class to 50% or 20%. They covered R1, LR-A, GBT-A and Proposed. The leakage audit counted, for each regime, the share of test "
@@ -457,7 +524,7 @@ BODY = [
       "a decision recorded before the new results were inspected (experiments/DEVIATIONS.md, D4). The two runs agreed closely: the largest difference in mean balanced accuracy was {{rr_max_abs_mean_ba_change_nonnovel}} in the regimes without withheld alleles and {{rr_max_abs_mean_ba_change_novel}} under unseen-allele hold-out, "
       "the largest change in a confirmatory Hodges–Lehmann difference was {{rr_max_hl_change}}, and the per-pair differences between Proposed and LR-A were correlated at r = {{rr_NOVEL_corr}} (unseen alleles) and {{rr_TEMPORAL_corr}} (temporal) between runs (Supplementary Table S16). "
       "A complete re-run of every stage in a fresh clone first reproduced all compared result files (CSV and JSON) except one exploratory experiment (element dropout in the robustness analysis), which showed the same hash-order dependence; it was corrected and re-run together with everything derived from it (D6), "
-      "and a complete re-run of the corrected code in a second fresh clone under a different hash seed then reproduced every compared result file to within 1e-9 (final audit in the submission package). "
+      "and a complete re-run of the corrected code in a second fresh clone under a different hash seed then reproduced every compared result file to within 1e-9 (final audit in the submission package). The stages for the safeguard analyses (E4–E6) were added later and were re-run on their own in a third fresh clone under another hash seed, which reproduced their six result files to within 1e-9 and the novelty-level table exactly; they were not part of the complete re-run. "
       "Every number reported in this paper is read from a machine-generated result file, and a claim-to-source map is provided with the submission package."),
 ("h1", "DATA AND CODE AVAILABILITY"),
 ("p", "The input data are public NCBI Pathogen Detection and AMRFinderPlus files; the compressed snapshot used here, all source code, configuration, protocol and "
@@ -478,4 +545,7 @@ TABLE_CAPTIONS = {
               "was better, tied or worse).",
     "table5": "Ablation and negative control. Mean balanced accuracy over pairs (95% species-clustered interval) for each variant. The last two rows shuffle the hierarchy and class annotations among elements (negative control; exploratory).",
     "table6": "Recovery of withheld alleles by gene family under unseen-allele hold-out: share of resistant carriers predicted resistant (%). Families with at least five species–drug pairs, ordered by number of carrier draws; example withheld alleles are the most frequent in each family. Carrier draws are counted once per draw, so isolates can recur across draws and pairs. R1 recovers every carrier by construction.",
+    "table7": "Deployment safeguards (exploratory; means over species–drug pairs). Panel A: balanced error of the calls retained after withholding the 10% of calls chosen by each rule (lower is better). "
+              "Panel B: coverage of resistant isolates by class-conditional split-conformal sets, nominal 0.90; shift-simulating calibration applies the unseen-allele procedure inside the training fold, and the most recent 25% of the training fold applies to temporal hold-out only. "
+              "Panel C: balanced accuracy when k labelled carriers of the withheld alleles are added to the training set (unseen-allele design only). Intervals and tests are in Supplementary Tables S18–S20.",
 }

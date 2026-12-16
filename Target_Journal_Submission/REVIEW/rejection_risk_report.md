@@ -1,6 +1,6 @@
 # Rejection-risk report (phase 41)
 
-> Written by the author-agent after ten *internal* review rounds (`review_01.md` … `review_10.md`, `final_audit.md`). The reviews are self-conducted and are not independent peer review. Numbers are filled from the machine-generated result files of the deterministic run 2 and the exploratory experiments E1–E3.
+> Written by the author-agent after ten *internal* review rounds (`review_01.md` … `review_10.md`, `final_audit.md`). The reviews are self-conducted and are not independent peer review. Numbers are filled from the machine-generated result files of the deterministic run 2 and the exploratory experiments E1–E6.
 >
 > **This report does not claim that the risk of rejection is zero and does not predict acceptance.** Each entry gives RISK, EVIDENCE, SEVERITY, MITIGATION and WHETHER FIXED. "Not fixable here" means that no computation inside this project can remove the risk.
 
@@ -30,12 +30,13 @@ Target journal: **mBio (American Society for Microbiology)** — chosen from 80+
 * **SEVERITY.** High.
 * **MITIGATION.** The claim is the *quantification* across 108 species–drug pairs under controlled shifts, with a negative control, ablations and the error analysis, not a new model class. The Introduction and the cover letter say "to our knowledge" and "we read abstracts only".
 * **FIXED?** Partly: claims narrowed and hedged; novelty cannot be proved.
+* **ADDED AFTER THE READINESS DECISION (E4–E6, `DEVIATIONS.md` D7).** To strengthen novelty beyond the encoding itself, three safeguard analyses were pre-specified and then run: abstention (E4), class-conditional conformal prediction (E5) and adaptation with a few labelled carriers (E6). A fresh scan (PubMed, then OpenAlex and arXiv; titles and abstracts only; `evidence/prior_art_rescan3.py`, `prior_art_rescan4.py`) found conformal prediction for patient-level clinical data (reference 27, in mBio) and for MALDI-TOF spectra, but no study of the three safeguards for genotype-based prediction under unseen-allele or temporal shift. **The outcome is mixed and is reported as such:** E6 confirmed its expectation (the advantage of the hierarchy encoding shrinks with labelled carriers but is still +0.015 at k = 10); E4 did not (confidence is the better abstention signal and the novelty level adds nothing; the combined rule left slightly more error for Proposed, +0.004 and +0.005); both E5 primary contrasts were null and no calibration design restored nominal coverage under temporal hold-out. Residual risk: a reviewer may read E4–E6 as an unfocused add-on or as diluting the message; the negative findings are the honest contribution (they say what does *not* work as a safeguard) and the earlier flag claims were tempered accordingly.
 
 ## 2. Methodology
 * **RISK.** (a) Unseen alleles are simulated by withholding catalogue alleles chosen with the same catalogue that supplies the hierarchy (circularity). (b) The design never withholds a new class. (c) Hyper-parameters of the proposed model were set by the author.
 * **EVIDENCE.** The gain vanishes when hierarchy annotations are shuffled (negative control, review 10, Candidate 1). 99% of unseen occurrences had their class seen. E2 (whole-family hold-out): gain over LR-A +0.020 (95% CI +0.008 to +0.076), over R1 +0.035 (95% CI -0.028 to +0.152). E1: inner-cross-validation tuning moved mean balanced accuracy by at most 0.007.
 * **SEVERITY.** Medium–high.
-* **MITIGATION.** E1, E2, E3, the shuffle control and a C sweep; wording ("withheld", "unseen in training"); Limitation (iii).
+* **MITIGATION.** E1, E2, E3, the shuffle control and a C sweep; for E4–E6 the designs, expectations and primary tests were committed before the runs (D7), results are reported whatever their direction, and two caveats are stated: the shift-simulating calibration is matched to the unseen-allele test design by construction, and the labelled carriers of E6 are drawn at random from all withheld alleles; wording ("withheld", "unseen in training"); Limitation (iii).
 * **FIXED?** Partly. A design with truly new mechanisms or an independent cohort is out of reach here.
 
 ## 3. Dataset
@@ -54,7 +55,7 @@ Target journal: **mBio (American Society for Microbiology)** — chosen from 80+
 
 ## 5. Reproducibility
 * **RISK.** A reader cannot re-run the pipeline; results depend on library versions or the hash seed; no persistent identifier for code and data.
-* **EVIDENCE.** Two dependences on the Python string-hash seed were found by fresh-clone audits and fixed: the feature-vocabulary order (DEVIATIONS D4; the whole pipeline was re-run and the re-run became the primary result set) and the order in which the element-dropout experiment visits elements (D6; the robustness stage and everything downstream were re-run). Final audit (`final_audit.md`, phase 35, six rounds): fresh clones from GitHub under different hash seeds; 29 unit tests pass; three species–drug pairs re-computed agree with the committed results (maximum absolute difference 1.1e-16); and a complete re-run of every stage of the final code in a fresh clone reproduced `raw_results.csv` exactly (76,478 rows, difference 0.0) and all 26 compared CSV and JSON result files within 1e-9. Other CPU architectures, operating systems and package versions were not tested. Quick mode crashed twice (statistics stage, tables stage) and the default stage list of full mode omitted eight post hoc stages; the audits found these and they are fixed.
+* **EVIDENCE.** Two dependences on the Python string-hash seed were found by fresh-clone audits and fixed: the feature-vocabulary order (DEVIATIONS D4; the whole pipeline was re-run and the re-run became the primary result set) and the order in which the element-dropout experiment visits elements (D6; the robustness stage and everything downstream were re-run). Final audit (`final_audit.md`, phase 35, seven rounds; the E4–E6 stages were re-run on their own in a fresh clone and reproduced, but were not part of a complete re-run of all stages): fresh clones from GitHub under different hash seeds; 35 unit tests pass; three species–drug pairs re-computed agree with the committed results (maximum absolute difference 1.1e-16); and a complete re-run of every stage of the final code in a fresh clone reproduced `raw_results.csv` exactly (76,478 rows, difference 0.0) and all 26 compared CSV and JSON result files within 1e-9. Other CPU architectures, operating systems and package versions were not tested. Quick mode crashed twice (statistics stage, tables stage) and the default stage list of full mode omitted eight post hoc stages; the audits found these and they are fixed.
 * **SEVERITY.** Low–medium.
 * **MITIGATION.** Pinned requirements, data snapshot with provenance, one entry point, README with run times and a verification procedure, `scripts/compare_results.py`.
 * **FIXED?** Mostly. Still open: a repository DOI and a licence (authors), and last-digit differences for LightGBM and PyTorch on other CPU architectures.
@@ -68,16 +69,16 @@ Target journal: **mBio (American Society for Microbiology)** — chosen from 80+
 
 ## 7. Generalisation
 * **RISK.** Results may not carry over to other species, other catalogues, other databases, prospective use, or genuinely new mechanisms.
-* **EVIDENCE.** Review 05. Whole-family hold-out halves the gain over LR-A on the same pairs (+0.063 to +0.039); leave-one-species-out: R1 0.809, Proposed 0.791, LR-A 0.732. The temporal gain has no demonstrated mechanism (dose–response ρ = −0.11, p = 0.291).
+* **EVIDENCE.** Review 05. Whole-family hold-out halves the gain over LR-A on the same pairs (+0.063 to +0.039); leave-one-species-out: R1 0.809, Proposed 0.791, LR-A 0.732. The temporal gain has no demonstrated mechanism (dose–response ρ = −0.11, p = 0.291). Conformal sets did not reach the nominal coverage of resistant isolates under temporal hold-out for either model (0.849 to 0.883); a calibration set that simulates the shift helped an allele-level model but is not available in practice.
 * **SEVERITY.** High.
 * **MITIGATION.** Claims scoped; the manuscript states that the catalogue rule remains useful when sensitivity to new alleles or transfer to a new species is the priority.
 * **FIXED?** No.
 
 ## 8. Writing
-* **RISK.** Dense text; long supplement (21 pages); mixed vocabulary ("unseen", "withheld", "novel" in code); abstract of 248 words close to the assumed limit; reviewers may find the exploratory analyses distracting.
+* **RISK.** Dense text; long supplement (28 pages); mixed vocabulary ("unseen", "withheld", "novel" in code); abstract of 248 words close to the assumed limit; reviewers may find the exploratory analyses distracting.
 * **EVIDENCE.** Review 07 and the consistency audit: no unresolved placeholders, tables and figures cited in order, reference numbering consistent, no inflated wording.
 * **SEVERITY.** Low–medium.
-* **MITIGATION.** Terminology unified; exploratory analyses confined to labelled subsections and the supplement; plain-language Importance statement (141 words).
+* **MITIGATION.** Terminology unified; exploratory analyses confined to labelled subsections and the supplement; plain-language Importance statement (147 words).
 * **FIXED?** Mostly. A native-speaker or domain-editor pass is advisable.
 
 ## 9. Target-journal formatting
@@ -89,7 +90,7 @@ Target journal: **mBio (American Society for Microbiology)** — chosen from 80+
 
 ## 10. Citation
 * **RISK.** A reference does not support the sentence that cites it; a reference is missing or wrong; relevant work is absent.
-* **EVIDENCE.** 43 citations. Every DOI of the 37 DOI-bearing references resolves to the cited title, first author, year and journal (Crossref); abstracts of 28 were read against the citing sentence; four mis-attachments were found and fixed; nine references (classical statistics and ecology methods papers) were not read against the text; no full texts were read.
+* **EVIDENCE.** 44 citations. Every DOI of the 37 DOI-bearing references resolves to the cited title, first author, year and journal (Crossref); abstracts of 28 were read against the citing sentence; four mis-attachments were found and fixed; nine references (classical statistics and ecology methods papers) were not read against the text; no full texts were read.
 * **SEVERITY.** Low–medium.
 * **MITIGATION.** Citations were restricted to what abstracts support; the Introduction states that only abstracts were read.
 * **FIXED?** Mostly.
@@ -110,7 +111,7 @@ Target journal: **mBio (American Society for Microbiology)** — chosen from 80+
 
 ## 13. Publication integrity and compliance
 * **RISK.** Missing or incorrect declarations; undisclosed AI assistance; unverifiable authorship; claim of originality or of simultaneous non-submission made on the authors' behalf; reading the self-conducted reviews as independent peer review; misreading the 72-day figure as a promise.
-* **EVIDENCE.** Placeholders remain by design for author names and affiliations, contributions, funding, competing interests, AI-assistance disclosure, repository DOI and licence, ethics statement, reviewer suggestions and the originality / not-under-consideration confirmation (4 in the manuscript, 11 in the cover letter). No result, citation or statistic is invented: 313 numeric claims in the manuscript each have a source file (`claim_evidence_map.csv`); 46 qualitative statements and 48 code-versus-manuscript statements were tested; headline numbers were recomputed independently. The discarded first run is disclosed. Data are public and de-identified.
+* **EVIDENCE.** Placeholders remain by design for author names and affiliations, contributions, funding, competing interests, AI-assistance disclosure, repository DOI and licence, ethics statement, reviewer suggestions and the originality / not-under-consideration confirmation (4 in the manuscript, 11 in the cover letter). No result, citation or statistic is invented: 403 numeric claims in the manuscript each have a source file (`claim_evidence_map.csv`); 57 qualitative statements and 59 code-versus-manuscript statements were tested; headline numbers were recomputed independently. The discarded first run is disclosed. Data are public and de-identified.
 * **SEVERITY.** High until completed; none of it is scientific.
 * **MITIGATION.** Authors must complete and confirm every placeholder; the journal's AI policy must be read; the self-conducted reviews must not be submitted or described as peer review.
 * **FIXED?** Not by the agent. Submission without these items would be non-compliant.

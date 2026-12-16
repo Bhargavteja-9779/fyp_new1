@@ -4,7 +4,7 @@
 
 **Reviewer stance.** Wants this paper rejected. First looks for one reason that is fatal on its own; then lists, in order of weight, up to ten major, twenty moderate and any minor weaknesses. **Only weaknesses that are real are listed.** Items that were raised in earlier rounds and fixed are *not* repeated unless something material remains.
 
-**Material reviewed.** Final manuscript and supplement (abstract 248 words, Importance statement 141 words, 43 citations), code package, `DEVIATIONS.md`, reviews 01–09 and their evidence files.
+**Material reviewed.** Final manuscript and supplement (abstract 248 words, Importance statement 147 words, 44 citations), code package, `DEVIATIONS.md`, reviews 01–09 and their evidence files.
 
 ## A. Is there one fatal reason?
 

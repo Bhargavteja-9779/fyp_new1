@@ -274,5 +274,71 @@
   "claim": "dose-response: NOVEL gain rises with family coverage (rho>0, p<0.05), unrelated to class coverage (|rho|<0.1); TEMPORAL: no relation with family coverage (p>0.05)",
   "passed": true,
   "evidence": "NOVEL/family: rho +0.275 p 0.008; NOVEL/class: rho +0.034 p 0.749; NOVEL/any_ancestor: rho +0.158 p 0.130; TEMPORAL/family: rho -0.106 p 0.291; TEMPORAL/class: rho -0.089 p 0.374; TEMPORAL/any_ancestor: rho +0.015 p 0.882"
+ },
+ {
+  "id": "Q38",
+  "claim": "E4: withholding the 10% least confident calls lowers the Proposed model's balanced error in both regimes and captures more errors than random (10%) and than withholding by novelty level",
+  "passed": true,
+  "evidence": "NOVEL: none 0.091 conf 0.068 cap 0.44 vs level cap 0.18; TEMPORAL: none 0.100 conf 0.085 cap 0.37 vs level cap 0.17"
+ },
+ {
+  "id": "Q39",
+  "claim": "E4: for the Proposed model, novelty level alone is better than random withholding but worse than confidence",
+  "passed": true,
+  "evidence": "NOVEL: conf 0.0680 < level 0.0872 < random 0.0912; TEMPORAL: conf 0.0854 < level 0.0979 < random 0.1004"
+ },
+ {
+  "id": "Q40",
+  "claim": "E4 primary: the combined rule (confidence + 0.5 x level) leaves MORE error than confidence alone for Proposed in both regimes (HL > 0, Holm p < 0.05, difference about half a percentage point); for LR-A and GBT-A the HL interval includes zero",
+  "passed": true,
+  "evidence": "E4 PRIMARY COMB_l0.5 vs CONF [NOVEL, Proposed, cov 0.9]: HL +0.0044 [+0.0008,+0.0083] holm 5.5e-07; E4 PRIMARY COMB_l0.5 vs CONF [TEMPORAL, Proposed, cov 0.9]: HL +0.0047 [+0.0000,+0.0098] holm 1.8e-05; E4 COMB_l0.5 vs CONF [NOVEL, LR-A, cov 0.9]: HL +0.0018 [-0.0057,+0.0054] holm nan; E4 COMB_l0.5 vs CONF [NOVEL, GBT-A, cov 0.9]: HL +0.0024 [-0.0061,+0.0069] holm nan; E4 COMB_l0.5 vs CONF [TEMPORAL, LR-A, cov 0.9]: HL +0.0036 [-0.0068,+0.0108] holm nan; E4 COMB_l0.5 vs CONF [TEMPORAL, GBT-A, cov 0.9]: HL +0.0029 [-0.0033,+0.0088] holm nan"
+ },
+ {
+  "id": "Q41",
+  "claim": "E4: for Proposed, level 1 above level 0 under unseen-allele hold-out (CI excludes zero) and less clearly under temporal (CI includes zero); level 2 not clearly above level 1 (CI includes zero in both); for LR-A and GBT-A under unseen-allele hold-out error is higher at level 1 than level 2",
+  "passed": true,
+  "evidence": "L1-L0 NOVEL [+0.024,+0.085] TEMPORAL [-0.002,+0.050]; L2-L1 NOVEL [-0.018,+0.039] TEMPORAL [-0.010,+0.090]; LR-A L1 0.413 L2 0.208"
+ },
+ {
+  "id": "Q42",
+  "claim": "E5: class-conditional coverage of resistant isolates is below the nominal 0.90 for LR-A under unseen-allele hold-out and for both models under temporal hold-out (random calibration); the marginal variant covers resistant isolates worse than the class-conditional one in every cell",
+  "passed": true,
+  "evidence": "NOVEL/LR-A: mondrian 0.817 marginal 0.746; NOVEL/Proposed: mondrian 0.890 marginal 0.855; TEMPORAL/LR-A: mondrian 0.853 marginal 0.789; TEMPORAL/Proposed: mondrian 0.859 marginal 0.814"
+ },
+ {
+  "id": "Q43",
+  "claim": "E5: shift-simulating calibration raises resistant-class coverage of LR-A (HL CI excludes zero) but not of Proposed (CI includes zero; Holm p > 0.05); most-recent calibration does not change Proposed's coverage under temporal hold-out; both pre-specified conformal contrasts are null",
+  "passed": true,
+  "evidence": "LR-A SIM-RAND +0.0529 [+0.0093,+0.1022]; Proposed SIM-RAND +0.0020 [-0.0133,+0.0285] holm 1.00; LAST-RAND +0.0011 [-0.0200,+0.0244] holm 1.00"
+ },
+ {
+  "id": "Q44",
+  "claim": "E5: under temporal hold-out no calibration design brings the coverage of resistant isolates to the nominal 0.90 for either model",
+  "passed": true,
+  "evidence": "range 0.849-0.883"
+ },
+ {
+  "id": "Q45",
+  "claim": "E5: shift-simulating calibration enlarges LR-A's sets and lowers the base balanced accuracy of the underlying LR-A model under unseen-allele hold-out",
+  "passed": true,
+  "evidence": "size 1.053->1.211; base BA 0.853->0.821"
+ },
+ {
+  "id": "Q46",
+  "claim": "E5: under random calibration Proposed covers resistant isolates better than LR-A under unseen-allele hold-out (HL CI excludes zero)",
+  "passed": true,
+  "evidence": "HL +0.0530 [+0.0203,+0.1069]"
+ },
+ {
+  "id": "Q47",
+  "claim": "E6: balanced accuracy of LR-A and GBT-A rises with k; the gain of Proposed over LR-A falls monotonically from k=0 to k=10; the primary contrast is positive (CI excludes zero, Holm p < 0.05); the gain at k=10 stays positive (CI excludes zero); no k brings LR-A within 0.01 of Proposed",
+  "passed": true,
+  "evidence": "gains [0.058, 0.048, 0.033, 0.018]; primary HL +0.0248 [+0.0051,+0.0696]; k=10 HL +0.0152 [+0.0095,+0.0226]"
+ },
+ {
+  "id": "Q48",
+  "claim": "E6: GBT-A balanced accuracy changes little from k=0 to k=3 (< 0.015) and rises by more than 0.04 between k=3 and k=10",
+  "passed": true,
+  "evidence": "GBT-A BA at k=0,1,3,10: [0.844, 0.848, 0.855, 0.901]"
  }
 ]

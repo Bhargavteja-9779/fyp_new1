@@ -12,42 +12,42 @@
  {
   "check": "importance <= 150 words (assumed limit)",
   "ok": true,
-  "detail": "141 words"
+  "detail": "147 words"
  },
  {
   "check": "every table cited in the text has a caption, and vice versa",
   "ok": true,
-  "detail": "captions ['1', '2', '3', '4', '5', '6'] cited ['1', '2', '3', '4', '5', '6']"
+  "detail": "captions ['1', '2', '3', '4', '5', '6', '7'] cited ['1', '2', '3', '4', '5', '6', '7']"
  },
  {
   "check": "every figure cited in the text has a caption, and vice versa",
   "ok": true,
-  "detail": "captions ['1', '2', '3', '4', '5', '6'] cited ['1', '2', '3', '4', '5', '6']"
+  "detail": "captions ['1', '2', '3', '4', '5', '6', '7'] cited ['1', '2', '3', '4', '5', '6', '7']"
  },
  {
   "check": "tables are first cited in numerical order",
   "ok": true,
-  "detail": "['1', '2', '3', '4', '5', '6']"
+  "detail": "['1', '2', '3', '4', '5', '6', '7']"
  },
  {
   "check": "figures are first cited in numerical order",
   "ok": true,
-  "detail": "['1', '2', '3', '4', '5', '6']"
+  "detail": "['1', '2', '3', '4', '5', '6', '7']"
  },
  {
   "check": "every supplementary table/figure cited in the main text exists in the supplement",
   "ok": true,
-  "detail": "cited 16, missing []"
+  "detail": "cited 21, missing []"
  },
  {
   "check": "reference list numbered 1..n without gaps",
   "ok": true,
-  "detail": "43 references"
+  "detail": "44 references"
  },
  {
   "check": "citation numbers in text are within the list",
   "ok": true,
-  "detail": "max cited 43"
+  "detail": "max cited 44"
  },
  {
   "check": "no inflated claims",
@@ -62,6 +62,6 @@
  {
   "check": "every numeric claim in the map has a result-file source",
   "ok": true,
-  "detail": "313 claims, 0 without source"
+  "detail": "403 claims, 0 without source"
  }
 ]

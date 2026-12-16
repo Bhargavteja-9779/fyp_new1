@@ -1,0 +1,29 @@
+=== clone (03:32:08)
+clone rc=0
+d96533a Run pre-specified novelty extension E4-E6 (selective prediction, class-conditional conformal, adaptation): code, tests, raw results and statistics
+=== data (03:32:12)
+building processed data: {"organism": "Neisseria_gonorrhoeae", "raw_rows": 794, "after_dedup_asm": 794, "after_dedup_biosample": 794, "frac_in_snp_cluster": 0.7695214105793451, "isolates": 794, "label
+finished full
+data secs=12
+=== pytest (03:32:24)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+35 passed, 1 warning in 18.05s
+secs=18
+=== review3 + review3_stats (03:32:42)
+E5 conformal: 7156 rows
+E6 adaptation: 9438 rows
+review3 stats written (164 comparisons; primary families {E4: 2, E5: 2, E6: 1})
+finished full
+review3 rc=0 secs=383
+=== compare (03:39:05)
+conformal_by_pair.csv                                   identical (within tol)
+raw_adapt.csv                                           identical (within tol)
+raw_conformal.csv                                       identical (within tol)
+review3_stats.json                                      identical (within tol)
+selective_by_pair.csv                                   identical (within tol)
+selective_by_split.csv                                  identical (within tol)
+
+files identical within 1e-09: 6 | files that differ or are missing: 0
+compare rc=0
+novelty_levels.parquet identical (rows: 679043 )
+EXIT

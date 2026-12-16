@@ -248,6 +248,63 @@ def build():
             k = f"e3_{r['split']}_{r['coverage']}"
             put(k + "_rho", r["spearman_rho"], sr, "{:+.2f}"); put(k + "_p", r["p_unadjusted"], sr, "{:.3f}"); put(k + "_n", r["n_pairs"], sr, "{}"); put(k + "_share", 100 * r["mean_share"], sr, "{:.0f}")
         for r in R2.get("E2_species_gain", []): put(f"e2sp_{r['org']}", r["mean_gain"], sr, "{:+.3f}"); put(f"e2sp_n_{r['org']}", r["n_pairs"], sr, "{}")
+    # ---- exploratory deployment-safeguard experiments E4 (abstention), E5 (class-conditional conformal), E6 (adaptation); DEVIATIONS.md D7
+    if (RES / "review3_stats.json").exists():
+        R3 = json.load(open(RES / "review3_stats.json")); sr = "results/review3_stats.json"
+        nm = lambda x: str(x).replace(".", "p").replace("-", "_")
+        def cmp_keys(k, r):
+            V[k + "_hlci"] = f"{s3(r['hl'])} (95% CI {s3(r['hl_lo'])} to {s3(r['hl_hi'])})"; V[k + "_hl"] = s3(r["hl"]); V[k + "_diff"] = s3(r["mean_diff"])
+            V[k + "_wtl"] = f"{r['wins']}/{r['ties']}/{r['losses']}"; V[k + "_pbh"] = p_fmt(r.get("wilcoxon_p_bh", r["wilcoxon_p"])); V[k + "_p"] = p_fmt(r["wilcoxon_p"])
+            V[k + "_pholm"] = p_fmt(r["wilcoxon_p_holm"]) if r.get("wilcoxon_p_holm") is not None else "NA"; V[k + "_n"] = str(r["n"])
+            for suf in ("_hlci", "_hl", "_diff", "_wtl", "_pbh", "_p", "_pholm", "_n"): SRC[k + suf] = sr
+        # E4
+        put("e4_flag_level_mismatch", R3["E4_check_flag_vs_level_mismatches"], sr, "{}")
+        for r in R3["E4_selective_means"]:
+            k = f"e4m_{r['split']}_{nm(r['model'])}_{nm(r['rule'])}_{int(round(100 * r['coverage']))}_{r['metric']}"
+            if r["metric"].startswith("cap_"): put(k, 100 * r["mean"], sr, "{:.0f}")
+            else: put(k, r["mean"], sr, "{:.3f}")
+            V[k + "_n"] = str(r["n"]); SRC[k + "_n"] = sr
+        for r in R3["E4_error_by_level"]:
+            k = f"e4lvl_{r['split']}_{nm(r['model'])}_{r['level']}"
+            put(k + "_err", 100 * r["error"], sr, "{:.1f}"); put(k + "_share", 100 * r["share"], sr, "{:.0f}"); put(k + "_n", r["n"], sr, "{:,}")
+            put(k + "_vme", 100 * r["vme_rate"], sr, "{:.1f}")
+        for r in R3["comparisons"]:
+            if r["experiment"] != "E4": continue
+            if r.get("model") is None:      # error-by-level contrasts (Proposed only; label carries the model)
+                assert "Proposed" in r["label"]; cmp_keys(f"e4l_{r['split']}_{nm(r['a'])}_vs_{nm(r['b'])}", r)
+            elif r["b"] == "CONF" and r.get("coverage") is not None:
+                cmp_keys(f"e4c_{r['split']}_{nm(r['model'])}_{nm(r['a'])}_vs_{nm(r['b'])}_{int(round(100 * r['coverage']))}", r)
+            else: cmp_keys(f"e4x_{r['split']}_{nm(r['model'])}_{nm(r['a'])}_vs_{nm(r['b'])}", r)
+        # E5
+        d5 = R3["E5_design"]; put("e5_alpha", d5["alpha"], sr, "{:.2f}"); put("e5_nominal", 100 * R3["E5_nominal"], sr, "{:.0f}")
+        for sp_ in ("NOVEL", "TEMPORAL"):
+            put(f"e5_matched_{sp_}", d5["n_pair_splits_matched"][sp_], sr, "{}"); put(f"e5_ps_{sp_}", d5["n_pair_splits"][sp_], sr, "{}"); put(f"e5_fallback_{sp_}", d5["sim_fallbacks"][sp_], sr, "{}")
+        for r in R3["E5_means"]:
+            k = f"e5m_{r['split']}_{nm(r['model'])}_{r['design']}_{r['variant']}_{r['metric']}"
+            put(k, r["mean"], sr, "{:.3f}"); V[k + "_ci"] = f"{r['mean']:.3f} (95% CI {r['lo']:.3f}–{r['hi']:.3f})"; SRC[k + "_ci"] = sr
+            V[k + "_pct"] = f"{100 * r['mean']:.0f}"; SRC[k + "_pct"] = sr
+            V[k + "_n"] = str(r["n"]); SRC[k + "_n"] = sr
+            if r.get("share_ge_085") is not None: put(k + "_share85", 100 * r["share_ge_085"], sr, "{:.0f}")
+        for r in R3["comparisons"]:
+            if r["experiment"] != "E5": continue
+            if r["a"] in ("Proposed",): cmp_keys(f"e5cm_{r['split']}_{r['design']}_{r['metric']}", r)
+            elif r["a"] == "mondrian": cmp_keys(f"e5cv_{r['split']}_{nm(r['model'])}_{r['metric']}", r)
+            else: cmp_keys(f"e5c_{r['split']}_{nm(r['model'])}_{r['metric']}_{r['a']}_vs_{r['b']}", r)
+        tv = [r["mean"] for r in R3["E5_means"] if r["split"] == "TEMPORAL" and r["variant"] == "mondrian" and r["metric"] == "cov_R"]
+        put("e5_temporal_covR_min", min(tv), sr, "{:.3f}"); put("e5_temporal_covR_max", max(tv), sr, "{:.3f}")
+        # E6
+        d6 = R3["E6_design"]
+        put("e6_n_pairs", d6["n_pairs"], sr, "{}"); put("e6_n_draws", d6["n_draws"], sr, "{:,}"); put("e6_mean_carriers", d6["mean_carriers"], sr, "{:.0f}"); put("e6_min_carriers", d6["min_carriers"], sr, "{}")
+        put("e6_smallest_k", R3["E6_smallest_k_within_0.01"] if R3["E6_smallest_k_within_0.01"] is not None else "none of the tested k", sr, "{}")
+        for r in R3["E6_means"]:
+            k = f"e6m_{nm(r['model'])}_k{r['k']}_{r['metric']}"
+            put(k, r["mean"], sr, "{:.3f}"); put(k + "_pct", 100 * r["mean"], sr, "{:.0f}"); put(k + "_pct1", 100 * r["mean"], sr, "{:.1f}")
+            V[k + "_ci"] = f"{r['mean']:.3f} (95% CI {r['lo']:.3f}–{r['hi']:.3f})"; SRC[k + "_ci"] = sr
+        for kk_, v_ in R3["E6_gain_by_k"].items(): put(f"e6gain_k{kk_}", v_["mean_gain"], sr, "{:+.3f}")
+        for r in R3["comparisons"]:
+            if r["experiment"] != "E6": continue
+            if r.get("primary"): cmp_keys("e6_primary", r); put("e6_primary_mean_diff", r["mean_diff"], sr, "{:+.3f}")
+            else: cmp_keys(f"e6c_{nm(r['b'])}_k{r['k']}", r)
     SC = pd.DataFrame(json.load(open(RES / "efficiency_benchmark.json"))["scaling"])
     for m in ["LR-A", "Proposed", "GBT-A"]:
         g = SC[SC.model == m].sort_values("n_train")

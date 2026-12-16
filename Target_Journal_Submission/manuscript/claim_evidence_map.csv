@@ -1,17 +1,20 @@
 section,context,key,value,source
-Abstract,Genome-based prediction of antimicrobial susceptibility is usually val,n_isolates,"30,796",tables/table1_dataset.csv
-Abstract,Genome-based prediction of antimicrobial susceptibility is usually val,n_pairs,108,tables/table1_dataset.csv
-Abstract,Genome-based prediction of antimicrobial susceptibility is usually val,ba_LR-A_RAND,0.931,results/summary_by_split_model.csv
-Abstract,Genome-based prediction of antimicrobial susceptibility is usually val,ba_LR-A_TEMPORAL,0.879,results/summary_by_split_model.csv
-Abstract,Genome-based prediction of antimicrobial susceptibility is usually val,ba_LR-A_NOVEL,0.849,results/summary_by_split_model.csv
-Abstract,Genome-based prediction of antimicrobial susceptibility is usually val,vme_LR-A_NOVEL,0.230,results/summary_by_split_model.csv
-Abstract,Genome-based prediction of antimicrobial susceptibility is usually val,ba_Proposed_TEMPORAL,0.899,results/summary_by_split_model.csv
-Abstract,Genome-based prediction of antimicrobial susceptibility is usually val,ba_Proposed_NOVEL,0.909,results/summary_by_split_model.csv
-Abstract,Genome-based prediction of antimicrobial susceptibility is usually val,conf_TEMPORAL_LR-A_hl,+0.012,results/statistics.json:confirmatory
-Abstract,Genome-based prediction of antimicrobial susceptibility is usually val,conf_NOVEL_LR-A_hl,+0.051,results/statistics.json:confirmatory
-Abstract,Genome-based prediction of antimicrobial susceptibility is usually val,e2c_NOVELFAM_Proposed_vs_LR-A_hl,+0.020,results/review2_stats.json
-Abstract,Genome-based prediction of antimicrobial susceptibility is usually val,h4_Proposed_errflag,11.0,statistics.json:H4
-Abstract,Genome-based prediction of antimicrobial susceptibility is usually val,h4_Proposed_errunfl,3.2,statistics.json:H4
+Abstract,Genome-based susceptibility prediction is usually validated by random ,n_isolates,"30,796",tables/table1_dataset.csv
+Abstract,Genome-based susceptibility prediction is usually validated by random ,n_pairs,108,tables/table1_dataset.csv
+Abstract,Genome-based susceptibility prediction is usually validated by random ,ba_LR-A_RAND,0.931,results/summary_by_split_model.csv
+Abstract,Genome-based susceptibility prediction is usually validated by random ,ba_LR-A_TEMPORAL,0.879,results/summary_by_split_model.csv
+Abstract,Genome-based susceptibility prediction is usually validated by random ,ba_LR-A_NOVEL,0.849,results/summary_by_split_model.csv
+Abstract,Genome-based susceptibility prediction is usually validated by random ,vme_LR-A_NOVEL,0.230,results/summary_by_split_model.csv
+Abstract,Genome-based susceptibility prediction is usually validated by random ,ba_Proposed_TEMPORAL,0.899,results/summary_by_split_model.csv
+Abstract,Genome-based susceptibility prediction is usually validated by random ,ba_Proposed_NOVEL,0.909,results/summary_by_split_model.csv
+Abstract,Genome-based susceptibility prediction is usually validated by random ,conf_TEMPORAL_LR-A_hl,+0.012,results/statistics.json:confirmatory
+Abstract,Genome-based susceptibility prediction is usually validated by random ,conf_NOVEL_LR-A_hl,+0.051,results/statistics.json:confirmatory
+Abstract,Genome-based susceptibility prediction is usually validated by random ,e2c_NOVELFAM_Proposed_vs_LR-A_hl,+0.020,results/review2_stats.json
+Abstract,Genome-based susceptibility prediction is usually validated by random ,e4m_NOVEL_Proposed_NONE_100_ber,0.091,results/review3_stats.json
+Abstract,Genome-based susceptibility prediction is usually validated by random ,e4m_NOVEL_Proposed_CONF_90_ber,0.068,results/review3_stats.json
+Abstract,Genome-based susceptibility prediction is usually validated by random ,e5m_TEMPORAL_Proposed_RAND_mondrian_cov_R,0.859,results/review3_stats.json
+Abstract,Genome-based susceptibility prediction is usually validated by random ,e6gain_k0,+0.058,results/review3_stats.json
+Abstract,Genome-based susceptibility prediction is usually validated by random ,e6gain_k10,+0.018,results/review3_stats.json
 INTRODUCTION,"We therefore asked three questions. First, how much do standard allele",n_isolates,"30,796",tables/table1_dataset.csv
 INTRODUCTION,"We therefore asked three questions. First, how much do standard allele",n_pairs,108,tables/table1_dataset.csv
 RESULTS / A leakage-audited benchmark of {{n_pairs}} species–drug pairs,A leakage-audited benchmark of {{n_pairs}} species–drug pairs,n_pairs,108,tables/table1_dataset.csv
@@ -246,6 +249,89 @@ RESULTS / Where the gain concentrates,The gain over LR-A was not uniform (Fig. 6
 RESULTS / Where the gain concentrates,The gain over LR-A was not uniform (Fig. 6). Under unseen-allele hold-,gainclass_n_NOVEL_carbapenem,11,error_analysis.json:gain_by_class
 RESULTS / Where the gain concentrates,The gain over LR-A was not uniform (Fig. 6). Under unseen-allele hold-,gainclass_NOVEL_quinolone,+0.030,error_analysis.json:gain_by_class
 RESULTS / Where the gain concentrates,The gain over LR-A was not uniform (Fig. 6). Under unseen-allele hold-,gainclass_n_NOVEL_quinolone,15,error_analysis.json:gain_by_class
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)","<i>Abstention.</i> Each test isolate received a novelty level (0, no a",e4m_NOVEL_Proposed_NONE_100_ber,0.091,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)","<i>Abstention.</i> Each test isolate received a novelty level (0, no a",e4m_NOVEL_Proposed_CONF_90_ber,0.068,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)","<i>Abstention.</i> Each test isolate received a novelty level (0, no a",e4m_TEMPORAL_Proposed_NONE_100_ber,0.100,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)","<i>Abstention.</i> Each test isolate received a novelty level (0, no a",e4m_TEMPORAL_Proposed_CONF_90_ber,0.085,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)","<i>Abstention.</i> Each test isolate received a novelty level (0, no a",e4m_NOVEL_Proposed_CONF_90_cap_err,44,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)","<i>Abstention.</i> Each test isolate received a novelty level (0, no a",e4m_TEMPORAL_Proposed_CONF_90_cap_err,37,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)","<i>Abstention.</i> Each test isolate received a novelty level (0, no a",e4m_NOVEL_Proposed_LEVEL_90_ber,0.087,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)","<i>Abstention.</i> Each test isolate received a novelty level (0, no a",e4m_TEMPORAL_Proposed_LEVEL_90_ber,0.098,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)","<i>Abstention.</i> Each test isolate received a novelty level (0, no a",e4m_NOVEL_Proposed_LEVEL_90_cap_err,18,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)","<i>Abstention.</i> Each test isolate received a novelty level (0, no a",e4m_TEMPORAL_Proposed_LEVEL_90_cap_err,17,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)","<i>Abstention.</i> Each test isolate received a novelty level (0, no a",e4c_NOVEL_Proposed_COMB_l0p5_vs_CONF_90_hlci,+0.004 (95% CI +0.001 to +0.008),results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)","<i>Abstention.</i> Each test isolate received a novelty level (0, no a",e4c_NOVEL_Proposed_COMB_l0p5_vs_CONF_90_pholm,<0.0001,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)","<i>Abstention.</i> Each test isolate received a novelty level (0, no a",e4c_TEMPORAL_Proposed_COMB_l0p5_vs_CONF_90_hlci,+0.005 (95% CI 0.000 to +0.010),results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)","<i>Abstention.</i> Each test isolate received a novelty level (0, no a",e4c_TEMPORAL_Proposed_COMB_l0p5_vs_CONF_90_pholm,<0.0001,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)","<i>Abstention.</i> Each test isolate received a novelty level (0, no a",e4c_NOVEL_LR_A_COMB_l0p5_vs_CONF_90_hlci,+0.002 (95% CI -0.006 to +0.005),results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)","<i>Abstention.</i> Each test isolate received a novelty level (0, no a",e4c_TEMPORAL_LR_A_COMB_l0p5_vs_CONF_90_hlci,+0.004 (95% CI -0.007 to +0.011),results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)","<i>Abstention.</i> Each test isolate received a novelty level (0, no a",e4c_NOVEL_GBT_A_COMB_l0p5_vs_CONF_90_hlci,+0.002 (95% CI -0.006 to +0.007),results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)","<i>Abstention.</i> Each test isolate received a novelty level (0, no a",e4c_TEMPORAL_GBT_A_COMB_l0p5_vs_CONF_90_hlci,+0.003 (95% CI -0.003 to +0.009),results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Error did not rise steadily with novelty level. For the Proposed model,e4lvl_NOVEL_Proposed_0_err,2.9,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Error did not rise steadily with novelty level. For the Proposed model,e4lvl_NOVEL_Proposed_1_err,11.3,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Error did not rise steadily with novelty level. For the Proposed model,e4lvl_NOVEL_Proposed_2_err,12.4,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Error did not rise steadily with novelty level. For the Proposed model,e4lvl_TEMPORAL_Proposed_0_err,3.2,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Error did not rise steadily with novelty level. For the Proposed model,e4lvl_TEMPORAL_Proposed_1_err,9.7,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Error did not rise steadily with novelty level. For the Proposed model,e4lvl_TEMPORAL_Proposed_2_err,12.2,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Error did not rise steadily with novelty level. For the Proposed model,e4l_NOVEL_level1_vs_level0_hlci,+0.059 (95% CI +0.024 to +0.085),results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Error did not rise steadily with novelty level. For the Proposed model,e4l_TEMPORAL_level1_vs_level0_hlci,+0.024 (95% CI -0.002 to +0.050),results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Error did not rise steadily with novelty level. For the Proposed model,e4l_NOVEL_level2_vs_level1_hlci,+0.002 (95% CI -0.018 to +0.039),results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Error did not rise steadily with novelty level. For the Proposed model,e4l_TEMPORAL_level2_vs_level1_hlci,+0.020 (95% CI -0.010 to +0.090),results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Error did not rise steadily with novelty level. For the Proposed model,e4lvl_NOVEL_LR_A_1_err,41.3,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Error did not rise steadily with novelty level. For the Proposed model,e4lvl_NOVEL_GBT_A_1_err,42.3,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Error did not rise steadily with novelty level. For the Proposed model,e4lvl_NOVEL_LR_A_2_err,20.8,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Error did not rise steadily with novelty level. For the Proposed model,e4lvl_NOVEL_GBT_A_2_err,22.1,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Conformal prediction.</i> Class-conditional split-conformal sets ar,e5m_NOVEL_LR_A_RAND_mondrian_cov_R_n,78,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Conformal prediction.</i> Class-conditional split-conformal sets ar,e5_matched_NOVEL,576,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Conformal prediction.</i> Class-conditional split-conformal sets ar,e5_ps_NOVEL,743,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Conformal prediction.</i> Class-conditional split-conformal sets ar,e5m_NOVEL_LR_A_RAND_mondrian_cov_R,0.817,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Conformal prediction.</i> Class-conditional split-conformal sets ar,e5m_NOVEL_Proposed_RAND_mondrian_cov_R,0.890,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Conformal prediction.</i> Class-conditional split-conformal sets ar,e5m_NOVEL_LR_A_RAND_mondrian_cov_R_share85,53,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Conformal prediction.</i> Class-conditional split-conformal sets ar,e5m_NOVEL_Proposed_RAND_mondrian_cov_R_share85,74,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Conformal prediction.</i> Class-conditional split-conformal sets ar,e5m_NOVEL_LR_A_RAND_mondrian_cov_R_car,0.689,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Conformal prediction.</i> Class-conditional split-conformal sets ar,e5m_NOVEL_Proposed_RAND_mondrian_cov_R_car,0.842,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Conformal prediction.</i> Class-conditional split-conformal sets ar,e5m_TEMPORAL_LR_A_RAND_mondrian_cov_R,0.853,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Conformal prediction.</i> Class-conditional split-conformal sets ar,e5m_TEMPORAL_Proposed_RAND_mondrian_cov_R,0.859,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Conformal prediction.</i> Class-conditional split-conformal sets ar,e5m_NOVEL_LR_A_RAND_marginal_cov_R,0.746,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Conformal prediction.</i> Class-conditional split-conformal sets ar,e5m_NOVEL_Proposed_RAND_marginal_cov_R,0.855,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Calibration data that simulate the shift (the unseen-allele procedure ,e5m_NOVEL_LR_A_SIM_mondrian_cov_R,0.883,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Calibration data that simulate the shift (the unseen-allele procedure ,e5c_NOVEL_LR_A_cov_R_SIM_vs_RAND_hlci,+0.053 (95% CI +0.009 to +0.102),results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Calibration data that simulate the shift (the unseen-allele procedure ,e5m_NOVEL_LR_A_SIM_mondrian_cov_R_car,0.820,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Calibration data that simulate the shift (the unseen-allele procedure ,e5m_NOVEL_LR_A_SIM_mondrian_size,1.211,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Calibration data that simulate the shift (the unseen-allele procedure ,e5m_NOVEL_LR_A_RAND_mondrian_size,1.053,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Calibration data that simulate the shift (the unseen-allele procedure ,e5m_NOVEL_LR_A_SIM_mondrian_ba_base,0.821,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Calibration data that simulate the shift (the unseen-allele procedure ,e5m_NOVEL_LR_A_RAND_mondrian_ba_base,0.853,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Calibration data that simulate the shift (the unseen-allele procedure ,e5c_NOVEL_Proposed_cov_R_SIM_vs_RAND_hlci,+0.002 (95% CI -0.013 to +0.028),results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Calibration data that simulate the shift (the unseen-allele procedure ,e5c_NOVEL_Proposed_cov_R_SIM_vs_RAND_pholm,1.000,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Calibration data that simulate the shift (the unseen-allele procedure ,e5c_TEMPORAL_Proposed_cov_R_LAST_vs_RAND_hlci,+0.001 (95% CI -0.020 to +0.024),results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Calibration data that simulate the shift (the unseen-allele procedure ,e5c_TEMPORAL_Proposed_cov_R_LAST_vs_RAND_pholm,1.000,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Calibration data that simulate the shift (the unseen-allele procedure ,e5_temporal_covR_min,0.849,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Calibration data that simulate the shift (the unseen-allele procedure ,e5_temporal_covR_max,0.883,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Calibration data that simulate the shift (the unseen-allele procedure ,e5cm_NOVEL_RAND_cov_R_hlci,+0.053 (95% CI +0.020 to +0.107),results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",Calibration data that simulate the shift (the unseen-allele procedure ,e5m_NOVEL_Proposed_RAND_mondrian_p_empty_pct,6,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6_n_pairs,93,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6_min_carriers,15,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6_n_draws,726,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6_mean_carriers,188,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6m_LR_A_k0_ba,0.852,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6m_LR_A_k10_ba,0.907,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6m_GBT_A_k0_ba,0.844,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6m_GBT_A_k10_ba,0.901,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6m_Proposed_k0_ba,0.910,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6m_Proposed_k10_ba,0.925,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6m_R1_k0_ba,0.833,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6m_LR_A_k0_car_recall_pct,64,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6m_LR_A_k10_car_recall_pct,85,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6m_GBT_A_k0_car_recall_pct,63,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6m_GBT_A_k10_car_recall_pct,84,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6m_Proposed_k0_car_recall_pct,90,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6m_Proposed_k10_car_recall_pct,94,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6gain_k0,+0.058,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6gain_k10,+0.018,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6_primary_hlci,+0.025 (95% CI +0.005 to +0.070),results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6_primary_pholm,<0.0001,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6_primary_wtl,78/0/15,results/review3_stats.json
+"RESULTS / Deployment safeguards: abstention, conformal prediction and adaptation (exploratory)",<i>Adaptation.</i> If a surveillance programme can label a few isolate,e6c_LR_A_k10_hlci,+0.015 (95% CI +0.009 to +0.023),results/review3_stats.json
 "RESULTS / Robustness, cross-species and cross-programme transfer","Perturbation experiments (Supplementary Table S5, Fig. S1) showed Prop",rob_element_dropout_GROUP_0.3_Proposed,0.823,results/robustness_summary.csv
 "RESULTS / Robustness, cross-species and cross-programme transfer","Perturbation experiments (Supplementary Table S5, Fig. S1) showed Prop",rob_element_dropout_GROUP_0.3_LR-A,0.810,results/robustness_summary.csv
 "RESULTS / Robustness, cross-species and cross-programme transfer","Perturbation experiments (Supplementary Table S5, Fig. S1) showed Prop",rob_train_size_GROUP_0.1_Proposed,0.885,results/robustness_summary.csv
@@ -289,8 +375,12 @@ DISCUSSION,This is the mechanism one would expect. A new variant inherits the fa
 DISCUSSION,This is the mechanism one would expect. A new variant inherits the fam,e3_TEMPORAL_family_p,0.291,results/review2_stats.json
 DISCUSSION,"Our results complement, and do not replace, catalogue-based and rule-b",carrier_recall_Proposed,0.90,metrics.json:novel_carrier_recall_mean
 DISCUSSION,"Our results complement, and do not replace, catalogue-based and rule-b",me_Proposed_NOVEL,0.087,results/summary_by_split_model.csv
-DISCUSSION,The unseen-element flag is a practical by-product. It needs no extra m,triage_TEMPORAL_Proposed_workload,10.6,error_analysis.json
-DISCUSSION,The unseen-element flag is a practical by-product. It needs no extra m,triage_TEMPORAL_Proposed_capture,29.1,error_analysis.json
+DISCUSSION,The unseen-element flag is a practical by-product: error rates were se,triage_TEMPORAL_Proposed_workload,10.6,error_analysis.json
+DISCUSSION,The unseen-element flag is a practical by-product: error rates were se,triage_TEMPORAL_Proposed_capture,29.1,error_analysis.json
+DISCUSSION,The unseen-element flag is a practical by-product: error rates were se,e4m_NOVEL_Proposed_CONF_90_cap_err,44,results/review3_stats.json
+DISCUSSION,The unseen-element flag is a practical by-product: error rates were se,e4m_NOVEL_Proposed_LEVEL_90_cap_err,18,results/review3_stats.json
+DISCUSSION,The unseen-element flag is a practical by-product: error rates were se,e5m_NOVEL_Proposed_RAND_mondrian_cov_R,0.890,results/review3_stats.json
+DISCUSSION,The unseen-element flag is a practical by-product: error rates were se,e6c_LR_A_k10_hlci,+0.015 (95% CI +0.009 to +0.023),results/review3_stats.json
 DISCUSSION,The models are research tools for studying robustness and are not a di,vme_Proposed_NOVEL,0.095,results/summary_by_split_model.csv
 DISCUSSION,The models are research tools for studying robustness and are not a di,vme_Proposed_TEMPORAL,0.111,results/summary_by_split_model.csv
 DISCUSSION / Limitations,(i) Collection year is confounded with surveillance programme and sequ,dbver_n,6,data/processed isolates

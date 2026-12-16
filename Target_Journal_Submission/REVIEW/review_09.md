@@ -18,7 +18,7 @@
 | 4 | MODERATE | **Reproducibility statement.** Data/code availability needs a persistent identifier | OPEN, requires the authors: a public repository with DOI and licence must be created; placeholders are marked in the manuscript and cover letter |
 | 5 | MODERATE | **Compliance items.** Author list, affiliations, contributions, funding, competing interests, ethics statement, AI-assistance disclosure | OPEN, requires the authors; the cover letter and manuscript carry marked placeholders. Ethics: public, de-identified surveillance metadata only |
 | 6 | MODERATE | **Reviewers will ask for a comparison with published tools** | OPEN (see review 08). A short rebuttal paragraph can say the study isolates the *encoding*, but a reviewer may still demand the comparison |
-| 7 | MINOR | Length and structure | Abstract 248 words; Importance 141 words; assumed limits 250 and 150 (unverified) |
+| 7 | MINOR | Length and structure | Abstract 248 words; Importance 147 words; assumed limits 250 and 150 (unverified) |
 | 8 | MINOR | The paper introduces many sub-analyses | Core story is in four Results subsections; the rest is in the supplement. An editor may still ask to cut |
 
 ## Would it survive peer review?

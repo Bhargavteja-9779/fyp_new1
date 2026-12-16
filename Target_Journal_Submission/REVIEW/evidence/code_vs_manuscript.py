@@ -9,6 +9,8 @@ from src.models import learners as L, registry as R
 from src.evaluation import robustness as RB
 from src.statistics import analyze as A
 from src.evaluation import metrics as ME
+from src.evaluation import review3 as R3M
+from src.statistics import review3_stats as R3S
 
 TEXT = " ".join(b[1] if isinstance(b[1], str) else "" for b in MT.BODY) + " " + MT.ABSTRACT
 TEXT = re.sub(r"<[^>]+>", "", TEXT)
@@ -44,6 +46,7 @@ CHECKS = [
 from src.evaluation import review2 as RV2           # exploratory experiments E1/E2 (DEVIATIONS.md D5)
 _g = RV2.GBT_GRID; _sig = inspect.signature(RV2.novel_family_splits).parameters
 _w = {1: "one", 3: "three", 8: "eight"}
+_w2 = {9: "nine", 10: "ten"}
 CHECKS += [
     ("E1 C grid", "C in {" + ", ".join(f"{c:g}" for c in RV2.C_GRID) + "}"),
     ("E1 LightGBM grid: leaves", f"{min(g[0] for g in _g)}–{max(g[0] for g in _g)} leaves"), ("E1 LightGBM grid: trees", f"{min(g[1] for g in _g)}–{max(g[1] for g in _g)} trees"),
@@ -52,6 +55,13 @@ CHECKS += [
     ("E2 max carrier share", f"at most {pct(_sig['max_share'].default)} of the pair's isolates"), ("E2 min families", f"at least {_w[_sig['min_cand'].default]} candidate families"),
     ("E2 withheld fraction", f"{pct(_sig['frac'].default)} of them (at least one)"), ("E2 control fraction", f"{pct(_sig['ctrl_frac'].default)} of the remaining isolates"),
     ("E2 seeds", f"{_w[len(_sig['seeds'].default)]} seeds per pair"),
+    # E4-E6 (deployment safeguards; DEVIATIONS.md D7)
+    ("E4 primary lambda", f"λ = {R3S.PRIMARY_L:g} pre-specified"), ("E4 sensitivity weights", "0.25, 1 and 2 as sensitivity analyses"),
+    ("E4 withheld shares", f"the {pct(1 - R3S.COVERAGES[0])} (and {pct(1 - R3S.COVERAGES[1])}) of test calls"), ("E4 random draws", f"mean of {R3S.N_RAND} draws"),
+    ("E5 alpha", f"α = {R3M.ALPHA:.2f}"), ("E5 calibration share", f"stratified random {pct(R3M.CAL_FRAC)} of the training fold"),
+    ("E5 min calibration per class", f"fewer than {_w2[R3M.MIN_CLASS_CAL]} calibration isolates"), ("E5 LAST share", f"the most recent {pct(R3M.CAL_FRAC)}"),
+    ("E6 minimum carriers", f"at least {R3M.ADAPT_MIN_CARRIERS} carriers"), ("E6 reserved carriers", f"{_w2[R3M.ADAPT_RESERVE]} carriers were reserved"),
+    ("E6 k grid", "k = " + ", ".join(str(k) for k in R3M.ADAPT_K[:-1]) + " or " + str(R3M.ADAPT_K[-1])),
 ]
 bad = 0
 for name, snippet in CHECKS:

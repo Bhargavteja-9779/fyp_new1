@@ -1,0 +1,66 @@
+{
+ "share_pair_splits_with_infinite_threshold": {
+  "NOVEL/RAND/LR-A": 0.027,
+  "NOVEL/RAND/Proposed": 0.027,
+  "NOVEL/SIM/LR-A": 0.024,
+  "NOVEL/SIM/Proposed": 0.024,
+  "TEMPORAL/LAST/LR-A": 0.079,
+  "TEMPORAL/LAST/Proposed": 0.079,
+  "TEMPORAL/RAND/LR-A": 0.03,
+  "TEMPORAL/RAND/Proposed": 0.03,
+  "TEMPORAL/SIM/LR-A": 0.02,
+  "TEMPORAL/SIM/Proposed": 0.02
+ },
+ "all_matched_pair_splits": {
+  "NOVEL SIM-RAND Proposed": {
+   "n_pairs": 78,
+   "mean_diff": 0.0043,
+   "ci": [
+    -0.0132,
+    0.0291
+   ]
+  },
+  "NOVEL SIM-RAND LR-A": {
+   "n_pairs": 78,
+   "mean_diff": 0.0663,
+   "ci": [
+    0.0184,
+    0.1137
+   ]
+  },
+  "TEMPORAL LAST-RAND Proposed": {
+   "n_pairs": 101,
+   "mean_diff": 0.0039,
+   "ci": [
+    -0.0233,
+    0.0262
+   ]
+  }
+ },
+ "dropping_infinite_threshold_pair_splits": {
+  "NOVEL SIM-RAND Proposed": {
+   "n_pairs": 78,
+   "mean_diff": 0.0043,
+   "ci": [
+    -0.0128,
+    0.0292
+   ]
+  },
+  "NOVEL SIM-RAND LR-A": {
+   "n_pairs": 78,
+   "mean_diff": 0.0669,
+   "ci": [
+    0.019,
+    0.115
+   ]
+  },
+  "TEMPORAL LAST-RAND Proposed": {
+   "n_pairs": 92,
+   "mean_diff": 0.0003,
+   "ci": [
+    -0.0266,
+    0.0235
+   ]
+  }
+ }
+}

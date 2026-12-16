@@ -1,0 +1,8 @@
+{
+ "conformal_by_pair.csv": "identical (within tol)",
+ "raw_adapt.csv": "identical (within tol)",
+ "raw_conformal.csv": "identical (within tol)",
+ "review3_stats.json": "identical (within tol)",
+ "selective_by_pair.csv": "identical (within tol)",
+ "selective_by_split.csv": "identical (within tol)"
+}

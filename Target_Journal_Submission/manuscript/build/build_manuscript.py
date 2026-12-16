@@ -135,8 +135,29 @@ def table6():
     return ["Gene family", "Pairs", "Carrier draws", "Example withheld alleles", "Proposed", "LR-A", "GBT-A", "R1"], rows, [1.0, 0.45, 0.75, 1.9, 0.65, 0.5, 0.55, 0.4], \
         ["l", "r", "r", "l", "r", "r", "r", "r"]
 
-TABLES = {"table1": table1, "table2": table2, "table3": table3, "table4": table4, "table5": table5, "table6": table6}
-TABLE_LABEL = {f"table{i}": f"Table {i}" for i in range(1, 7)}
+def _r3():
+    return json.load(open(RES / "review3_stats.json"))
+
+def table7():
+    R3 = _r3()
+    sel = {(r["split"], r["model"], r["rule"], int(round(100 * r["coverage"])), r["metric"]): r["mean"] for r in R3["E4_selective_means"]}
+    e5 = {(r["split"], r["model"], r["design"], r["variant"], r["metric"]): r["mean"] for r in R3["E5_means"]}
+    e6 = {(r["model"], r["k"], r["metric"]): r["mean"] for r in R3["E6_means"]}
+    cols = [("NOVEL", "Proposed"), ("NOVEL", "LR-A"), ("TEMPORAL", "Proposed"), ("TEMPORAL", "LR-A")]
+    rows = [["<b>A. Balanced error of retained calls</b>", "", "", "", ""]]
+    for lab, rule, cov in [("No abstention", "NONE", 100), ("Withhold random 10%", "RAND", 90), ("Withhold 10% by novelty level", "LEVEL", 90),
+                           ("Withhold 10% by confidence", "CONF", 90), ("Withhold 10% by confidence + 0.5 × level", "COMB_l0.5", 90)]:
+        rows.append([lab] + [f"{sel[(sp, m, rule, cov, 'ber')]:.3f}" for sp, m in cols])
+    rows.append(["<b>B. Coverage of resistant isolates by conformal sets</b>", "", "", "", ""])
+    for lab, des in [("Random calibration (25% of training)", "RAND"), ("Shift-simulating calibration", "SIM"), ("Most recent 25% of training", "LAST")]:
+        rows.append([lab] + [(f"{e5[(sp, m, des, 'mondrian', 'cov_R')]:.3f}" if (sp, m, des, "mondrian", "cov_R") in e5 else "–") for sp, m in cols])
+    rows.append(["<b>C. Balanced accuracy after adding k labelled carriers</b>", "", "", "", ""])
+    for k in (0, 1, 3, 10):
+        rows.append([f"k = {k}"] + [(f"{e6[(m, k, 'ba')]:.3f}" if sp == "NOVEL" else "–") for sp, m in cols])
+    return ["Measure", "Unseen alleles: Proposed", "Unseen alleles: LR-A", "Temporal: Proposed", "Temporal: LR-A"], rows, [2.5, 1.0, 1.0, 1.0, 1.0], ["l", "r", "r", "r", "r"]
+
+TABLES = {"table1": table1, "table2": table2, "table3": table3, "table4": table4, "table5": table5, "table6": table6, "table7": table7}
+TABLE_LABEL = {f"table{i}": f"Table {i}" for i in range(1, 8)}
 
 # ---------------------------------------------------------------- references
 def ref_string(k):
@@ -336,6 +357,93 @@ def build_supp(out):
             [[r.split, r.coverage.replace("_", " "), str(r.n_pairs), f"{100 * r.mean_share:.0f}", f"{r.spearman_rho:+.2f}", f"{r.p_unadjusted:.3f}"] for r in e3.itertuples()],
             caption="Dose–response (post hoc, descriptive): pair-level Spearman correlation between the gain of Proposed over LR-A and the share of unseen-element occurrences whose family or site, any hierarchy ancestor, or class had been seen in training. Pairs of a species share isolates, so p-values are anti-conservative.",
             label="Table S17C", col_widths=[0.8, 1.3, 0.5, 1.6, 1.2, 1.0], font_size=8)
+    # ---- deployment safeguards (E4-E6; DEVIATIONS.md D7)
+    R3 = _r3(); REG = {"NOVEL": "Unseen allele", "TEMPORAL": "Temporal"}
+    RULE = {"NONE": "No abstention", "RAND": "Random", "LEVEL": "Novelty level", "LEVEL_REL": "Novelty level (drug-relevant alleles)", "CONF": "Confidence",
+            "COMB_l0.25": "Confidence + 0.25 × level", "COMB_l0.5": "Confidence + 0.5 × level (primary)", "COMB_l1": "Confidence + 1 × level", "COMB_l2": "Confidence + 2 × level",
+            "COMB_REL": "Confidence + 0.5 × level (drug-relevant)"}
+    ci_ = lambda r: f"{r['mean']:.3f} ({r['lo']:.3f}–{r['hi']:.3f})"
+    lv = pd.DataFrame(R3["E4_error_by_level"])
+    rows = [[REG[r.split], r.model, str(r.level), f"{r.n:,}", f"{100 * r.share:.1f}", f"{100 * r.error:.1f}", f"{100 * r.vme_rate:.1f}", f"{100 * r.me_rate:.1f}"] for r in lv.sort_values(["split", "model", "level"]).itertuples()]
+    pd.DataFrame(rows, columns=["regime", "model", "novelty_level", "calls", "share_of_calls_pct", "error_pct", "very_major_error_rate_pct", "major_error_rate_pct"]).to_csv(TAB / "tableS_E4_error_by_level.csv", index=False)
+    d.table(["Regime", "Model", "Level", "Test calls", "Share of calls (%)", "Error rate (%)", "Very major error rate (%)", "Major error rate (%)"], rows,
+            caption="Error by novelty level (exploratory; calls pooled over all pairs and test splits of the first model seed). Level 0, the isolate carries no allele-level element absent from training; level 1, at least one such element whose gene family or site was seen in training; level 2, at least one such element whose most specific hierarchy node was also unseen or absent. Very major error rate, share of resistant calls predicted susceptible; major error rate, share of susceptible calls predicted resistant.",
+            label="Table S18A", col_widths=[1.0, 0.8, 0.5, 0.9, 1.0, 0.9, 1.3, 1.2], font_size=7.5)
+    sm = pd.DataFrame(R3["E4_selective_means"]); sm["cov"] = (100 * sm.coverage).round().astype(int)
+    rows, csvr = [], []
+    for sp_ in ("NOVEL", "TEMPORAL"):
+        for m in ("Proposed", "LR-A", "GBT-A"):
+            for rule in ("NONE", "RAND", "LEVEL", "LEVEL_REL", "CONF", "COMB_l0.25", "COMB_l0.5", "COMB_l1", "COMB_l2", "COMB_REL"):
+                g = sm[(sm.split == sp_) & (sm.model == m) & (sm.rule == rule)]
+                c90 = 100 if rule == "NONE" else 90
+                b90 = g[(g["cov"] == c90) & (g.metric == "ber")]
+                if b90.empty: continue
+                cap = lambda met, c: (f"{100 * g[(g['cov'] == c) & (g.metric == met)].iloc[0]['mean']:.0f}" if not g[(g['cov'] == c) & (g.metric == met)].empty and rule != "NONE" else "–")
+                b80 = g[(g["cov"] == 80) & (g.metric == "ber")]
+                row = [REG[sp_], m, RULE[rule], ci_(b90.iloc[0]), cap("cap_err", 90), cap("cap_vme", 90), (f"{b80.iloc[0]['mean']:.3f}" if not b80.empty else "–"), str(int(b90.iloc[0]["n"]))]
+                rows.append(row)
+    pd.DataFrame(rows, columns=["regime", "model", "rule", "balanced_error_90pct_coverage_ci", "errors_captured_pct", "very_major_errors_captured_pct", "balanced_error_80pct_coverage", "pairs"]).to_csv(TAB / "tableS_E4_selective_prediction.csv", index=False)
+    d.table(["Regime", "Model", "Abstention rule", "Balanced error, 10% withheld (95% CI)", "Errors in withheld set (%)", "Very major errors in withheld set (%)", "Balanced error, 20% withheld", "Pairs"], rows,
+            caption="Selective prediction (exploratory): balanced error of the retained calls after withholding the 10% (and 20%) of calls of each pair-split with the highest uncertainty score. Confidence = 1 − |2p − 1|; level = novelty level 0–2; the combined score adds λ × level to the confidence score (λ = 0.5 was the pre-specified primary rule; 0.25, 1 and 2 are sensitivity analyses); 'drug-relevant' rules count only unseen core elements that carry a drug-table subclass. Random abstention is the mean of 20 draws. Mean over pairs; the interval is a species-clustered 95% bootstrap interval.",
+            label="Table S18B", col_widths=[0.8, 0.7, 2.0, 1.5, 0.9, 1.0, 0.9, 0.5], font_size=7)
+    cm = [r for r in R3["comparisons"] if r["experiment"] == "E4" and (r.get("coverage") in (None, 0.9))]
+    def cname(r):
+        if r.get("model") is None: return f"Error: {r['a'].replace('level', 'level ')} − {r['b'].replace('level', 'level ')} (Proposed)"
+        if r["b"] == "NONE": return f"{RULE[r['a']]} − no abstention"
+        return f"{RULE[r['a']]} − confidence"
+    rows = [[REG[r["split"]], r.get("model") or "Proposed", cname(r), str(r["n"]), f"{r['hl']:+.4f} ({r['hl_lo']:+.4f} to {r['hl_hi']:+.4f})", f"{r['wins']}/{r['ties']}/{r['losses']}",
+             (f"{r['wilcoxon_p_holm']:.2g} (Holm)" if r.get("primary") else f"{r['wilcoxon_p_bh']:.2g}")] for r in cm]
+    pd.DataFrame(rows, columns=["regime", "model", "comparison", "pairs", "hl_difference_ci", "wins_ties_losses", "p"]).to_csv(TAB / "tableS_E4_comparisons.csv", index=False)
+    d.table(["Regime", "Model", "Comparison", "Pairs", "HL difference (95% CI)", "W/T/L", "p"], rows,
+            caption="Paired comparisons for abstention (balanced error of retained calls, 10% withheld; a positive difference means the first rule leaves more error). HL, Hodges–Lehmann median paired difference with species-clustered 95% bootstrap interval; W/T/L, pairs in which the first rule left more, equal or less error (for error-by-level rows, more, equal or less error at the higher level). The primary contrasts carry a Holm-adjusted p (family of two); all other p-values are Benjamini–Hochberg-adjusted over the exploratory comparisons of E4.",
+            label="Table S18C", col_widths=[0.8, 0.7, 2.5, 0.5, 1.8, 0.9, 0.9], font_size=7)
+    e5m = pd.DataFrame(R3["E5_means"]); DES = {"RAND": "Random 25% of training", "SIM": "Shift-simulating", "LAST": "Most recent 25% of training"}
+    rows = []
+    for sp_ in ("NOVEL", "TEMPORAL"):
+        for m in ("LR-A", "Proposed"):
+            for des in ("RAND", "SIM", "LAST"):
+                for var in ("mondrian", "marginal"):
+                    g = e5m[(e5m.split == sp_) & (e5m.model == m) & (e5m.design == des) & (e5m.variant == var)].set_index("metric")
+                    if g.empty: continue
+                    f3 = lambda mt: (f"{g.loc[mt, 'mean']:.3f}" if mt in g.index else "–")
+                    sub_ = f3("cov_R_car") if sp_ == "NOVEL" else f3("cov_R_flag")
+                    sh = g.loc["cov_R", "share_ge_085"] if "cov_R" in g.index and g.loc["cov_R", "share_ge_085"] is not None else None
+                    rows.append([REG[sp_], m, DES[des], "class-conditional" if var == "mondrian" else "marginal", str(int(g.loc["cov_R", "n"])),
+                                 f"{g.loc['cov_R', 'mean']:.3f} ({g.loc['cov_R', 'lo']:.3f}–{g.loc['cov_R', 'hi']:.3f})", f3("cov_S"), f3("size"), f3("p_single"), f3("p_empty"), sub_,
+                                 (f"{100 * sh:.0f}" if sh is not None else "–")])
+    pd.DataFrame(rows, columns=["regime", "model", "calibration", "variant", "pair_splits_pairs", "coverage_resistant_ci", "coverage_susceptible", "mean_set_size", "singleton_share", "empty_share", "coverage_resistant_carriers_or_flagged", "pairs_cov_R_ge_0.85_pct"]).to_csv(TAB / "tableS_E5_conformal.csv", index=False)
+    d.table(["Regime", "Model", "Calibration", "Variant", "Pairs", "Coverage, resistant (95% CI)", "Coverage, susceptible", "Set size", "Singleton share", "Empty share", "Coverage, carriers / flagged", "Pairs with R coverage ≥ 0.85 (%)"], rows,
+            caption=f"Split-conformal prediction sets at nominal 90% coverage (exploratory), mean over the species–drug pairs that have a shift-simulating calibration set (unseen allele: {R3['E5_design']['n_pair_splits_matched']['NOVEL']} of {R3['E5_design']['n_pair_splits']['NOVEL']} pair-splits; temporal: {R3['E5_design']['n_pair_splits_matched']['TEMPORAL']} of {R3['E5_design']['n_pair_splits']['TEMPORAL']}). The class-conditional (Mondrian) variant calibrates a separate threshold for each phenotype class; the marginal variant uses one. Set size is the mean number of classes in the prediction set; a set of size zero contains no class. The coverage column on the right is for resistant carriers of withheld alleles (unseen-allele hold-out) or, under temporal hold-out, resistant isolates carrying an unseen element (flagged).",
+            label="Table S19A", col_widths=[0.7, 0.65, 1.3, 0.9, 0.4, 1.25, 0.65, 0.45, 0.6, 0.5, 0.65, 0.7], font_size=6.5)
+    cm = [r for r in R3["comparisons"] if r["experiment"] == "E5"]
+    def c5(r):
+        if r["a"] == "Proposed": return f"{r['metric']}: Proposed − LR-A ({r['design']} calibration)"
+        if r["a"] == "mondrian": return f"{r['metric']}: class-conditional − marginal (random calibration, {r['model']})"
+        return f"{r['metric']}: {r['a']} − {r['b']} ({r['model']})"
+    rows = [[REG[r["split"]], c5(r), str(r["n"]), f"{r['hl']:+.4f} ({r['hl_lo']:+.4f} to {r['hl_hi']:+.4f})", f"{r['wins']}/{r['ties']}/{r['losses']}",
+             (f"{r['wilcoxon_p_holm']:.2g} (Holm)" if r.get("primary") else f"{r['wilcoxon_p_bh']:.2g}")] for r in cm]
+    pd.DataFrame(rows, columns=["regime", "comparison", "pairs", "hl_difference_ci", "wins_ties_losses", "p"]).to_csv(TAB / "tableS_E5_comparisons.csv", index=False)
+    d.table(["Regime", "Comparison", "Pairs", "HL difference (95% CI)", "W/T/L", "p"], rows,
+            caption="Paired comparisons for conformal prediction (exploratory; Hodges–Lehmann difference with species-clustered 95% bootstrap interval). cov_R, coverage of resistant isolates; cov_S, of susceptible isolates; size, mean set size; cov_R_car, coverage of resistant carriers of withheld alleles; cov_R_flag, of resistant isolates carrying an unseen element. The two primary contrasts (Proposed) carry a Holm-adjusted p (family of two); the rest are Benjamini–Hochberg-adjusted.",
+            label="Table S19B", col_widths=[0.8, 3.0, 0.5, 1.8, 0.8, 0.8], font_size=7)
+    e6m = pd.DataFrame(R3["E6_means"]); rows = []
+    for m in ("R1", "LR-A", "GBT-A", "Proposed"):
+        for k in (0, 1, 3, 10):
+            g = e6m[(e6m.model == m) & (e6m.k == k)].set_index("metric")
+            rows.append([m, str(k), f"{g.loc['ba', 'mean']:.3f} ({g.loc['ba', 'lo']:.3f}–{g.loc['ba', 'hi']:.3f})", f"{100 * g.loc['car_recall', 'mean']:.1f}", f"{100 * g.loc['vme', 'mean']:.1f}", f"{100 * g.loc['me', 'mean']:.1f}"])
+    pd.DataFrame(rows, columns=["model", "k", "balanced_accuracy_ci", "carrier_recall_pct", "very_major_error_rate_pct", "major_error_rate_pct"]).to_csv(TAB / "tableS_E6_adaptation.csv", index=False)
+    d6 = R3["E6_design"]
+    d.table(["Model", "Labelled carriers added (k)", "Balanced accuracy (95% CI)", "Recall of resistant carriers (%)", "Very major error rate (%)", "Major error rate (%)"], rows,
+            caption=f"Adaptation with a few labelled carriers (exploratory): {d6['n_pairs']} pairs with at least 15 carriers of the withheld alleles, {d6['n_draws']:,} draws, mean {d6['mean_carriers']:.0f} carriers per draw. Ten carriers were reserved per draw; the test set is the original test set minus the reserved carriers, and k of the reserved carriers were added to the training set. R1 uses no training data and is shown as a fixed reference. Carrier recall is the share of resistant carriers of the withheld alleles in the test set that were predicted resistant; all columns are means over pairs of the mean over draws.",
+            label="Table S20A", col_widths=[0.9, 1.0, 1.8, 1.5, 1.1, 1.0], font_size=7.5)
+    cm = [r for r in R3["comparisons"] if r["experiment"] == "E6"]
+    rows = [[(f"Gain of Proposed over LR-A: k = 0 minus k = 10 (primary)" if r.get("primary") else f"BA: {r['a']} − {r['b']} at k = {r['k']}"), str(r["n"]), f"{r['mean_diff']:+.4f}",
+             f"{r['hl']:+.4f} ({r['hl_lo']:+.4f} to {r['hl_hi']:+.4f})", f"{r['wins']}/{r['ties']}/{r['losses']}", (f"{r['wilcoxon_p_holm']:.2g} (Holm)" if r.get("primary") else f"{r['wilcoxon_p_bh']:.2g}")] for r in cm]
+    pd.DataFrame(rows, columns=["comparison", "pairs", "mean_diff", "hl_difference_ci", "wins_ties_losses", "p"]).to_csv(TAB / "tableS_E6_comparisons.csv", index=False)
+    d.table(["Comparison", "Pairs", "Mean diff.", "HL difference (95% CI)", "W/T/L", "p"], rows,
+            caption="Paired comparisons for the adaptation experiment (balanced accuracy; Hodges–Lehmann difference with species-clustered 95% bootstrap interval). The primary contrast compares the gain of Proposed over LR-A when no carrier is added with the gain when ten are added; it is the only primary test of E6, so Holm adjustment leaves its Wilcoxon p-value unchanged; the other p-values are Benjamini–Hochberg-adjusted.",
+            label="Table S20B", col_widths=[3.0, 0.5, 0.8, 1.9, 0.8, 0.9], font_size=7.5)
+    pd.DataFrame(R3["comparisons"]).to_csv(TAB / "tableS_E4_E6_all_comparisons.csv", index=False)
     d.portrait_section()
     d.h1("SUPPLEMENTARY FIGURES")
     d.figure(FIG / "fig5_robustness.png", "Robustness of balanced accuracy to label noise, element dropout, training-set size and minority down-sampling under cluster-disjoint and temporal splits.", label="Fig. S1")

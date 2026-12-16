@@ -1,5 +1,5 @@
 """Phase 37: reopen the DOCX deliverables and check their structure.  Run from anywhere:  python docx_check.py
-Checks: each file reopens with python-docx; the manuscript has 3 native Word equations that survive a pandoc round trip to LaTeX; 6 tables and 6 figures in the manuscript;
+Checks: each file reopens with python-docx; the manuscript has 3 native Word equations that survive a pandoc round trip to LaTeX; 7 tables and 7 figures in the manuscript;
 continuous line numbering and a page-number field in the footer; no unresolved {{ }} or TODO; the author-completion placeholders that remain."""
 import pathlib, re, subprocess, zipfile, json
 import docx
@@ -17,7 +17,7 @@ pd_ = subprocess.run(["pandoc", str(T / "manuscript/Final_Manuscript.docx"), "-t
 m["equations_roundtrip_display_math"] = pd_.count("$$") // 2
 checks = {
     "manuscript reopens": m["paragraphs"] > 100, "3 native equations": m["native_equations"] == 3, "equations survive a pandoc round trip to LaTeX (3 display equations, argmin present)": "\\arg\\min" in pd_ and m["equations_roundtrip_display_math"] == 3,
-    "6 tables, 6 figures in manuscript": m["tables"] >= 6 and m["drawings"] == 6, "continuous line numbers": m["line_numbers"], "page-number footer": m["footer_part"],
+    "7 tables, 7 figures in manuscript": m["tables"] >= 7 and m["drawings"] == 7, "continuous line numbers": m["line_numbers"], "page-number footer": m["footer_part"],
     "no unresolved braces or TODO anywhere": all(v["unresolved_braces"] == 0 and v["todo"] == 0 for v in res.values()),
 }
 for k, v in checks.items(): print(("PASS " if v else "FAIL ") + k)

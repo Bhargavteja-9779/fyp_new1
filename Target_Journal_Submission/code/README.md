@@ -9,13 +9,13 @@ Pathogen Detection AMR metadata and the AMRFinderPlus reference catalogue (relea
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt          # pinned versions used for the reported results (Python 3.13)
-python -m pytest tests -q                # 29 unit tests, a few seconds (one is skipped until the `data` stage has built data/processed)
+python -m pytest tests -q                # 35 unit tests, a few seconds (one is skipped until the `data` stage has built data/processed)
 python run_all.py --mode quick           # smoke test: 2 species, <=3 drugs each, reduced replication (minutes; never used for reported numbers)
 python run_all.py --mode full            # every stage on all 108 species-drug pairs, writes ../results, ../figures, ../tables (see "Run time")
 python run_all.py --mode full --out ../results_rerun   # same, in a new folder, so the committed results are not touched (see "Verify a re-run")
 ```
 
-`run_all.py` is the only entry point. Its stages run in a fixed order (the order in the table, whatever the order in `--stages`). `--mode full` runs all of them by default; `--mode quick` runs `data,main,robust,stats,error,figures,tables`. `main`, `extra`, `sens`, `review` (negative control), `review2` and `robust` skip work whose output already exists unless `--force`; the other stages are recomputed.
+`run_all.py` is the only entry point. Its stages run in a fixed order (the order in the table, whatever the order in `--stages`). `--mode full` runs all of them by default; `--mode quick` runs `data,main,robust,stats,error,figures,tables`. `main`, `extra`, `sens`, `review` (negative control), `review2`, `review3` and `robust` skip work whose output already exists unless `--force`; the other stages are recomputed.
 
 | Stage | What it does | Main outputs (`../results/`) |
 |---|---|---|
@@ -29,6 +29,8 @@ python run_all.py --mode full --out ../results_rerun   # same, in a new folder, 
 | `review_stats` | negative-control tests, isolate-weighted and leave-one-species-out sensitivity | `review_checks.json` |
 | `review2` | **exploratory, post hoc (DEVIATIONS D5):** E1 baselines tuned by inner cross-validation, E2 whole-family hold-out | `raw_tuned.csv`, `raw_novelfam.csv` |
 | `review2_stats` | statistics for E1/E2 and the dose–response analysis E3 | `review2_stats.json` |
+| `review3` | **exploratory, pre-specified before running (DEVIATIONS D7):** E4 novelty levels, E5 class-conditional split-conformal prediction, E6 adaptation with k labelled carriers | `novelty_levels.parquet`, `raw_conformal.csv`, `raw_adapt.csv` |
+| `review3_stats` | statistics for E4 (selective prediction), E5 and E6 | `review3_stats.json`, `selective_by_split.csv`, `selective_by_pair.csv`, `conformal_by_pair.csv` |
 | `robust` | label noise, element dropout, training-size, minority down-sampling, BIOPROJECT, LOSO | `raw_robustness.csv` |
 | `stats` | confirmatory and exploratory statistics | `statistics.json`, `metrics.json`, `summary_by_split_model.csv` |
 | `error` | error taxonomy, novelty-flag triage, per-class gain | `error_analysis.json`, `error_taxonomy.csv`, `flag_triage.csv` |
@@ -49,8 +51,8 @@ experiments/       PROTOCOL.md (frozen before any model was evaluated) and DEVIA
 src/data           fetch (network) and build scripts; the snapshot makes the network unnecessary
 src/preprocessing  hierarchy.py (AMRFinderPlus catalogue → allele / hierarchy / class features), features.py (per-species sparse feature store)
 src/models         learners.py (masked logistic regression, MLP, wrappers), registry.py (all model definitions)
-src/evaluation     splits.py, metrics.py, run_experiments.py, robustness.py, leakage_audit.py, efficiency.py, review_checks.py, review2.py
-src/statistics     analyze.py (confirmatory + exploratory), robust_stats.py, error_analysis.py, review_stats.py, review2_stats.py
+src/evaluation     splits.py, metrics.py, run_experiments.py, robustness.py, leakage_audit.py, efficiency.py, review_checks.py, review2.py, review3.py
+src/statistics     analyze.py (confirmatory + exploratory), robust_stats.py, error_analysis.py, review_stats.py, review2_stats.py, review3_stats.py
 src/visualization  make_figures.py, make_tables.py
 tests/             pytest suite (splits never leak groups; masking; hierarchy mapping; metrics; statistics; determinism; review checks)
 scripts/           restore_snapshot.py, compare_results.py (compare two raw_results.csv files ignoring timing columns)
@@ -79,10 +81,11 @@ Wall-clock times of the reported run (4-core CPU, no GPU, Python 3.13; stage tim
 | `audit`, `eff` | about 1 min each |
 | `review`, `review_stats` | about 4 min |
 | `review2`, `review2_stats` | about 10.5 min together (E1 tuned baselines, E2 whole-family hold-out) |
+| `review3`, `review3_stats` | 383 s (about 6.4 min) together in a fresh clone (E4 novelty levels and abstention, E5 conformal prediction, E6 adaptation) |
 | `robust` | 367-402 s (about 6-7 min) |
 | `stats` | about 6 min |
 | `error`, `figures`, `tables` | under 1 min together |
-| **All stages** | **about 63–67 min** (3,804 s and 4,006 s in two fresh-clone re-runs) |
+| **All stages** | **about 70–74 min** (63–67 min measured without the two `review3` stages: 3,804 s and 4,006 s in two fresh-clone re-runs; the `review3` stages were measured separately, 383 s) |
 
 `python run_all.py --mode quick` (two species, reduced replication, no `extra`/`sens`/review stages) finishes in about two minutes (137 s measured in a fresh clone). It is a smoke test and is never used for reported numbers.
 
@@ -99,7 +102,7 @@ To compare every result file (CSV and JSON, timing columns skipped) rather than 
 `python ../REVIEW/evidence/compare_run_dirs.py ../results ../results_rerun` after a complete re-run (`python run_all.py --mode full --out ../results_rerun`, about 67 min); `--only NAME ...` restricts it to named files.
 
 `compare_results.py` matches rows on organism, drug, split, split id, model and seed, ignores the timing columns and prints `REPRODUCED` when every other value agrees to 1e-9. For a quicker check of three species–drug pairs
-(about 2 min) use `python ../REVIEW/evidence/reproduce_pair.py .` after the `data` stage. Both checks, and a complete re-run of all stages compared with `compare_run_dirs.py` (26 of 26 files identical), were run in fresh clones under different `PYTHONHASHSEED` values (see `../REVIEW/final_audit.md`).
+(about 2 min) use `python ../REVIEW/evidence/reproduce_pair.py .` after the `data` stage. Both checks, and a complete re-run of all stages compared with `compare_run_dirs.py` (26 of 26 files identical; the `review3` stages were re-run separately, 6 of 6 files identical), were run in fresh clones under different `PYTHONHASHSEED` values (see `../REVIEW/final_audit.md`).
 
 ## Citation and licence
 

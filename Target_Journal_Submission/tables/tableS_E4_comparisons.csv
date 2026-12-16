@@ -1,0 +1,59 @@
+regime,model,comparison,pairs,hl_difference_ci,wins_ties_losses,p
+Temporal,Proposed,Error: level 2 − level 1 (Proposed),78,+0.0202 (-0.0100 to +0.0904),42/2/34,0.098
+Temporal,Proposed,Error: level 1 − level 0 (Proposed),97,+0.0245 (-0.0019 to +0.0504),60/1/36,0.0006
+Unseen allele,Proposed,Error: level 2 − level 1 (Proposed),93,+0.0022 (-0.0177 to +0.0391),45/2/46,0.79
+Unseen allele,Proposed,Error: level 1 − level 0 (Proposed),93,+0.0594 (+0.0239 to +0.0852),72/0/21,1.7e-11
+Temporal,Proposed,Confidence + 0.5 × level (primary) − confidence,101,+0.0047 (+0.0000 to +0.0098),67/6/28,1.8e-05 (Holm)
+Temporal,Proposed,Novelty level − confidence,101,+0.0109 (+0.0026 to +0.0184),78/0/23,4.1e-09
+Temporal,Proposed,Random − confidence,101,+0.0133 (+0.0065 to +0.0201),90/0/11,6.9e-13
+Temporal,Proposed,Confidence + 0.5 × level (drug-relevant) − confidence,101,+0.0006 (+0.0000 to +0.0027),43/39/19,0.013
+Temporal,Proposed,Novelty level (drug-relevant alleles) − confidence,101,+0.0109 (+0.0042 to +0.0174),82/0/19,4.1e-09
+Temporal,Proposed,Confidence + 0.25 × level − confidence,101,+0.0008 (-0.0005 to +0.0026),60/6/35,0.082
+Temporal,Proposed,Confidence + 1 × level − confidence,101,+0.0056 (-0.0010 to +0.0125),68/4/29,0.00027
+Temporal,Proposed,Confidence + 2 × level − confidence,101,+0.0056 (-0.0010 to +0.0125),68/4/29,0.00027
+Temporal,LR-A,Confidence + 0.5 × level (primary) − confidence,101,+0.0036 (-0.0068 to +0.0108),61/5/35,0.017
+Temporal,LR-A,Novelty level − confidence,101,+0.0140 (+0.0027 to +0.0218),81/1/19,9.5e-08
+Temporal,LR-A,Random − confidence,101,+0.0164 (+0.0083 to +0.0233),92/0/9,3.7e-13
+Temporal,LR-A,Confidence + 0.5 × level (drug-relevant) − confidence,101,+0.0000 (-0.0025 to +0.0045),33/38/30,0.8
+Temporal,LR-A,Novelty level (drug-relevant alleles) − confidence,101,+0.0144 (+0.0053 to +0.0199),84/0/17,7.5e-10
+Temporal,LR-A,Confidence + 0.25 × level − confidence,101,+0.0001 (-0.0041 to +0.0020),53/9/39,0.79
+Temporal,LR-A,Confidence + 1 × level − confidence,101,+0.0058 (-0.0064 to +0.0138),64/4/33,0.0042
+Temporal,LR-A,Confidence + 2 × level − confidence,101,+0.0058 (-0.0064 to +0.0138),64/4/33,0.0042
+Temporal,GBT-A,Confidence + 0.5 × level (primary) − confidence,101,+0.0029 (-0.0033 to +0.0088),57/5/39,0.039
+Temporal,GBT-A,Novelty level − confidence,101,+0.0132 (+0.0035 to +0.0186),80/0/21,3.5e-08
+Temporal,GBT-A,Random − confidence,101,+0.0158 (+0.0071 to +0.0241),88/0/13,6.2e-11
+Temporal,GBT-A,Confidence + 0.5 × level (drug-relevant) − confidence,101,+0.0000 (-0.0006 to +0.0035),36/41/24,0.31
+Temporal,GBT-A,Novelty level (drug-relevant alleles) − confidence,101,+0.0138 (+0.0073 to +0.0211),82/2/17,5.5e-09
+Temporal,GBT-A,Confidence + 0.25 × level − confidence,101,+0.0003 (-0.0027 to +0.0024),51/6/44,0.64
+Temporal,GBT-A,Confidence + 1 × level − confidence,101,+0.0050 (-0.0062 to +0.0136),59/3/39,0.01
+Temporal,GBT-A,Confidence + 2 × level − confidence,101,+0.0050 (-0.0062 to +0.0136),59/3/39,0.01
+Unseen allele,Proposed,Confidence + 0.5 × level (primary) − confidence,93,+0.0044 (+0.0008 to +0.0083),72/0/21,5.5e-07 (Holm)
+Unseen allele,Proposed,Novelty level − confidence,93,+0.0188 (+0.0102 to +0.0248),88/0/5,2.9e-14
+Unseen allele,Proposed,Random − confidence,93,+0.0227 (+0.0153 to +0.0291),92/0/1,4.6e-15
+Unseen allele,Proposed,Confidence + 0.5 × level (drug-relevant) − confidence,93,+0.0043 (+0.0008 to +0.0081),73/0/20,5.5e-07
+Unseen allele,Proposed,Novelty level (drug-relevant alleles) − confidence,93,+0.0184 (+0.0106 to +0.0242),87/0/6,3.4e-14
+Unseen allele,Proposed,Confidence + 0.25 × level − confidence,93,+0.0006 (-0.0005 to +0.0018),56/0/37,0.27
+Unseen allele,Proposed,Confidence + 1 × level − confidence,93,+0.0089 (+0.0020 to +0.0141),79/0/14,1.9e-09
+Unseen allele,Proposed,Confidence + 2 × level − confidence,93,+0.0089 (+0.0020 to +0.0141),79/0/14,1.9e-09
+Unseen allele,LR-A,Confidence + 0.5 × level (primary) − confidence,93,+0.0018 (-0.0057 to +0.0054),57/0/36,0.23
+Unseen allele,LR-A,Novelty level − confidence,93,+0.0138 (-0.0023 to +0.0248),70/0/23,5.2e-06
+Unseen allele,LR-A,Random − confidence,93,+0.0242 (+0.0166 to +0.0304),88/0/5,5.4e-15
+Unseen allele,LR-A,Confidence + 0.5 × level (drug-relevant) − confidence,93,-0.0003 (-0.0079 to +0.0055),51/0/42,0.89
+Unseen allele,LR-A,Novelty level (drug-relevant alleles) − confidence,93,+0.0102 (-0.0049 to +0.0224),63/0/30,0.0006
+Unseen allele,LR-A,Confidence + 0.25 × level − confidence,93,-0.0011 (-0.0067 to +0.0011),43/0/50,0.17
+Unseen allele,LR-A,Confidence + 1 × level − confidence,93,+0.0052 (-0.0051 to +0.0113),62/0/31,0.0087
+Unseen allele,LR-A,Confidence + 2 × level − confidence,93,+0.0052 (-0.0051 to +0.0113),62/0/31,0.0087
+Unseen allele,GBT-A,Confidence + 0.5 × level (primary) − confidence,93,+0.0024 (-0.0061 to +0.0069),61/0/32,0.17
+Unseen allele,GBT-A,Novelty level − confidence,93,+0.0123 (-0.0048 to +0.0232),66/0/27,3.7e-05
+Unseen allele,GBT-A,Random − confidence,93,+0.0222 (+0.0143 to +0.0291),90/0/3,5.4e-15
+Unseen allele,GBT-A,Confidence + 0.5 × level (drug-relevant) − confidence,93,+0.0010 (-0.0083 to +0.0079),52/0/41,0.64
+Unseen allele,GBT-A,Novelty level (drug-relevant alleles) − confidence,93,+0.0080 (-0.0071 to +0.0209),59/0/34,0.0035
+Unseen allele,GBT-A,Confidence + 0.25 × level − confidence,93,-0.0002 (-0.0065 to +0.0024),51/0/42,0.86
+Unseen allele,GBT-A,Confidence + 1 × level − confidence,93,+0.0055 (-0.0058 to +0.0112),64/0/29,0.011
+Unseen allele,GBT-A,Confidence + 2 × level − confidence,93,+0.0055 (-0.0058 to +0.0112),64/0/29,0.011
+Temporal,Proposed,Confidence − no abstention,101,-0.0131 (-0.0198 to -0.0062),12/1/88,1.5e-12
+Temporal,LR-A,Confidence − no abstention,101,-0.0165 (-0.0232 to -0.0085),9/1/91,2e-13
+Temporal,GBT-A,Confidence − no abstention,101,-0.0158 (-0.0241 to -0.0076),12/1/88,2.7e-11
+Unseen allele,Proposed,Confidence − no abstention,93,-0.0227 (-0.0289 to -0.0152),1/0/92,4.6e-15
+Unseen allele,LR-A,Confidence − no abstention,93,-0.0241 (-0.0303 to -0.0166),5/0/88,5.4e-15
+Unseen allele,GBT-A,Confidence − no abstention,93,-0.0222 (-0.0291 to -0.0142),3/0/90,5.4e-15

@@ -3,16 +3,16 @@
   "manuscript reopens": true,
   "3 native equations": true,
   "equations survive a pandoc round trip to LaTeX (3 display equations, argmin present)": true,
-  "6 tables, 6 figures in manuscript": true,
+  "7 tables, 7 figures in manuscript": true,
   "continuous line numbers": true,
   "page-number footer": true,
   "no unresolved braces or TODO anywhere": true
  },
  "files": {
   "manuscript": {
-   "paragraphs": 159,
-   "tables": 9,
-   "drawings": 6,
+   "paragraphs": 173,
+   "tables": 10,
+   "drawings": 7,
    "native_equations": 3,
    "line_numbers": true,
    "unresolved_braces": 0,
@@ -22,8 +22,8 @@
    "equations_roundtrip_display_math": 3
   },
   "supplement": {
-   "paragraphs": 89,
-   "tables": 33,
+   "paragraphs": 103,
+   "tables": 40,
    "drawings": 2,
    "native_equations": 0,
    "line_numbers": false,

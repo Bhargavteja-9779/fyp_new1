@@ -1,0 +1,7 @@
+{
+ "rows_a": 3785887,
+ "rows_b": 3785887,
+ "same_columns": true,
+ "identical_within_tol": true,
+ "tol": 1e-09
+}

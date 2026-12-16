@@ -135,6 +135,51 @@ claim("Q36", "whole-family gain largest in Salmonella and < 0.05 in E. coli, Kle
 d3 = {(r["split"], r["coverage"]): r for r in R2["E3_dose_response"]}
 claim("Q37", "dose-response: NOVEL gain rises with family coverage (rho>0, p<0.05), unrelated to class coverage (|rho|<0.1); TEMPORAL: no relation with family coverage (p>0.05)", d3[("NOVEL", "family")]["spearman_rho"] > 0 and d3[("NOVEL", "family")]["p_unadjusted"] < 0.05 and abs(d3[("NOVEL", "class")]["spearman_rho"]) < 0.1 and d3[("TEMPORAL", "family")]["p_unadjusted"] > 0.05, "; ".join(f"{k[0]}/{k[1]}: rho {v['spearman_rho']:+.3f} p {v['p_unadjusted']:.3f}" for k, v in d3.items()))
 
+# ---- exploratory safeguard experiments E4 (abstention), E5 (conformal), E6 (adaptation); results/review3_stats.json (DEVIATIONS.md D7)
+R3 = json.load(open(R / "review3_stats.json")); c3 = {r["label"]: r for r in R3["comparisons"]}
+sel = {(r["split"], r["model"], r["rule"], round(r["coverage"], 2), r["metric"]): r["mean"] for r in R3["E4_selective_means"]}
+e5 = {(r["split"], r["model"], r["design"], r["variant"], r["metric"]): r["mean"] for r in R3["E5_means"]}
+e6 = {(r["model"], r["k"], r["metric"]): r["mean"] for r in R3["E6_means"]}
+lvl = {(r["split"], r["model"], r["level"]): r for r in R3["E4_error_by_level"]}
+sp2 = ("NOVEL", "TEMPORAL")
+claim("Q38", "E4: withholding the 10% least confident calls lowers the Proposed model's balanced error in both regimes and captures more errors than random (10%) and than withholding by novelty level",
+      all(sel[(s, "Proposed", "CONF", 0.9, "ber")] < sel[(s, "Proposed", "NONE", 1.0, "ber")] and sel[(s, "Proposed", "CONF", 0.9, "cap_err")] > 0.10 and sel[(s, "Proposed", "CONF", 0.9, "cap_err")] > sel[(s, "Proposed", "LEVEL", 0.9, "cap_err")] for s in sp2),
+      "; ".join(f"{s}: none {sel[(s,'Proposed','NONE',1.0,'ber')]:.3f} conf {sel[(s,'Proposed','CONF',0.9,'ber')]:.3f} cap {sel[(s,'Proposed','CONF',0.9,'cap_err')]:.2f} vs level cap {sel[(s,'Proposed','LEVEL',0.9,'cap_err')]:.2f}" for s in sp2))
+claim("Q39", "E4: for the Proposed model, novelty level alone is better than random withholding but worse than confidence",
+      all(sel[(s, "Proposed", "CONF", 0.9, "ber")] < sel[(s, "Proposed", "LEVEL", 0.9, "ber")] < sel[(s, "Proposed", "RAND", 0.9, "ber")] for s in sp2),
+      "; ".join(f"{s}: conf {sel[(s,'Proposed','CONF',0.9,'ber')]:.4f} < level {sel[(s,'Proposed','LEVEL',0.9,'ber')]:.4f} < random {sel[(s,'Proposed','RAND',0.9,'ber')]:.4f}" for s in sp2))
+pc = [c3[f"E4 PRIMARY COMB_l0.5 vs CONF [{s}, Proposed, cov 0.9]"] for s in sp2]
+oth = [c3[f"E4 COMB_l0.5 vs CONF [{s}, {m}, cov 0.9]"] for s in sp2 for m in ("LR-A", "GBT-A")]
+claim("Q40", "E4 primary: the combined rule (confidence + 0.5 x level) leaves MORE error than confidence alone for Proposed in both regimes (HL > 0, Holm p < 0.05, difference about half a percentage point); for LR-A and GBT-A the HL interval includes zero",
+      all(r["hl"] > 0 and r["wilcoxon_p_holm"] < 0.05 and 0.003 <= r["hl"] <= 0.007 for r in pc) and all(r["hl_lo"] < 0 < r["hl_hi"] for r in oth),
+      "; ".join(f"{r['label']}: HL {r['hl']:+.4f} [{r['hl_lo']:+.4f},{r['hl_hi']:+.4f}] holm {r.get('wilcoxon_p_holm', float('nan')):.1e}" for r in pc + oth))
+l10, l21 = {s: c3[f"E4 error level 1 vs 0 [{s}, Proposed]"] for s in sp2}, {s: c3[f"E4 error level 2 vs 1 [{s}, Proposed]"] for s in sp2}
+claim("Q41", "E4: for Proposed, level 1 above level 0 under unseen-allele hold-out (CI excludes zero) and less clearly under temporal (CI includes zero); level 2 not clearly above level 1 (CI includes zero in both); for LR-A and GBT-A under unseen-allele hold-out error is higher at level 1 than level 2",
+      l10["NOVEL"]["hl_lo"] > 0 and l10["TEMPORAL"]["hl_lo"] < 0 < l10["TEMPORAL"]["hl_hi"] and all(l21[s]["hl_lo"] < 0 < l21[s]["hl_hi"] for s in sp2) and all(lvl[("NOVEL", m, 1)]["error"] > lvl[("NOVEL", m, 2)]["error"] for m in ("LR-A", "GBT-A")),
+      f"L1-L0 NOVEL [{l10['NOVEL']['hl_lo']:+.3f},{l10['NOVEL']['hl_hi']:+.3f}] TEMPORAL [{l10['TEMPORAL']['hl_lo']:+.3f},{l10['TEMPORAL']['hl_hi']:+.3f}]; L2-L1 NOVEL [{l21['NOVEL']['hl_lo']:+.3f},{l21['NOVEL']['hl_hi']:+.3f}] TEMPORAL [{l21['TEMPORAL']['hl_lo']:+.3f},{l21['TEMPORAL']['hl_hi']:+.3f}]; LR-A L1 {lvl[('NOVEL','LR-A',1)]['error']:.3f} L2 {lvl[('NOVEL','LR-A',2)]['error']:.3f}")
+claim("Q42", "E5: class-conditional coverage of resistant isolates is below the nominal 0.90 for LR-A under unseen-allele hold-out and for both models under temporal hold-out (random calibration); the marginal variant covers resistant isolates worse than the class-conditional one in every cell",
+      e5[("NOVEL", "LR-A", "RAND", "mondrian", "cov_R")] < 0.90 and all(e5[("TEMPORAL", m, "RAND", "mondrian", "cov_R")] < 0.90 for m in ("LR-A", "Proposed")) and all(e5[(s, m, "RAND", "marginal", "cov_R")] < e5[(s, m, "RAND", "mondrian", "cov_R")] for s in sp2 for m in ("LR-A", "Proposed")),
+      "; ".join(f"{s}/{m}: mondrian {e5[(s,m,'RAND','mondrian','cov_R')]:.3f} marginal {e5[(s,m,'RAND','marginal','cov_R')]:.3f}" for s in sp2 for m in ("LR-A", "Proposed")))
+sim_l, sim_p = c3["E5 cov_R: SIM vs RAND [NOVEL, LR-A]"], c3["E5 cov_R: SIM vs RAND [NOVEL, Proposed] PRIMARY"]; last_p = c3["E5 cov_R: LAST vs RAND [TEMPORAL, Proposed] PRIMARY"]
+claim("Q43", "E5: shift-simulating calibration raises resistant-class coverage of LR-A (HL CI excludes zero) but not of Proposed (CI includes zero; Holm p > 0.05); most-recent calibration does not change Proposed's coverage under temporal hold-out; both pre-specified conformal contrasts are null",
+      sim_l["hl_lo"] > 0 and sim_p["hl_lo"] < 0 < sim_p["hl_hi"] and sim_p["wilcoxon_p_holm"] > 0.05 and last_p["hl_lo"] < 0 < last_p["hl_hi"] and last_p["wilcoxon_p_holm"] > 0.05,
+      f"LR-A SIM-RAND {sim_l['hl']:+.4f} [{sim_l['hl_lo']:+.4f},{sim_l['hl_hi']:+.4f}]; Proposed SIM-RAND {sim_p['hl']:+.4f} [{sim_p['hl_lo']:+.4f},{sim_p['hl_hi']:+.4f}] holm {sim_p['wilcoxon_p_holm']:.2f}; LAST-RAND {last_p['hl']:+.4f} [{last_p['hl_lo']:+.4f},{last_p['hl_hi']:+.4f}] holm {last_p['wilcoxon_p_holm']:.2f}")
+tv = [e5[("TEMPORAL", m, d, "mondrian", "cov_R")] for m in ("LR-A", "Proposed") for d in ("RAND", "SIM", "LAST")]
+claim("Q44", "E5: under temporal hold-out no calibration design brings the coverage of resistant isolates to the nominal 0.90 for either model", max(tv) < 0.90, f"range {min(tv):.3f}-{max(tv):.3f}")
+claim("Q45", "E5: shift-simulating calibration enlarges LR-A's sets and lowers the base balanced accuracy of the underlying LR-A model under unseen-allele hold-out",
+      e5[("NOVEL", "LR-A", "SIM", "mondrian", "size")] > e5[("NOVEL", "LR-A", "RAND", "mondrian", "size")] and e5[("NOVEL", "LR-A", "SIM", "mondrian", "ba_base")] < e5[("NOVEL", "LR-A", "RAND", "mondrian", "ba_base")],
+      f"size {e5[('NOVEL','LR-A','RAND','mondrian','size')]:.3f}->{e5[('NOVEL','LR-A','SIM','mondrian','size')]:.3f}; base BA {e5[('NOVEL','LR-A','RAND','mondrian','ba_base')]:.3f}->{e5[('NOVEL','LR-A','SIM','mondrian','ba_base')]:.3f}")
+pm = c3["E5 cov_R: Proposed vs LR-A [NOVEL, RAND]"]
+claim("Q46", "E5: under random calibration Proposed covers resistant isolates better than LR-A under unseen-allele hold-out (HL CI excludes zero)", pm["hl_lo"] > 0, f"HL {pm['hl']:+.4f} [{pm['hl_lo']:+.4f},{pm['hl_hi']:+.4f}]")
+g6 = {k: R3["E6_gain_by_k"][str(k)]["mean_gain"] for k in (0, 1, 3, 10)}; pr6 = c3["E6 PRIMARY gain of Proposed over LR-A: k=0 minus k=10"]; k10 = c3["E6 BA: Proposed vs LR-A at k=10"]
+claim("Q47", "E6: balanced accuracy of LR-A and GBT-A rises with k; the gain of Proposed over LR-A falls monotonically from k=0 to k=10; the primary contrast is positive (CI excludes zero, Holm p < 0.05); the gain at k=10 stays positive (CI excludes zero); no k brings LR-A within 0.01 of Proposed",
+      all(e6[(m, 10, "ba")] > e6[(m, 0, "ba")] for m in ("LR-A", "GBT-A")) and g6[0] > g6[1] > g6[3] > g6[10] > 0 and pr6["hl_lo"] > 0 and pr6["wilcoxon_p_holm"] < 0.05 and k10["hl_lo"] > 0 and R3["E6_smallest_k_within_0.01"] is None,
+      f"gains {[round(g6[k], 3) for k in (0, 1, 3, 10)]}; primary HL {pr6['hl']:+.4f} [{pr6['hl_lo']:+.4f},{pr6['hl_hi']:+.4f}]; k=10 HL {k10['hl']:+.4f} [{k10['hl_lo']:+.4f},{k10['hl_hi']:+.4f}]")
+
+claim("Q48", "E6: GBT-A balanced accuracy changes little from k=0 to k=3 (< 0.015) and rises by more than 0.04 between k=3 and k=10",
+      (e6[("GBT-A", 3, "ba")] - e6[("GBT-A", 0, "ba")]) < 0.015 and (e6[("GBT-A", 10, "ba")] - e6[("GBT-A", 3, "ba")]) > 0.04,
+      f"GBT-A BA at k=0,1,3,10: {[round(e6[('GBT-A', k, 'ba')], 3) for k in (0, 1, 3, 10)]}")
+
 bad = [o for o in out if not o[2]]
 json.dump([dict(id=o[0], claim=o[1], passed=o[2], evidence=o[3]) for o in out], open(pathlib.Path(__file__).with_name("qualitative_claims_check.json"), "w"), indent=1)
 print(f"\n{len(out) - len(bad)}/{len(out)} qualitative claims pass")

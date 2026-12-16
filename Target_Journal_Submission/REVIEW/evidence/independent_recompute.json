@@ -36,5 +36,53 @@
  "ba_from_predictions_vs_raw": {
   "n_compared": 1688,
   "max_abs_diff": 1.1102230246251565e-16
+ },
+ "E4_independent": {
+  "NOVEL": {
+   "none": 0.091,
+   "conf90": 0.068,
+   "file_none": 0.091,
+   "file_conf90": 0.068
+  },
+  "TEMPORAL": {
+   "none": 0.1,
+   "conf90": 0.085,
+   "file_none": 0.1,
+   "file_conf90": 0.085
+  }
+ },
+ "E5_independent_LR-A_NOVEL_cov_R": {
+  "recomputed": {
+   "RAND": 0.817,
+   "SIM": 0.883
+  },
+  "file": {
+   "RAND": 0.817,
+   "SIM": 0.883
+  }
+ },
+ "E6_independent_ba": {
+  "recomputed": {
+   "LR-A": {
+    "0": 0.852,
+    "10": 0.907
+   },
+   "Proposed": {
+    "0": 0.91,
+    "10": 0.925
+   }
+  },
+  "file": {
+   "LR-A": {
+    "0": 0.852,
+    "10": 0.907
+   },
+   "Proposed": {
+    "0": 0.91,
+    "10": 0.925
+   }
+  },
+  "R1": 0.833,
+  "R1_file": 0.833
  }
 }

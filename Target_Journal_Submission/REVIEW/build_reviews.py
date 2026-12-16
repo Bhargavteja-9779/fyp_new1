@@ -7,7 +7,7 @@ V, _ = collect_numbers.build()
 import json
 _br = HERE.parent / "manuscript" / "build_report.json"      # word counts written by build_manuscript.py (rebuild the manuscript first)
 if _br.exists():
-    for _k in ("abstract_words", "importance_words", "n_citations"): V[_k] = str(json.load(open(_br))[_k])
+    for _k in ("abstract_words", "importance_words", "n_citations", "n_numeric_claims"): V[_k] = str(json.load(open(_br))[_k])
 def fill(t, name):
     def sub(m):
         k = m.group(1)

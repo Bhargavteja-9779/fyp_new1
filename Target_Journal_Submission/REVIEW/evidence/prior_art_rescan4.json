@@ -1,0 +1,907 @@
+[
+ {
+  "query": "conformal prediction antimicrobial resistance genome",
+  "openalex": [
+   {
+    "year": 2022,
+    "type": "article",
+    "venue": "Genome Medicine",
+    "title": "Metagenomic prediction of antimicrobial resistance in critically ill patients with lower respiratory tract infections",
+    "doi": "https://doi.org/10.1186/s13073-022-01072-4"
+   },
+   {
+    "year": 2017,
+    "type": "dissertation",
+    "venue": "Nottingham ePrints (University of Nottingham)",
+    "title": "Antimicrobials and antimicrobial resistance",
+    "doi": null
+   },
+   {
+    "year": 2024,
+    "type": "preprint",
+    "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+    "title": "hAMRonization: Enhancing antimicrobial resistance prediction using the PHA4GE AMR detection specification and tooling",
+    "doi": "https://doi.org/10.1101/2024.03.07.583950"
+   },
+   {
+    "year": 2022,
+    "type": "review",
+    "venue": "Antibiotics",
+    "title": "Application of Artificial Intelligence in Combating High Antimicrobial Resistance Rates",
+    "doi": "https://doi.org/10.3390/antibiotics11060784"
+   },
+   {
+    "year": 2022,
+    "type": "article",
+    "venue": "Epidemiology and Infection",
+    "title": "Whole-genome sequencing of Mycobacterium tuberculosis for prediction of drug resistance",
+    "doi": "https://doi.org/10.1017/s095026882100279x"
+   },
+   {
+    "year": 2024,
+    "type": "article",
+    "venue": "International Journal of Social Science and Economic Research",
+    "title": "Antimicrobial Resistance Prediction in Neisseria Gonorrhoeae via Multilayer Genomic Analysis",
+    "doi": "https://doi.org/10.46609/ijsser.2024.v09i11.038"
+   },
+   {
+    "year": 2019,
+    "type": "article",
+    "venue": "Nucleic Acids Research",
+    "title": "MEGARes 2.0: a database for classification of antimicrobial drug, biocide and metal resistance determinants in metagenomic sequence data",
+    "doi": "https://doi.org/10.1093/nar/gkz1010"
+   },
+   {
+    "year": 2025,
+    "type": "review",
+    "venue": "Computational and Structural Biotechnology Journal",
+    "title": "The role of artificial intelligence and machine learning in predicting and combating antimicrobial resistance",
+    "doi": "https://doi.org/10.1016/j.csbj.2025.01.006"
+   },
+   {
+    "year": 2024,
+    "type": "article",
+    "venue": "Journal of Medicine Surgery and Public Health",
+    "title": "Antimicrobial resistance: Molecular drivers and underlying mechanisms",
+    "doi": "https://doi.org/10.1016/j.glmedi.2024.100122"
+   },
+   {
+    "year": 2021,
+    "type": "article",
+    "venue": "Preventive Veterinary Medicine",
+    "title": "Latent class analysis to assess whole-genome sequencing versus broth microdilution for monitoring antimicrobial resistance in livestock",
+    "doi": "https://doi.org/10.1016/j.prevetmed.2021.105406"
+   },
+   {
+    "year": 2019,
+    "type": "dissertation",
+    "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+    "title": "Whole genome sequencing and resistance in Escherichia coli",
+    "doi": "https://doi.org/10.5287/ora-pd7gr5a87"
+   },
+   {
+    "year": 2018,
+    "type": "review",
+    "venue": "Journal of Health Science and Medical Research",
+    "title": "Antimicrobial Resistance: Genetic Perspectives and Implications",
+    "doi": "https://doi.org/10.31584/jhsmr.2018.36.4.21"
+   },
+   {
+    "year": 2021,
+    "type": "article",
+    "venue": "Communications Biology",
+    "title": "Population genomics and antimicrobial resistance dynamics of Escherichia coli in wastewater and river environments",
+    "doi": "https://doi.org/10.1038/s42003-021-01949-x"
+   },
+   {
+    "year": 2021,
+    "type": "article",
+    "venue": "Microbial Genomics",
+    "title": "A comparative study of pan-genome methods for microbial organisms: Acinetobacter baumannii pan-genome reveals structural variation in antimicrobial resistance-carrying plasmids",
+    "doi": "https://doi.org/10.1099/mgen.0.000690"
+   },
+   {
+    "year": 2024,
+    "type": "review",
+    "venue": "Nature Reviews Bioengineering",
+    "title": "Machine learning for antimicrobial peptide identification and design",
+    "doi": "https://doi.org/10.1038/s44222-024-00152-x"
+   }
+  ],
+  "arxiv": [
+   {
+    "year": "2022",
+    "title": "CAGI, the Critical Assessment of Genome Interpretation, establishes progress and prospects for computational genetic variant interpretation methods"
+   },
+   {
+    "year": "2026",
+    "title": "Particle-Based Conformal Prediction for Contact-Aware Uncertainty Calibration in Stratified Configuration Spaces"
+   },
+   {
+    "year": "2026",
+    "title": "Cross-Species Antimicrobial Resistance Prediction from Genomic Foundation Models"
+   },
+   {
+    "year": "2023",
+    "title": "Small antimicrobial resistance proteins (SARPs): Small proteins conferring antimicrobial resistance"
+   },
+   {
+    "year": "2025",
+    "title": "AMR-MoEGA: Antimicrobial Resistance Prediction using Mixture of Experts and Genetic Algorithms"
+   },
+   {
+    "year": "2024",
+    "title": "Conformal Prediction Sets Improve Human Decision Making"
+   },
+   {
+    "year": "2021",
+    "title": "Localized Conformal Prediction: A Generalized Inference Framework for Conformal Prediction"
+   },
+   {
+    "year": "2021",
+    "title": "Predicting Antimicrobial Resistance in the Intensive Care Unit"
+   },
+   {
+    "year": "2025",
+    "title": "Fusing Sequence Motifs and Pan-Genomic Features: Antimicrobial Resistance Prediction using an Explainable Lightweight 1D CNN-XGBoost Ensemble"
+   },
+   {
+    "year": "2022",
+    "title": "Investigating the genomic background of CRISPR-Cas genomes for CRISPR-based antimicrobials"
+   }
+  ]
+ },
+ {
+  "query": "conformal prediction antibiotic susceptibility whole genome sequencing",
+  "openalex": [
+   {
+    "year": 2016,
+    "type": "review",
+    "venue": "Clinical Microbiology Reviews",
+    "title": "Navigating Microbiological Food Safety in the Era of Whole-Genome Sequencing",
+    "doi": "https://doi.org/10.1128/cmr.00056-16"
+   },
+   {
+    "year": 2020,
+    "type": "article",
+    "venue": "Frontiers in Microbiology",
+    "title": "Antibiotic Resistance Patterns of Pseudomonas spp. Isolated From Raw Milk Revealed by Whole Genome Sequencing",
+    "doi": "https://doi.org/10.3389/fmicb.2020.01005"
+   },
+   {
+    "year": 2019,
+    "type": "dissertation",
+    "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+    "title": "Whole genome sequencing and resistance in Escherichia coli",
+    "doi": "https://doi.org/10.5287/ora-pd7gr5a87"
+   },
+   {
+    "year": 2016,
+    "type": "article",
+    "venue": "mBio",
+    "title": "Whole-Genome Sequencing for Routine Pathogen Surveillance in Public Health: a Population Snapshot of Invasive Staphylococcus aureus in Europe",
+    "doi": "https://doi.org/10.1128/mbio.00444-16"
+   },
+   {
+    "year": 2017,
+    "type": "review",
+    "venue": "Frontiers in Microbiology",
+    "title": "The Promise of Whole Genome Pathogen Sequencing for the Molecular Epidemiology of Emerging Aquaculture Pathogens",
+    "doi": "https://doi.org/10.3389/fmicb.2017.00121"
+   },
+   {
+    "year": 2013,
+    "type": "article",
+    "venue": "Genes",
+    "title": "Sequencing of Bacterial Genomes: Principles and Insights into Pathogenesis and Development of Antibiotics",
+    "doi": "https://doi.org/10.3390/genes4040556"
+   },
+   {
+    "year": 2019,
+    "type": "article",
+    "venue": "EFSA Journal",
+    "title": "Whole genome sequencing and metagenomics for outbreak investigation, source attribution and risk assessment of food\u2010borne microorganisms",
+    "doi": "https://doi.org/10.2903/j.efsa.2019.5898"
+   },
+   {
+    "year": 2018,
+    "type": "article",
+    "venue": "Frontiers in Microbiology",
+    "title": "Routine Whole-Genome Sequencing for Outbreak Investigations of Staphylococcus aureus in a National Reference Center",
+    "doi": "https://doi.org/10.3389/fmicb.2018.00511"
+   },
+   {
+    "year": 2025,
+    "type": "article",
+    "venue": "Frontiers in Public Health",
+    "title": "Next generation sequencing as a panacea for antibiotic susceptibility testing: yea or nay?",
+    "doi": "https://doi.org/10.3389/fpubh.2025.1650925"
+   },
+   {
+    "year": 2025,
+    "type": "article",
+    "venue": "Journal of microbiology epidemiology immunobiology",
+    "title": "Whole-genome sequencing of two clinical strains of Mycobacterium tuberculosis with phenotypic susceptibility to rifampicin but predicted resistance by Xpert MTB/RIF",
+    "doi": "https://doi.org/10.36233/0372-9311-644"
+   },
+   {
+    "year": 2024,
+    "type": "review",
+    "venue": "Frontiers in Microbiology",
+    "title": "Use of whole genome sequencing for surveillance and control of foodborne diseases: status quo and quo vadis",
+    "doi": "https://doi.org/10.3389/fmicb.2024.1460335"
+   },
+   {
+    "year": 2018,
+    "type": "dissertation",
+    "venue": "Cronfa (Swansea University)",
+    "title": "Use of Whole Genome Sequencing in Understanding Transmission Dynamics of Tuberculosis",
+    "doi": "https://doi.org/10.23889/suthesis.44995"
+   },
+   {
+    "year": 2019,
+    "type": "dissertation",
+    "venue": "Helda - University of Helsinki Institutional Repository",
+    "title": "Antibiotic Susceptibility of Lactic Acid Bacteria",
+    "doi": null
+   },
+   {
+    "year": 2026,
+    "type": "article",
+    "venue": "Frontiers in Microbiology",
+    "title": "Leveraging whole-genome sequencing for microbial contamination tracking and risk assessment in pharmaceutical manufacturing",
+    "doi": "https://doi.org/10.3389/fmicb.2026.1807989"
+   },
+   {
+    "year": 2021,
+    "type": "article",
+    "venue": "Infection and Drug Resistance",
+    "title": "Analysis of Factors Influencing Multidrug-Resistant Tuberculosis and Validation of Whole-Genome Sequencing in Children with Drug-Resistant Tuberculosis",
+    "doi": "https://doi.org/10.2147/idr.s331890"
+   }
+  ],
+  "arxiv": [
+   {
+    "year": "2013",
+    "title": "The Chills and Thrills of Whole Genome Sequencing"
+   },
+   {
+    "year": "2022",
+    "title": "CAGI, the Critical Assessment of Genome Interpretation, establishes progress and prospects for computational genetic variant interpretation methods"
+   },
+   {
+    "year": "2026",
+    "title": "Particle-Based Conformal Prediction for Contact-Aware Uncertainty Calibration in Stratified Configuration Spaces"
+   },
+   {
+    "year": "2013",
+    "title": "Reducing assembly complexity of microbial genomes with single-molecule sequencing"
+   },
+   {
+    "year": "2014",
+    "title": "Predicting discovery rates of genomic features"
+   },
+   {
+    "year": "2024",
+    "title": "Conformal Prediction Sets Improve Human Decision Making"
+   },
+   {
+    "year": "2021",
+    "title": "Localized Conformal Prediction: A Generalized Inference Framework for Conformal Prediction"
+   },
+   {
+    "year": "2011",
+    "title": "The Genomic HyperBrowser: inferential genomics at the sequence level"
+   },
+   {
+    "year": "2023",
+    "title": "Evaluating Machine Translation Quality with Conformal Predictive Distributions"
+   },
+   {
+    "year": "2025",
+    "title": "Conformal Prediction of Classifiers with Many Classes based on Noisy Labels"
+   }
+  ]
+ },
+ {
+  "query": "selective prediction abstention antimicrobial resistance genotype phenotype",
+  "openalex": [
+   {
+    "year": 2026,
+    "type": "reference-entry",
+    "venue": null,
+    "title": "Quantum\u2013AI Precision Health for Multimodal Disease Intelligence, Antimicrobial Resistance and Autonomous Therapeutic Discovery",
+    "doi": "https://doi.org/10.62311/nesx/rb7jy-978-81-689340-3-0"
+   },
+   {
+    "year": 2026,
+    "type": "review",
+    "venue": "Asian Journal of Advances in Research",
+    "title": "Management of Multidrug-resistant Organisms in the Era of Artificial Intelligence: Emerging Therapeutic Strategies, Predictive Diagnostics, and Antimicrobial Stewardship Applications",
+    "doi": "https://doi.org/10.56557/ajoair/2026/v9i1575"
+   },
+   {
+    "year": 2026,
+    "type": "review",
+    "venue": "Biology",
+    "title": "Trustworthy Agentic AI in Bioinformatics: From Workflow Automation to Traceable and Validated Biological Inference",
+    "doi": "https://doi.org/10.3390/biology15171537"
+   },
+   {
+    "year": 2008,
+    "type": "dissertation",
+    "venue": null,
+    "title": "Mathematical models of gonorrhoea and chlamydia: Biology, behaviour and interactions",
+    "doi": "https://doi.org/10.25560/1303"
+   },
+   {
+    "year": 2026,
+    "type": "review",
+    "venue": "International Journal of Advanced Biochemistry Research",
+    "title": "Next-generation integrated disease management in agriculture: A comprehensive review of AI-driven disease detection, microbial bio-control, and climate-smart crop protection: A review",
+    "doi": "https://doi.org/10.33545/26174693.2026.v10.i10saa.10621"
+   },
+   {
+    "year": 2026,
+    "type": "review",
+    "venue": "Pharmaceutics",
+    "title": "Insights into the Complexities of Pharmacotherapy Parameters in Artificial Intelligence Models for Drug Selection, Precision Personalised Medicine and Optimal Therapeutic Outcomes",
+    "doi": "https://doi.org/10.3390/pharmaceutics18091157"
+   },
+   {
+    "year": 2003,
+    "type": "conference-paper",
+    "venue": "Strathprints: The University of Strathclyde institutional repository (University of Strathclyde)",
+    "title": "Inactivation of pathogens on food and contact surfaces using ozone as a biocidal agent",
+    "doi": null
+   },
+   {
+    "year": 2016,
+    "type": "dissertation",
+    "venue": "Digital Repository Service (Northeastern University)",
+    "title": "Game theory and mechanism design for cooperative competition dilemmas between healthcare providers",
+    "doi": "https://doi.org/10.17760/d20211212"
+   },
+   {
+    "year": 2026,
+    "type": "report",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "title": "World Questions, Current Answers, and Open Frontiers: A Recoverability-Constrained Continuity Atlas",
+    "doi": "https://doi.org/10.5281/zenodo.22997933"
+   },
+   {
+    "year": 2018,
+    "type": "dissertation",
+    "venue": "Nottingham ePrints (University of Nottingham)",
+    "title": "Regulatory B and T cells in Helicobacter pylori infection",
+    "doi": null
+   },
+   {
+    "year": 2001,
+    "type": "article",
+    "venue": "Woods Hole Open Access Server (WHOAS)",
+    "title": "2000 Annual Report: Marine Biological Laboratory",
+    "doi": null
+   },
+   {
+    "year": 2013,
+    "type": "dissertation",
+    "venue": "theses.fr (ABES)",
+    "title": "Maternal effects in birds : the role of some environmental stressors on egg quality",
+    "doi": "https://doi.org/10.70675/ed9d3380ze0e6z4d8bz9981z4e55a24f6b7e"
+   },
+   {
+    "year": 2000,
+    "type": "article",
+    "venue": "Woods Hole Open Access Server (WHOAS)",
+    "title": "1999 Annual Report: Marine Biological Laboratory",
+    "doi": null
+   },
+   {
+    "year": 1999,
+    "type": "article",
+    "venue": "Woods Hole Open Access Server (WHOAS)",
+    "title": "1998 Annual Report: Marine Biological Laboratory",
+    "doi": null
+   }
+  ],
+  "arxiv": [
+   {
+    "year": "2014",
+    "title": "Presence-absence reasoning for evolutionary phenotypes"
+   },
+   {
+    "year": "2025",
+    "title": "Explicit Abstention Knobs for Predictable Reliability in Video Question Answering"
+   },
+   {
+    "year": "2021",
+    "title": "From Genotype to Phenotype: polygenic prediction of complex human traits"
+   },
+   {
+    "year": "2022",
+    "title": "Double-replica theory for evolution of genotype-phenotype interrelationship"
+   },
+   {
+    "year": "2021",
+    "title": "Predicting Antimicrobial Resistance in the Intensive Care Unit"
+   },
+   {
+    "year": "2018",
+    "title": "Statistical theory of phenotype abundance distributions: a test through exact enumeration of genotype spaces"
+   },
+   {
+    "year": "2025",
+    "title": "AMR-MoEGA: Antimicrobial Resistance Prediction using Mixture of Experts and Genetic Algorithms"
+   },
+   {
+    "year": "2026",
+    "title": "VitisGP: Multi-Task Benchmark for Genotype to Phenotype Grapevine Prediction"
+   },
+   {
+    "year": "2023",
+    "title": "Small antimicrobial resistance proteins (SARPs): Small proteins conferring antimicrobial resistance"
+   },
+   {
+    "year": "2022",
+    "title": "Analysis of Genotype-Phenotype Association using Genomic Informational Field Theory (GIFT)"
+   }
+  ]
+ },
+ {
+  "query": "uncertainty quantification genotype to phenotype antimicrobial resistance prediction distribution shift",
+  "openalex": [
+   {
+    "year": 2026,
+    "type": "review",
+    "venue": "Briefings in Bioinformatics",
+    "title": "Computational paradigms for antimicrobial resistance prediction: integrating multi-omics, structural modeling, and foundation artificial intelligence systems",
+    "doi": "https://doi.org/10.1093/bib/bbag219"
+   },
+   {
+    "year": 2021,
+    "type": "dissertation",
+    "venue": null,
+    "title": "Contributions to the Mathematical Systems Medicine of Antimicrobial Therapy and Genotype-Phenotype Inference.",
+    "doi": "https://doi.org/10.17169/refubium-29347"
+   },
+   {
+    "year": 2026,
+    "type": "review",
+    "venue": "mSphere",
+    "title": "Bridging generalizability and reproducibility in machine learning-based antimicrobial resistance prediction",
+    "doi": "https://doi.org/10.1128/msphere.00647-26"
+   },
+   {
+    "year": 2026,
+    "type": "preprint",
+    "venue": "arXiv",
+    "title": "Cross-Species Antimicrobial Resistance Prediction from Genomic Foundation Models",
+    "doi": "https://doi.org/10.48550/arxiv.2603.11141"
+   },
+   {
+    "year": 2020,
+    "type": "review",
+    "venue": "Biosafety and Health",
+    "title": "A review of artificial intelligence applications for antimicrobial resistance",
+    "doi": "https://doi.org/10.1016/j.bsheal.2020.08.003"
+   },
+   {
+    "year": 2026,
+    "type": "article",
+    "venue": "Nucleic Acids Research",
+    "title": "Omni-ARMD: an integrated genomic and clinical knowledgebase bridging clinical phenotypes and molecular determinants of antimicrobial resistance",
+    "doi": "https://doi.org/10.1093/nar/gkag1045"
+   },
+   {
+    "year": 2026,
+    "type": "preprint",
+    "venue": "arXiv",
+    "title": "KG-TRACE: A Neuro-Symbolic Framework for Mechanistic Grounding in Antimicrobial Resistance Prediction",
+    "doi": "https://doi.org/10.48550/arxiv.2606.26179"
+   },
+   {
+    "year": 2024,
+    "type": "review",
+    "venue": "Military Medical Research",
+    "title": "Antimicrobial resistance crisis: could artificial intelligence be the solution?",
+    "doi": "https://doi.org/10.1186/s40779-024-00510-1"
+   },
+   {
+    "year": 2025,
+    "type": "preprint",
+    "venue": "arXiv",
+    "title": "AMR-MoEGA: Antimicrobial Resistance Prediction using Mixture of Experts and Genetic Algorithms",
+    "doi": "https://doi.org/10.48550/arxiv.2511.12223"
+   },
+   {
+    "year": 2018,
+    "type": "review",
+    "venue": "Journal of Clinical Microbiology",
+    "title": "Genome-Based Prediction of Bacterial Antibiotic Resistance",
+    "doi": "https://doi.org/10.1128/jcm.01405-18"
+   },
+   {
+    "year": 2016,
+    "type": "book",
+    "venue": "RVC Research Online (Royal Veterinary College)",
+    "title": "Drivers, Dynamics and Epidemiology of Antimicrobial Resistance in Animal Production",
+    "doi": null
+   },
+   {
+    "year": 2020,
+    "type": "preprint",
+    "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+    "title": "Direct Antimicrobial Resistance Prediction from clinical MALDI-TOF mass spectra using Machine Learning",
+    "doi": "https://doi.org/10.1101/2020.07.30.228411"
+   },
+   {
+    "year": 2022,
+    "type": "review",
+    "venue": "Environmental Science & Technology",
+    "title": "Antimicrobial Resistance Monitoring of Water Environments: A Framework for Standardized Methods and Quality Control",
+    "doi": "https://doi.org/10.1021/acs.est.1c08918"
+   },
+   {
+    "year": 2026,
+    "type": "review",
+    "venue": "npj Antimicrobials and Resistance",
+    "title": "Artificial intelligence for early detection and risk prediction of antimicrobial resistance in aquatic ecosystems",
+    "doi": "https://doi.org/10.1038/s44259-026-00192-w"
+   },
+   {
+    "year": 2019,
+    "type": "dissertation",
+    "venue": "Corpus Universit\u00e9 Laval (Universit\u00e9 Laval)",
+    "title": "Inferring phenotypes from genotypes with machine learning : an application to the global problem of antibiotic resistance",
+    "doi": null
+   }
+  ],
+  "arxiv": [
+   {
+    "year": "2022",
+    "title": "MAPIE: an open-source library for distribution-free uncertainty quantification"
+   },
+   {
+    "year": "2014",
+    "title": "Presence-absence reasoning for evolutionary phenotypes"
+   },
+   {
+    "year": "2022",
+    "title": "Time Series Prediction under Distribution Shift using Differentiable Forgetting"
+   },
+   {
+    "year": "2019",
+    "title": "The network uncertainty quantification method for propagating uncertainties in component-based systems"
+   },
+   {
+    "year": "2025",
+    "title": "Credal Ensemble Distillation for Uncertainty Quantification"
+   },
+   {
+    "year": "2021",
+    "title": "Optional P\u00f3lya trees: posterior rates and uncertainty quantification"
+   },
+   {
+    "year": "2018",
+    "title": "Statistical theory of phenotype abundance distributions: a test through exact enumeration of genotype spaces"
+   },
+   {
+    "year": "2023",
+    "title": "Uncertainty Quantification For Turbulent Flows with Machine Learning"
+   },
+   {
+    "year": "2024",
+    "title": "CUQDS: Conformal Uncertainty Quantification under Distribution Shift for Trajectory Prediction"
+   },
+   {
+    "year": "2017",
+    "title": "Uncertainty quantification for kinetic models in socio-economic and life sciences"
+   }
+  ]
+ },
+ {
+  "query": "novel resistance alleles unseen in training machine learning antimicrobial susceptibility prediction",
+  "openalex": [
+   {
+    "year": 2021,
+    "type": "article",
+    "venue": "Bioinformatics",
+    "title": "Prediction of antimicrobial resistance based on whole-genome sequencing and machine learning",
+    "doi": "https://doi.org/10.1093/bioinformatics/btab681"
+   },
+   {
+    "year": 2022,
+    "type": "article",
+    "venue": "Antibiotics",
+    "title": "Deep Transfer Learning Enables Robust Prediction of Antimicrobial Resistance for Novel Antibiotics",
+    "doi": "https://doi.org/10.3390/antibiotics11111611"
+   },
+   {
+    "year": 2023,
+    "type": "review",
+    "venue": "Antibiotics",
+    "title": "Artificial Intelligence for Antimicrobial Resistance Prediction: Challenges and Opportunities towards Practical Implementation",
+    "doi": "https://doi.org/10.3390/antibiotics12030523"
+   },
+   {
+    "year": 2024,
+    "type": "review",
+    "venue": "Microorganisms",
+    "title": "Tackling the Antimicrobial Resistance \u201cPandemic\u201d with Machine Learning Tools: A Summary of Available Evidence",
+    "doi": "https://doi.org/10.3390/microorganisms12050842"
+   },
+   {
+    "year": 2026,
+    "type": "article",
+    "venue": "Frontiers in Microbiology",
+    "title": "Machine learning\u2013driven prediction of antimicrobial resistance in Staphylococcus aureus using genomic and allelic signatures",
+    "doi": "https://doi.org/10.3389/fmicb.2026.1877073"
+   },
+   {
+    "year": 2026,
+    "type": "dissertation",
+    "venue": "Apollo (University of Cambridge)",
+    "title": "Discovering novel antimicrobial resistance genomic variants in Klebsiella pneumoniae using machine learning",
+    "doi": "https://doi.org/10.17863/cam.135008"
+   },
+   {
+    "year": 2023,
+    "type": "review",
+    "venue": "Antibiotics",
+    "title": "Silicon versus Superbug: Assessing Machine Learning\u2019s Role in the Fight against Antimicrobial Resistance",
+    "doi": "https://doi.org/10.3390/antibiotics12111604"
+   },
+   {
+    "year": 2024,
+    "type": "article",
+    "venue": "BMC Infectious Diseases",
+    "title": "Machine learning-based prediction of antibiotic resistance in Mycobacterium tuberculosis clinical isolates from Uganda",
+    "doi": "https://doi.org/10.1186/s12879-024-10282-7"
+   },
+   {
+    "year": 2018,
+    "type": "review",
+    "venue": "Journal of Clinical Microbiology",
+    "title": "Genome-Based Prediction of Bacterial Antibiotic Resistance",
+    "doi": "https://doi.org/10.1128/jcm.01405-18"
+   },
+   {
+    "year": 2021,
+    "type": "review",
+    "venue": "FEMS Microbiology Reviews",
+    "title": "Machine learning and applications in microbiology",
+    "doi": "https://doi.org/10.1093/femsre/fuab015"
+   },
+   {
+    "year": 2024,
+    "type": "review",
+    "venue": "Frontiers in Cellular and Infection Microbiology",
+    "title": "Artificial intelligence in predicting pathogenic microorganisms\u2019 antimicrobial resistance: challenges, progress, and prospects",
+    "doi": "https://doi.org/10.3389/fcimb.2024.1482186"
+   },
+   {
+    "year": 2022,
+    "type": "review",
+    "venue": "The Brazilian Journal of Infectious Diseases",
+    "title": "Tuberculosis drug resistance profiling based on machine learning: A literature review",
+    "doi": "https://doi.org/10.1016/j.bjid.2022.102332"
+   },
+   {
+    "year": 2024,
+    "type": "article",
+    "venue": "Computational and Structural Biotechnology Journal",
+    "title": "Unitig-centered pan-genome machine learning approach for predicting antibiotic resistance and discovering novel resistance genes in bacterial strains",
+    "doi": "https://doi.org/10.1016/j.csbj.2024.04.035"
+   },
+   {
+    "year": 2025,
+    "type": "preprint",
+    "venue": "arXiv",
+    "title": "AMR-MoEGA: Antimicrobial Resistance Prediction using Mixture of Experts and Genetic Algorithms",
+    "doi": "https://doi.org/10.48550/arxiv.2511.12223"
+   },
+   {
+    "year": 2026,
+    "type": "article",
+    "venue": "Frontiers in Pharmacology",
+    "title": "Interpretable machine learning classifies \u03b2-lactamase subclasses and prioritizes boundary variants for antimicrobial resistance surveillance",
+    "doi": "https://doi.org/10.3389/fphar.2026.1876559"
+   }
+  ],
+  "arxiv": [
+   {
+    "year": "2016",
+    "title": "Machine Learning for Antimicrobial Resistance"
+   },
+   {
+    "year": "2023",
+    "title": "Changing Data Sources in the Age of Machine Learning for Official Statistics"
+   },
+   {
+    "year": "2020",
+    "title": "DOME: Recommendations for supervised machine learning validation in biology"
+   },
+   {
+    "year": "2022",
+    "title": "Learning Curves for Decision Making in Supervised Machine Learning: A Survey"
+   },
+   {
+    "year": "2023",
+    "title": "Privacy-preserving machine learning for healthcare: open challenges and future perspectives"
+   },
+   {
+    "year": "2023",
+    "title": "Physics-Inspired Interpretability Of Machine Learning Models"
+   },
+   {
+    "year": "2023",
+    "title": "Active learning for data streams: a survey"
+   },
+   {
+    "year": "2019",
+    "title": "A Benchmark Study of Machine Learning Models for Online Fake News Detection"
+   },
+   {
+    "year": "2026",
+    "title": "MerLin: A Discovery Engine for Photonic and Hybrid Quantum Machine Learning"
+   },
+   {
+    "year": "2025",
+    "title": "RESIST: Resilient Decentralized Learning Using Consensus Gradient Descent"
+   }
+  ]
+ },
+ {
+  "query": "temporal drift genomic antimicrobial resistance prediction models calibration",
+  "openalex": [
+   {
+    "year": 2026,
+    "type": "review",
+    "venue": "Medicina",
+    "title": "Artificial Intelligence and Bioengineering Approaches for Antimicrobial Resistance Prediction",
+    "doi": "https://doi.org/10.3390/medicina62091651"
+   },
+   {
+    "year": 2024,
+    "type": "article",
+    "venue": "IEEE Access",
+    "title": "Bayesian Calibration to Address the Challenge of Antimicrobial Resistance: A Review",
+    "doi": "https://doi.org/10.1109/access.2024.3427410"
+   },
+   {
+    "year": 2026,
+    "type": "review",
+    "venue": "Briefings in Bioinformatics",
+    "title": "Computational paradigms for antimicrobial resistance prediction: integrating multi-omics, structural modeling, and foundation artificial intelligence systems",
+    "doi": "https://doi.org/10.1093/bib/bbag219"
+   },
+   {
+    "year": 2026,
+    "type": "review",
+    "venue": "Frontiers in Public Health",
+    "title": "From surveillance to intelligence: a scoping review of machine learning for antimicrobial resistance surveillance intelligence across One Health",
+    "doi": "https://doi.org/10.3389/fpubh.2026.1922265"
+   },
+   {
+    "year": 2026,
+    "type": "review",
+    "venue": "Antibiotics",
+    "title": "Artificial Intelligence in the Fight Against Antimicrobial Resistance: Applications in Diagnosis, Susceptibility Prediction, Precision Dosing, and Antibiotic Discovery",
+    "doi": "https://doi.org/10.3390/antibiotics15100983"
+   },
+   {
+    "year": 2026,
+    "type": "review",
+    "venue": "BMC Medical Informatics and Decision Making",
+    "title": "Data heterogeneity and algorithmic bias in AI-based antimicrobial resistance prediction: a systematic review and mitigation framework",
+    "doi": "https://doi.org/10.1186/s12911-026-03729-1"
+   },
+   {
+    "year": 2026,
+    "type": "review",
+    "venue": "Briefings in Bioinformatics",
+    "title": "Artificial intelligence for antimicrobial resistance: advancing reproducibility, interpretability, and clinical deployment",
+    "doi": "https://doi.org/10.1093/bib/bbag269"
+   },
+   {
+    "year": 2026,
+    "type": "article",
+    "venue": "Microorganisms",
+    "title": "Validation, Calibration and Transparency, More than Accuracy: An Appraisal of Artificial Intelligence Against Antimicrobial Resistance and a Sustainable, Testable Diagnostic Architecture",
+    "doi": "https://doi.org/10.3390/microorganisms14102148"
+   },
+   {
+    "year": 2026,
+    "type": "article",
+    "venue": "Frontiers in Microbiology",
+    "title": "A phenotypic state variable for antimicrobial resistance: MIC-distribution entropy exposes population heterogeneity and phenotypically quiet genomic reservoirs",
+    "doi": "https://doi.org/10.3389/fmicb.2026.1976579"
+   },
+   {
+    "year": 2026,
+    "type": "preprint",
+    "venue": "Research Square",
+    "title": "When high AUROC does not travel: internal-to-external performance differences in machine-learning models for antimicrobial resistance",
+    "doi": "https://doi.org/10.21203/rs.3.rs-11124025/v1"
+   },
+   {
+    "year": 2026,
+    "type": "article",
+    "venue": "npj Digital Medicine",
+    "title": "A deep learning system for bacterial identification and resistance prediction from MALDI-TOF data",
+    "doi": "https://doi.org/10.1038/s41746-026-02879-w"
+   },
+   {
+    "year": 2026,
+    "type": "reference-entry",
+    "venue": null,
+    "title": "Quantum\u2013AI Precision Health for Multimodal Disease Intelligence, Antimicrobial Resistance and Autonomous Therapeutic Discovery",
+    "doi": "https://doi.org/10.62311/nesx/rb7jy-978-81-689340-3-0"
+   },
+   {
+    "year": 2026,
+    "type": "review",
+    "venue": "Frontiers in Medical Technology",
+    "title": "Regulatory and scientific frameworks for AI-driven biosensor technologies in antimicrobial resistance monitoring",
+    "doi": "https://doi.org/10.3389/fmedt.2026.1833912"
+   },
+   {
+    "year": 2026,
+    "type": "review",
+    "venue": "Frontiers in Cellular and Infection Microbiology",
+    "title": "Vibrational spectroscopy and artificial intelligence for dynamic phenotypic characterization of antimicrobial resistance",
+    "doi": "https://doi.org/10.3389/fcimb.2026.1927600"
+   },
+   {
+    "year": 2026,
+    "type": "article",
+    "venue": "Wellcome Open Research",
+    "title": "Surveillance-Driven Machine Learning for Prediction of Antimicrobial Susceptibility: An Explainable Modeling Framework using the Pfizer ATLAS Dataset (2004 - 2023)",
+    "doi": "https://doi.org/10.12688/wellcomeopenres.26477.2"
+   }
+  ],
+  "arxiv": [
+   {
+    "year": "2026",
+    "title": "Cross-Species Antimicrobial Resistance Prediction from Genomic Foundation Models"
+   },
+   {
+    "year": "2025",
+    "title": "AMR-MoEGA: Antimicrobial Resistance Prediction using Mixture of Experts and Genetic Algorithms"
+   },
+   {
+    "year": "2023",
+    "title": "Small antimicrobial resistance proteins (SARPs): Small proteins conferring antimicrobial resistance"
+   },
+   {
+    "year": "2026",
+    "title": "Calibration Drift Under Reasoning: How Chain-of-Thought Budgets Induce Overconfidence in Large Language Models"
+   },
+   {
+    "year": "2021",
+    "title": "Predicting Antimicrobial Resistance in the Intensive Care Unit"
+   },
+   {
+    "year": "2025",
+    "title": "Fusing Sequence Motifs and Pan-Genomic Features: Antimicrobial Resistance Prediction using an Explainable Lightweight 1D CNN-XGBoost Ensemble"
+   },
+   {
+    "year": "2016",
+    "title": "Large scale modeling of antimicrobial resistance with interpretable classifiers"
+   },
+   {
+    "year": "2026",
+    "title": "Towards Edge Artificial Intelligence for Predicting Antimicrobial Resistance in Mycobacterium tuberculosis"
+   },
+   {
+    "year": "2013",
+    "title": "Accurate and robust genomic prediction of celiac disease using statistical learning"
+   },
+   {
+    "year": "2022",
+    "title": "HTGN-BTW: Heterogeneous Temporal Graph Network with Bi-Time-Window Training Strategy for Temporal Link Prediction"
+   }
+  ]
+ }
+]
