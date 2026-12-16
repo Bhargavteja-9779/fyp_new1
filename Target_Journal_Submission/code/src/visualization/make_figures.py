@@ -211,10 +211,49 @@ def fig_shift(out, fdir):
     for i, a in enumerate(axes): _panel_letter(a, "ab"[i])
     fig.tight_layout(); _save(fig, fdir, "fig7_bioproject_and_cross_species")
 
+# ------------------------------------------------------------------------------------------------ Fig 9 (manuscript Fig. 7): deployment safeguards
+RULE_LABEL = {"NONE": "No\nabstention", "RAND": "Random\n10%", "LEVEL": "Novelty\nlevel", "CONF": "Confidence", "COMB_l0.5": "Confidence\n+ level"}
+
+def fig_safeguards(out, fdir):
+    R = json.load(open(out / "review3_stats.json")); fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.6)); rng = np.random.default_rng(3)
+    M = pd.DataFrame(R["E4_selective_means"]); rules = ["NONE", "RAND", "LEVEL", "CONF", "COMB_l0.5"]
+    for ax, split, t in ((axes[0, 0], "NOVEL", "Unseen-allele hold-out"), (axes[0, 1], "TEMPORAL", "Temporal hold-out")):
+        for j, m in enumerate(["LR-A", "GBT-A", "Proposed"]):
+            c, mk = STYLE[m]; xs, ys, lo, hi = [], [], [], []
+            for i, r in enumerate(rules):
+                g = M[(M.split == split) & (M.model == m) & (M.rule == r) & (M.metric == "ber") & (M.coverage == (1.0 if r == "NONE" else 0.9))]
+                if len(g) == 0: continue
+                xs.append(i + (j - 1) * 0.12); ys.append(g["mean"].iloc[0]); lo.append(g["lo"].iloc[0]); hi.append(g["hi"].iloc[0])
+            ax.plot(xs, ys, ls="none", marker=mk, color=c, ms=5, label=LABEL[m])
+        ax.set_xticks(range(len(rules))); ax.set_xticklabels([RULE_LABEL[r] for r in rules], fontsize=6.5); ax.set_title(t, fontsize=8); ax.grid(axis="y")
+        ax.set_ylabel("Balanced error of retained calls" if ax is axes[0, 0] else "")
+    axes[0, 0].legend(fontsize=6.5, loc="upper right")
+    C = pd.DataFrame(R["E5_means"]); C = C[(C.variant == "mondrian") & (C.metric == "cov_R")]
+    ax = axes[1, 0]; groups = [("NOVEL", "RAND"), ("NOVEL", "SIM"), ("TEMPORAL", "RAND"), ("TEMPORAL", "LAST"), ("TEMPORAL", "SIM")]; xpos = [0, 1, 2.6, 3.6, 4.6]
+    for j, m in enumerate(["LR-A", "Proposed"]):
+        c, mk = STYLE[m]; ys, lo, hi, xs = [], [], [], []
+        for (sp_, de), x in zip(groups, xpos):
+            g = C[(C.split == sp_) & (C.model == m) & (C.design == de)]
+            ys.append(g["mean"].iloc[0]); lo.append(g["lo"].iloc[0]); hi.append(g["hi"].iloc[0]); xs.append(x + (j - 0.5) * 0.18)
+        ax.plot(xs, ys, ls="none", marker=mk, color=c, ms=5, label=LABEL[m])
+    ax.axhline(0.90, color=INK2, lw=0.8, ls="--"); ax.text(5.0, 0.9015, "nominal 0.90", fontsize=6.5, color=INK2, ha="right", va="bottom")
+    ax.set_xticks(xpos); ax.set_xticklabels(["Random", "Simulated\nshift", "Random", "Most\nrecent", "Simulated\nshift"], fontsize=6.5)
+    ax.text(0.5, 0.9195, "Unseen-allele", fontsize=7, ha="center", color=INK2); ax.text(3.6, 0.9195, "Temporal", fontsize=7, ha="center", color=INK2)
+    ax.set_ylim(0.795, 0.925); ax.set_ylabel("Coverage of resistant isolates\n(class-conditional conformal)"); ax.grid(axis="y"); ax.legend(fontsize=6.5, loc="lower center", ncol=2)
+    A = pd.DataFrame(R["E6_means"]); A = A[A.metric == "ba"]; ax = axes[1, 1]
+    for m in ["R1", "LR-A", "GBT-A", "Proposed"]:
+        g = A[A.model == m].sort_values("k"); c, mk = STYLE[m]
+        ax.plot(range(len(g)), g["mean"], marker=mk, color=c, ms=5, lw=1.1, label=LABEL[m])
+    ks = sorted(A.k.unique()); ax.set_xticks(range(len(ks))); ax.set_xticklabels([str(int(k)) for k in ks]); ax.set_xlabel("Labelled carriers added to training (k)")
+    ax.set_ylim(0.775, 0.94); ax.set_ylabel("Balanced accuracy"); ax.grid(axis="y"); ax.legend(fontsize=6.5, loc="lower right", ncol=2)
+    for i, a in enumerate(axes.ravel()): _panel_letter(a, "abcd"[i])
+    fig.tight_layout(); _save(fig, fdir, "fig9_deployment_safeguards")
+
 def make_figures(out_dir, fdir, log=print):
     out = pathlib.Path(out_dir); fdir = pathlib.Path(fdir); fdir.mkdir(parents=True, exist_ok=True); _style()
     df = pd.read_csv(out / "raw_results.csv"); summ = pd.read_csv(out / "summary_by_split_model.csv"); S = json.load(open(out / "statistics.json"))
     fig_schematic(fdir); fig_main(summ, fdir); fig_paired(df, S, fdir); fig_ablation(S, fdir)
     if (out / "error_analysis.json").exists(): fig_triage(S, out, fdir); fig_gain_heatmap(out, fdir)
     if (out / "raw_robustness.csv").exists(): fig_robust(out, fdir); fig_shift(out, fdir)
+    if (out / "review3_stats.json").exists(): fig_safeguards(out, fdir)
     log("figures written to", fdir)

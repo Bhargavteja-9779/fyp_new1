@@ -13,7 +13,7 @@ import argparse, json, pathlib, sys, time, platform
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-ALL_STAGES = "data,main,extra,sens,audit,eff,review,review_stats,review2,review2_stats,robust,stats,error,figures,tables"
+ALL_STAGES = "data,main,extra,sens,audit,eff,review,review_stats,review2,review2_stats,review3,review3_stats,robust,stats,error,figures,tables"
 QUICK_STAGES = "data,main,robust,stats,error,figures,tables"
 
 def main():
@@ -82,6 +82,12 @@ def main():
     if "review2_stats" in stages:
         from src.statistics.review2_stats import run_review2_stats
         run_review2_stats(out, log=log)
+    if "review3" in stages:
+        from src.evaluation.review3 import run_review3
+        run_review3(cfg, out, force=a.force, log=log)
+    if "review3_stats" in stages:
+        from src.statistics.review3_stats import run_review3_stats
+        run_review3_stats(out, log=log)
     if "robust" in stages:
         from src.evaluation.robustness import run_robustness
         run_robustness(cfg, out, force=a.force, log=log)
